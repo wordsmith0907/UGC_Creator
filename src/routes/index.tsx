@@ -17,6 +17,7 @@ import {
   ServiceVideoPreview,
   type ServiceVideoPreviewItem,
 } from "../components/ServiceVideoPreview";
+import { cloudinaryMedia } from "../data/cloudinary-media";
 
 // =============================================================================
 // RING CAROUSEL CONSTANTS (Hero — DO NOT MODIFY)
@@ -31,42 +32,42 @@ const inertiaFrictionPerFrame = 0.94;
 const inertiaStopVelocity = 0.05;
 
 const assets = [
-  "/ringview/0.jpg",
-  "/ringview/1.mp4",
-  "/ringview/2.jpg",
-  "/ringview/3.mp4",
-  "/ringview/4.jpg",
-  "/ringview/5.mp4",
-  "/ringview/6.jpg",
-  "/ringview/7.mp4",
+  cloudinaryMedia.photos.photo0,
+  cloudinaryMedia.videos.video1,
+  cloudinaryMedia.photos.photo2,
+  cloudinaryMedia.videos.video3,
+  cloudinaryMedia.photos.photo4,
+  cloudinaryMedia.videos.video5,
+  cloudinaryMedia.photos.photo6,
+  cloudinaryMedia.videos.video7,
 ];
 const posters = [
-  "/ringview/1-poster.jpg",
-  "/ringview/3-poster.jpg",
-  "/ringview/5-poster.jpg",
-  "/ringview/7-poster.jpg",
+  cloudinaryMedia.posters.poster1,
+  cloudinaryMedia.posters.poster3,
+  cloudinaryMedia.posters.poster5,
+  cloudinaryMedia.posters.poster7,
 ];
 
 // =============================================================================
-// SERVICES VIDEO PREVIEWS (3 Distinct Hero Video Assets)
+// SERVICES VIDEO PREVIEWS (3-Second Hover Loops via Cloudinary)
 // =============================================================================
 const serviceVideoPreviews: ServiceVideoPreviewItem[] = [
   {
     id: "svc-01",
-    video: "/ringview/1.mp4",
-    poster: "/ringview/1-poster.jpg",
+    video: cloudinaryMedia.previews3s.video1,
+    poster: cloudinaryMedia.posters.poster1,
     title: "UGC Video Creation",
   },
   {
     id: "svc-02",
-    video: "/ringview/3.mp4",
-    poster: "/ringview/3-poster.jpg",
+    video: cloudinaryMedia.previews3s.video3,
+    poster: cloudinaryMedia.posters.poster3,
     title: "Product & Lifestyle Photography",
   },
   {
     id: "svc-03",
-    video: "/ringview/5.mp4",
-    poster: "/ringview/5-poster.jpg",
+    video: cloudinaryMedia.previews3s.video5,
+    poster: cloudinaryMedia.posters.poster5,
     title: "Creative Content Packages",
   },
 ];
@@ -77,48 +78,48 @@ const serviceVideoPreviews: ServiceVideoPreviewItem[] = [
 // =============================================================================
 const brandLogoRows: string[][] = [
   [
-    "/ringview/0.jpg",
-    "/ringview/1-poster.jpg",
-    "/ringview/2.jpg",
-    "/ringview/3-poster.jpg",
-    "/ringview/4.jpg",
-    "/ringview/5-poster.jpg",
-    "/ringview/6.jpg",
-    "/ringview/7-poster.jpg",
-    "/ringview/0.jpg",
+    cloudinaryMedia.photos.photo0,
+    cloudinaryMedia.posters.poster1,
+    cloudinaryMedia.photos.photo2,
+    cloudinaryMedia.posters.poster3,
+    cloudinaryMedia.photos.photo4,
+    cloudinaryMedia.posters.poster5,
+    cloudinaryMedia.photos.photo6,
+    cloudinaryMedia.posters.poster7,
+    cloudinaryMedia.photos.photo0,
   ],
   [
-    "/ringview/2.jpg",
-    "/ringview/3-poster.jpg",
-    "/ringview/4.jpg",
-    "/ringview/5-poster.jpg",
-    "/ringview/6.jpg",
-    "/ringview/7-poster.jpg",
-    "/ringview/0.jpg",
-    "/ringview/1-poster.jpg",
-    "/ringview/2.jpg",
+    cloudinaryMedia.photos.photo2,
+    cloudinaryMedia.posters.poster3,
+    cloudinaryMedia.photos.photo4,
+    cloudinaryMedia.posters.poster5,
+    cloudinaryMedia.photos.photo6,
+    cloudinaryMedia.posters.poster7,
+    cloudinaryMedia.photos.photo0,
+    cloudinaryMedia.posters.poster1,
+    cloudinaryMedia.photos.photo2,
   ],
   [
-    "/ringview/4.jpg",
-    "/ringview/5-poster.jpg",
-    "/ringview/6.jpg",
-    "/ringview/7-poster.jpg",
-    "/ringview/0.jpg",
-    "/ringview/1-poster.jpg",
-    "/ringview/2.jpg",
-    "/ringview/3-poster.jpg",
-    "/ringview/4.jpg",
+    cloudinaryMedia.photos.photo4,
+    cloudinaryMedia.posters.poster5,
+    cloudinaryMedia.photos.photo6,
+    cloudinaryMedia.posters.poster7,
+    cloudinaryMedia.photos.photo0,
+    cloudinaryMedia.posters.poster1,
+    cloudinaryMedia.photos.photo2,
+    cloudinaryMedia.posters.poster3,
+    cloudinaryMedia.photos.photo4,
   ],
   [
-    "/ringview/6.jpg",
-    "/ringview/7-poster.jpg",
-    "/ringview/0.jpg",
-    "/ringview/1-poster.jpg",
-    "/ringview/2.jpg",
-    "/ringview/3-poster.jpg",
-    "/ringview/4.jpg",
-    "/ringview/5-poster.jpg",
-    "/ringview/6.jpg",
+    cloudinaryMedia.photos.photo6,
+    cloudinaryMedia.posters.poster7,
+    cloudinaryMedia.photos.photo0,
+    cloudinaryMedia.posters.poster1,
+    cloudinaryMedia.photos.photo2,
+    cloudinaryMedia.posters.poster3,
+    cloudinaryMedia.photos.photo4,
+    cloudinaryMedia.posters.poster5,
+    cloudinaryMedia.photos.photo6,
   ],
 ];
 
@@ -640,11 +641,11 @@ function HomePage() {
           <div className="ringview-ring" ref={ringRef}>
             {Array.from({ length: panelCount }, (_, index) => {
               const asset =
-                assets[index % assets.length] ?? "/ringview/0.jpg";
+                assets[index % assets.length] ?? cloudinaryMedia.photos.photo0;
               const isVideo = index % 2 === 1;
               const poster =
                 posters[Math.floor((index % assets.length) / 2)] ??
-                "/ringview/1-poster.jpg";
+                cloudinaryMedia.posters.poster1;
               return (
                 <div
                   className={`ringview-panel ringview-panel-${index % assets.length}`}

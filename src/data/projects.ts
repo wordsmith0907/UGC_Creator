@@ -23,6 +23,8 @@ export interface ProjectAsset {
   license: string;
 }
 
+import { cloudinaryMedia } from "./cloudinary-media";
+
 export interface WorkProject {
   id: string;
   number: string;
@@ -54,8 +56,8 @@ export const workProjects: WorkProject[] = [
       "A closer look at the little rituals that make everyday moments feel special.",
     image:
       "https://images.pexels.com/photos/3762466/pexels-photo-3762466.jpeg?auto=compress&cs=tinysrgb&w=800",
-    video: "/ringview/1.mp4",
-    poster: "/ringview/1-poster.jpg",
+    video: cloudinaryMedia.videos.video1,
+    poster: cloudinaryMedia.posters.poster1,
     alt: "Woman applying skincare in natural light",
     isPlaceholder: true,
     source: "Pexels / Andrea Piacquadio",
@@ -69,8 +71,8 @@ export const workProjects: WorkProject[] = [
       "Texture, light, and thoughtful product storytelling, captured up close.",
     image:
       "https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&w=800",
-    video: "/ringview/3.mp4",
-    poster: "/ringview/3-poster.jpg",
+    video: cloudinaryMedia.videos.video3,
+    poster: cloudinaryMedia.posters.poster3,
     alt: "Skincare products arranged with warm lighting",
     isPlaceholder: true,
     source: "Pexels / Karolina Kaboompics",
@@ -84,8 +86,8 @@ export const workProjects: WorkProject[] = [
       "The colors, textures, and moments that make food impossible to scroll past.",
     image:
       "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=800",
-    video: "/ringview/5.mp4",
-    poster: "/ringview/5-poster.jpg",
+    video: cloudinaryMedia.videos.video5,
+    poster: cloudinaryMedia.posters.poster5,
     alt: "Artisan coffee preparation with latte art",
     isPlaceholder: true,
     source: "Pexels / Chevanon Photography",
@@ -99,8 +101,8 @@ export const workProjects: WorkProject[] = [
       "Relatable lifestyle moments with an effortless, personal feel.",
     image:
       "https://images.pexels.com/photos/3771120/pexels-photo-3771120.jpeg?auto=compress&cs=tinysrgb&w=800",
-    video: "/ringview/7.mp4",
-    poster: "/ringview/7-poster.jpg",
+    video: cloudinaryMedia.videos.video7,
+    poster: cloudinaryMedia.posters.poster7,
     alt: "Woman in warm interior enjoying everyday routine",
     isPlaceholder: true,
     source: "Pexels / Andrea Piacquadio",
@@ -114,8 +116,8 @@ export const workProjects: WorkProject[] = [
       "Authentic beauty storytelling with personality at the center.",
     image:
       "https://images.pexels.com/photos/3373716/pexels-photo-3373716.jpeg?auto=compress&cs=tinysrgb&w=800",
-    video: "/ringview/1.mp4",
-    poster: "/ringview/1-poster.jpg",
+    video: cloudinaryMedia.videos.video1,
+    poster: cloudinaryMedia.posters.poster1,
     alt: "Creator demonstrating beauty product application",
     isPlaceholder: true,
     source: "Pexels / Cottonbro Studio",
