@@ -1,5 +1,6 @@
-import { useState, useRef, useEffect, type FormEvent, type MouseEvent } from "react";
+import { useState, useRef, useEffect, useCallback, type FormEvent, type MouseEvent } from "react";
 import { EyeFollowCTA } from "./EyeFollowCTA";
+import { contactConfig } from "../data/studio-config";
 import {
   validateContactForm,
   submitContactForm,
@@ -8,45 +9,35 @@ import {
   type FormErrors,
 } from "../lib/contact-submission";
 
-/**
- * State machine for Editorial Contact:
- * - "invitation": initial centered invitation with EyeFollowCTA
- * - "opening": FLIP transition expanding invitation to split-screen form
- * - "form": split-screen form is active and editable
- * - "submitting": submit request in flight ("SENDING...")
- * - "closingToSuccess": form fades & collapses, returning to centered invitation
- * - "success": centered invitation returned, thank-you confirmation revealed beneath CTA
- * - "error": submission failed, inline error displayed, form remains open
- */
 export type ContactSectionState =
-  | "invitation"
-  | "opening"
-  | "form"
-  | "submitting"
-  | "closingToSuccess"
-  | "success"
-  | "error";
+  "invitation" | "opening" | "form" | "submitting" | "closingToSuccess" | "success" | "error";
 
-export function EditorialContact() {
+interface EditorialContactProps {
+  preselectedService?: string | undefined;
+  openSignal?: number;
+}
+
+const initialFormState: ContactFormData = {
+  name: "",
+  email: "",
+  brand: "",
+  service: "",
+  message: "",
+  website: "",
+  budget: "",
+  timeline: "",
+  referenceLinks: "",
+};
+
+export function EditorialContact({ preselectedService, openSignal = 0 }: EditorialContactProps) {
   const [state, setState] = useState<ContactSectionState>("invitation");
+  const [formData, setFormData] = useState<ContactFormData>(initialFormState);
+  const [showOptional, setShowOptional] = useState(false);
 
-  // Form input values (preserved during failed attempts & back navigation)
-  const [formData, setFormData] = useState<ContactFormData>({
-    name: "",
-    email: "",
-    brand: "",
-    service: "",
-    message: "",
-  });
-
-  // Successful submission data (for thank-you personalization)
   const [confirmedFirstName, setConfirmedFirstName] = useState<string>("");
-
-  // Validation & Server errors
   const [errors, setErrors] = useState<FormErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
 
-  // DOM Refs
   const sectionRef = useRef<HTMLElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const ctaWrapRef = useRef<HTMLDivElement>(null);
@@ -54,86 +45,103 @@ export function EditorialContact() {
   const backBtnRef = useRef<HTMLButtonElement>(null);
   const thankYouHeadingRef = useRef<HTMLHeadingElement>(null);
 
-  // Derived flags
   const isFormVisible =
     state === "opening" || state === "form" || state === "submitting" || state === "error";
   const isClosing = state === "closingToSuccess";
   const isSuccess = state === "success";
 
-  // Focus management on entering form state
   useEffect(() => {
     if (state === "form") {
       nameInputRef.current?.focus({ preventScroll: true });
     }
   }, [state]);
 
-  // Focus management on entering success state
   useEffect(() => {
     if (state === "success") {
-      // Focus thank-you heading for accessible announcement
       thankYouHeadingRef.current?.focus({ preventScroll: true });
     }
   }, [state]);
 
-  /* --------------------------------------------------------------------------
-     Transition: Invitation -> Form (The Opening FLIP)
-     -------------------------------------------------------------------------- */
+  const clearFieldError = useCallback((field: keyof FormErrors) => {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  }, []);
+
+  const openFormWithOptionalService = useCallback(
+    (serviceValue?: string) => {
+      if (state === "opening" || state === "submitting" || state === "closingToSuccess") {
+        return;
+      }
+
+      if (state === "success") {
+        setConfirmedFirstName("");
+        setFormData({
+          ...initialFormState,
+          service: serviceValue || "",
+        });
+        setErrors({});
+        setServerError(null);
+      } else if (serviceValue) {
+        setFormData((prev) => ({ ...prev, service: serviceValue }));
+        clearFieldError("service");
+      }
+
+      if (state === "form" || state === "error") {
+        nameInputRef.current?.focus({ preventScroll: true });
+        return;
+      }
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const introEl = introRef.current;
+
+      if (reducedMotion || !introEl) {
+        setState("form");
+        return;
+      }
+
+      const firstRect = introEl.getBoundingClientRect();
+      setState("opening");
+
+      requestAnimationFrame(() => {
+        const lastRect = introEl.getBoundingClientRect();
+        const deltaX = firstRect.left - lastRect.left;
+        const deltaY = firstRect.top - lastRect.top;
+
+        introEl.style.transition = "none";
+        introEl.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0)`;
+        void introEl.offsetHeight;
+
+        introEl.style.transition = "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
+        introEl.style.transform = "translate3d(0, 0, 0)";
+
+        setTimeout(() => {
+          introEl.style.transition = "";
+          introEl.style.transform = "";
+          setState("form");
+        }, 700);
+      });
+    },
+    [state, clearFieldError],
+  );
+
+  // Triggered when another CTA ("Start a Project" / Service Enquiry) targets #contact
+  useEffect(() => {
+    if (openSignal > 0) {
+      openFormWithOptionalService(preselectedService);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openSignal, preselectedService]);
+
   const handleOpenForm = (e?: MouseEvent) => {
     if (e) e.preventDefault();
-    // Guard against repeated clicks / mid-transition clicks
     if (state !== "invitation" && state !== "success") return;
-
-    // If reopening after a previous success, clear success copy & start fresh
-    if (state === "success") {
-      setConfirmedFirstName("");
-      setFormData({
-        name: "",
-        email: "",
-        brand: "",
-        service: "",
-        message: "",
-      });
-      setErrors({});
-      setServerError(null);
-    }
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const introEl = introRef.current;
-
-    if (reducedMotion || !introEl) {
-      setState("form");
-      return;
-    }
-
-    // FLIP Step 1: Measure First
-    const firstRect = introEl.getBoundingClientRect();
-    setState("opening");
-
-    // FLIP Step 2 & 3: Measure Last & Invert
-    requestAnimationFrame(() => {
-      const lastRect = introEl.getBoundingClientRect();
-      const deltaX = firstRect.left - lastRect.left;
-      const deltaY = firstRect.top - lastRect.top;
-
-      introEl.style.transition = "none";
-      introEl.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0)`;
-      introEl.offsetHeight; // Force reflow
-
-      // FLIP Step 4: Play
-      introEl.style.transition = "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
-      introEl.style.transform = "translate3d(0, 0, 0)";
-
-      setTimeout(() => {
-        introEl.style.transition = "";
-        introEl.style.transform = "";
-        setState("form");
-      }, 700);
-    });
+    openFormWithOptionalService(preselectedService);
   };
 
-  /* --------------------------------------------------------------------------
-     Transition: Form -> Invitation (Back To Invitation Link)
-     -------------------------------------------------------------------------- */
   const handleBackToInvitation = () => {
     if (state !== "form" && state !== "error") return;
 
@@ -146,10 +154,9 @@ export function EditorialContact() {
     }
 
     const firstRect = introEl.getBoundingClientRect();
-    setState("opening"); // temporarily toggle for inverse measurement
+    setState("opening");
 
     requestAnimationFrame(() => {
-      // Switch state to invitation
       setState("invitation");
 
       requestAnimationFrame(() => {
@@ -159,7 +166,7 @@ export function EditorialContact() {
 
         introEl.style.transition = "none";
         introEl.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0)`;
-        introEl.offsetHeight; // Force reflow
+        void introEl.offsetHeight;
 
         introEl.style.transition = "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
         introEl.style.transform = "translate3d(0, 0, 0)";
@@ -174,23 +181,57 @@ export function EditorialContact() {
     });
   };
 
-  /* --------------------------------------------------------------------------
-     Form Submission Handler
-     -------------------------------------------------------------------------- */
+  const triggerSuccessCollapse = () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion) {
+      setState("success");
+      return;
+    }
+
+    const introEl = introRef.current;
+    const firstRect = introEl ? introEl.getBoundingClientRect() : null;
+
+    setState("closingToSuccess");
+
+    setTimeout(() => {
+      if (introEl && firstRect) {
+        introEl.style.transition = "none";
+        introEl.style.transform = "";
+      }
+
+      setTimeout(() => {
+        setState("success");
+
+        if (window.innerWidth < 900 && sectionRef.current) {
+          const rect = sectionRef.current.getBoundingClientRect();
+          if (rect.top < 0) {
+            window.scrollBy({
+              top: rect.top - 20,
+              behavior: "smooth",
+            });
+          }
+        }
+      }, 700);
+    }, 250);
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (state === "submitting" || state === "closingToSuccess") return;
 
-    // Validate fields
     const validationErrors = validateContactForm(formData);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
-      // Focus first error field
       if (validationErrors.name) {
         nameInputRef.current?.focus();
       } else if (validationErrors.email) {
         document.getElementById("contact-email")?.focus();
+      } else if (validationErrors.brand) {
+        document.getElementById("contact-brand")?.focus();
+      } else if (validationErrors.service) {
+        document.getElementById("contact-service")?.focus();
       } else if (validationErrors.message) {
         document.getElementById("contact-message")?.focus();
       }
@@ -204,74 +245,22 @@ export function EditorialContact() {
       const result = await submitContactForm(formData);
 
       if (result.success) {
-        // Confirmed backend acceptance!
         const parsedName = extractFirstName(formData.name);
         setConfirmedFirstName(parsedName);
-
-        // Run the 4-phase success timeline (total ~1.25s)
         triggerSuccessCollapse();
       } else {
-        // Submission failure: preserve entered values, stay on form, show error
         setState("error");
         setServerError(
           result.error ||
-            "Your enquiry couldn't be confirmed. Please try again, or contact me directly by email."
+            "Your enquiry couldn't be confirmed. Please try again, or contact us directly.",
         );
       }
     } catch {
       setState("error");
       setServerError(
-        "Your enquiry couldn't be confirmed. Please try again, or contact me directly by email."
+        "Your enquiry couldn't be confirmed. Please try again, or contact us directly.",
       );
     }
-  };
-
-  /* --------------------------------------------------------------------------
-     Exact Success Animation Timeline (1.25 seconds total)
-     Phase A (0.00-0.30s): Fade form contents, translate up 8px
-     Phase B (0.20-0.85s): Collapse split layout, return intro to center
-     Phase C (0.65-0.95s): Restore eye-follow CTA
-     Phase D (0.90-1.25s): Reveal thank-you group below CTA
-     -------------------------------------------------------------------------- */
-  const triggerSuccessCollapse = () => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reducedMotion) {
-      setState("success");
-      return;
-    }
-
-    const introEl = introRef.current;
-    const firstRect = introEl ? introEl.getBoundingClientRect() : null;
-
-    // Enter closing phase: triggers Phase A (CSS form exit)
-    setState("closingToSuccess");
-
-    // Phase B: Start layout collapse
-    setTimeout(() => {
-      // Transition introEl back to center
-      if (introEl && firstRect) {
-        // Temporarily clear inline transforms
-        introEl.style.transition = "none";
-        introEl.style.transform = "";
-      }
-
-      // Phase C & D: Settle into final success state
-      setTimeout(() => {
-        setState("success");
-
-        // Gentle scroll adjustment if needed on mobile to keep confirmation visible
-        if (window.innerWidth < 900 && sectionRef.current) {
-          const rect = sectionRef.current.getBoundingClientRect();
-          if (rect.top < 0) {
-            window.scrollBy({
-              top: rect.top - 20,
-              behavior: "smooth",
-            });
-          }
-        }
-      }, 700);
-    }, 250);
   };
 
   const isExpanded = isFormVisible || isClosing;
@@ -286,79 +275,62 @@ export function EditorialContact() {
       aria-labelledby="contact-heading"
     >
       <div className="editorial-contact-inner">
-        {/* ================================================================ */}
-        {/* LEFT COLUMN / CENTER INVITATION                                   */}
-        {/* ================================================================ */}
+        {/* LEFT COLUMN / CENTER INVITATION */}
         <div className="editorial-intro-col" ref={introRef}>
-          {/* Eyebrows */}
           <div className="editorial-eyebrows-wrap">
             <p
               className={`editorial-eyebrow eyebrow-state-a ${!isExpanded ? "is-active" : ""}`}
               aria-hidden={isExpanded}
             >
-              THE NEXT STORY
+              {contactConfig.collapsedEyebrow}
             </p>
             <p
               className={`editorial-eyebrow eyebrow-state-b ${isExpanded ? "is-active" : ""}`}
               aria-hidden={!isExpanded}
             >
-              LET'S CONNECT
+              {contactConfig.expandedEyebrow}
             </p>
           </div>
 
-          {/* Headings */}
           <div className="editorial-headings-wrap">
             <h2
               className={`editorial-heading heading-state-a ${!isExpanded ? "is-active" : ""}`}
               id="contact-heading"
               aria-hidden={isExpanded}
             >
-              Every great story
-              <br />
-              starts somewhere.
+              {contactConfig.collapsedHeading}
             </h2>
             <h2
               className={`editorial-heading heading-state-b ${isExpanded ? "is-active" : ""}`}
               aria-hidden={!isExpanded}
             >
-              Let's make
-              <br />
-              something beautiful.
+              {contactConfig.expandedHeading}
             </h2>
           </div>
 
-          {/* Supporting Copy */}
           <div className="editorial-subtext-wrap">
             <p
               className={`editorial-subtext subtext-state-a ${!isExpanded ? "is-active" : ""}`}
               aria-hidden={isExpanded}
             >
-              Have a brand, a vision, or an idea worth bringing to life? Let's make
-              something beautiful together.
+              {contactConfig.collapsedSubtext}
             </p>
             <p
               className={`editorial-subtext subtext-state-b ${isExpanded ? "is-active" : ""}`}
               aria-hidden={!isExpanded}
             >
-              Tell me a little about your brand, your idea, and what you're looking
-              to create. I'd love to hear what you have in mind.
+              {contactConfig.expandedSubtext}
             </p>
           </div>
 
-          {/* Primary CTA: Restored in invitation & success states */}
           <div
             className={`editorial-cta-wrap ${!isExpanded ? "is-visible" : "is-hidden"}`}
             ref={ctaWrapRef}
             aria-hidden={isExpanded}
           >
-            <EyeFollowCTA
-              text="LET'S COLLABORATE"
-              href="#contact"
-              onClick={handleOpenForm}
-            />
+            <EyeFollowCTA text={contactConfig.ctaLabel} href="#contact" onClick={handleOpenForm} />
           </div>
 
-          {/* Back to Invitation Link (Form State) */}
           <div
             className={`editorial-back-wrap ${isExpanded ? "is-visible" : "is-hidden"}`}
             aria-hidden={!isExpanded}
@@ -371,40 +343,27 @@ export function EditorialContact() {
               disabled={state === "submitting" || isClosing}
               tabIndex={isExpanded && !isClosing ? 0 : -1}
             >
-              BACK TO INVITATION
+              BACK TO OVERVIEW
             </button>
           </div>
 
-          {/* ============================================================== */}
-          {/* Phase D: THANK-YOU REVEAL (Directly BELOW the eye-follow CTA)  */}
-          {/* ============================================================== */}
           {isSuccess && (
-            <div
-              className="editorial-thankyou-reveal"
-              role="status"
-              aria-live="polite"
-            >
+            <div className="editorial-thankyou-reveal" role="status" aria-live="polite">
               <div className="thankyou-reveal-divider" aria-hidden="true" />
-              <p className="thankyou-reveal-eyebrow">MESSAGE SENT</p>
-              <h3
-                className="thankyou-reveal-heading"
-                ref={thankYouHeadingRef}
-                tabIndex={-1}
-              >
-                And so, our story begins.
+              <p className="thankyou-reveal-eyebrow">ENQUIRY RECEIVED</p>
+              <h3 className="thankyou-reveal-heading" ref={thankYouHeadingRef} tabIndex={-1}>
+                Thank you for reaching out.
               </h3>
               <p className="thankyou-reveal-body">
                 {confirmedFirstName
-                  ? `Thank you, ${confirmedFirstName}. Your enquiry has been sent successfully. I'm looking forward to learning more about your idea.`
-                  : "Thank you for reaching out. Your enquiry has been sent successfully. I'm looking forward to learning more about your idea."}
+                  ? `Thank you, ${confirmedFirstName}. Your project brief has been received by Designmela Studio. We look forward to reviewing your brief and getting in touch.`
+                  : "Your project brief has been received by Designmela Studio. We look forward to reviewing your brief and getting in touch."}
               </p>
             </div>
           )}
         </div>
 
-        {/* ================================================================ */}
-        {/* RIGHT COLUMN: The Editorial Form Sheet                            */}
-        {/* ================================================================ */}
+        {/* RIGHT COLUMN: Project Enquiry Sheet */}
         <div
           className={`editorial-form-col ${isExpanded ? "is-revealed" : "is-collapsed"} ${
             isClosing ? "is-exiting" : ""
@@ -413,13 +372,13 @@ export function EditorialContact() {
         >
           <div className="enquiry-sheet">
             <div className="enquiry-header">
-              <h3 className="enquiry-title">TELL ME ABOUT YOUR PROJECT</h3>
+              <h3 className="enquiry-title">Project Brief</h3>
               <p className="enquiry-subtitle">
-                A few details to get the conversation started.
+                Required fields are marked with *. Optional details help us scope your direction
+                faster.
               </p>
             </div>
 
-            {/* Server Error / Notice */}
             {serverError && (
               <div
                 className="enquiry-status-region enquiry-error-banner"
@@ -430,12 +389,8 @@ export function EditorialContact() {
               </div>
             )}
 
-            <form
-              className="enquiry-form"
-              onSubmit={handleSubmit}
-              noValidate
-            >
-              {/* Field 1: Name */}
+            <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
+              {/* Name * */}
               <div
                 className={`enquiry-field ${errors.name ? "has-error" : ""}`}
                 style={{ "--field-i": 0 } as React.CSSProperties}
@@ -448,11 +403,12 @@ export function EditorialContact() {
                   required
                   ref={nameInputRef}
                   disabled={state === "submitting" || isClosing}
-                  placeholder="What should I call you?"
+                  placeholder="Full name"
                   value={formData.name}
-                  onChange={(e) =>
-                    setFormData((p) => ({ ...p, name: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    setFormData((p) => ({ ...p, name: e.target.value }));
+                    clearFieldError("name");
+                  }}
                   tabIndex={isFormVisible && !isClosing ? 0 : -1}
                   aria-invalid={errors.name ? "true" : undefined}
                   aria-describedby={errors.name ? "error-name" : undefined}
@@ -464,7 +420,7 @@ export function EditorialContact() {
                 )}
               </div>
 
-              {/* Field 2: Email */}
+              {/* Email * */}
               <div
                 className={`enquiry-field ${errors.email ? "has-error" : ""}`}
                 style={{ "--field-i": 1 } as React.CSSProperties}
@@ -478,9 +434,10 @@ export function EditorialContact() {
                   disabled={state === "submitting" || isClosing}
                   placeholder="you@brand.com"
                   value={formData.email}
-                  onChange={(e) =>
-                    setFormData((p) => ({ ...p, email: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    setFormData((p) => ({ ...p, email: e.target.value }));
+                    clearFieldError("email");
+                  }}
                   tabIndex={isFormVisible && !isClosing ? 0 : -1}
                   aria-invalid={errors.email ? "true" : undefined}
                   aria-describedby={errors.email ? "error-email" : undefined}
@@ -492,73 +449,87 @@ export function EditorialContact() {
                 )}
               </div>
 
-              {/* Field 3: Brand */}
+              {/* Brand / Company * */}
               <div
-                className="enquiry-field"
+                className={`enquiry-field ${errors.brand ? "has-error" : ""}`}
                 style={{ "--field-i": 2 } as React.CSSProperties}
               >
-                <label htmlFor="contact-brand">BRAND / COMPANY</label>
+                <label htmlFor="contact-brand">BRAND / COMPANY *</label>
                 <input
                   id="contact-brand"
                   name="brand"
                   type="text"
+                  required
                   disabled={state === "submitting" || isClosing}
-                  placeholder="Your brand name (optional)"
+                  placeholder="Your brand or company name"
                   value={formData.brand}
-                  onChange={(e) =>
-                    setFormData((p) => ({ ...p, brand: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    setFormData((p) => ({ ...p, brand: e.target.value }));
+                    clearFieldError("brand");
+                  }}
                   tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                  aria-invalid={errors.brand ? "true" : undefined}
+                  aria-describedby={errors.brand ? "error-brand" : undefined}
                 />
+                {errors.brand && (
+                  <span className="enquiry-error" id="error-brand">
+                    {errors.brand}
+                  </span>
+                )}
               </div>
 
-              {/* Field 4: Service */}
+              {/* Service Required * */}
               <div
-                className="enquiry-field"
+                className={`enquiry-field ${errors.service ? "has-error" : ""}`}
                 style={{ "--field-i": 3 } as React.CSSProperties}
               >
-                <label htmlFor="contact-service">WHAT ARE YOU LOOKING FOR?</label>
+                <label htmlFor="contact-service">SERVICE REQUIRED *</label>
                 <select
                   id="contact-service"
                   name="service"
+                  required
                   disabled={state === "submitting" || isClosing}
                   value={formData.service}
-                  onChange={(e) =>
-                    setFormData((p) => ({ ...p, service: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    setFormData((p) => ({ ...p, service: e.target.value }));
+                    clearFieldError("service");
+                  }}
                   tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                  aria-invalid={errors.service ? "true" : undefined}
+                  aria-describedby={errors.service ? "error-service" : undefined}
                 >
-                  <option value="">Select a service (optional)</option>
-                  <option value="UGC Video Creation">UGC Video Creation</option>
-                  <option value="Product & Lifestyle Photography">
-                    Product & Lifestyle Photography
-                  </option>
-                  <option value="Creative Content Package">
-                    Creative Content Package
-                  </option>
-                  <option value="Something Else">Something Else</option>
+                  <option value="">Select a discipline</option>
+                  {contactConfig.serviceOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
                 </select>
+                {errors.service && (
+                  <span className="enquiry-error" id="error-service">
+                    {errors.service}
+                  </span>
+                )}
               </div>
 
-              {/* Field 5: Message */}
+              {/* Project Description * */}
               <div
-                className={`enquiry-field enquiry-field--full ${
-                  errors.message ? "has-error" : ""
-                }`}
+                className={`enquiry-field enquiry-field--full ${errors.message ? "has-error" : ""}`}
                 style={{ "--field-i": 4 } as React.CSSProperties}
               >
-                <label htmlFor="contact-message">TELL ME ABOUT YOUR IDEA *</label>
+                <label htmlFor="contact-message">PROJECT DESCRIPTION *</label>
                 <textarea
                   id="contact-message"
                   name="message"
                   rows={4}
                   required
                   disabled={state === "submitting" || isClosing}
-                  placeholder="A little about your project, the content you need, and what you're imagining..."
+                  placeholder="Tell us about your product, visual goals, and the deliverables you're looking for..."
                   value={formData.message}
-                  onChange={(e) =>
-                    setFormData((p) => ({ ...p, message: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    setFormData((p) => ({ ...p, message: e.target.value }));
+                    clearFieldError("message");
+                  }}
                   tabIndex={isFormVisible && !isClosing ? 0 : -1}
                   aria-invalid={errors.message ? "true" : undefined}
                   aria-describedby={errors.message ? "error-message" : undefined}
@@ -570,21 +541,112 @@ export function EditorialContact() {
                 )}
               </div>
 
-              {/* Submit button & note */}
+              {/* Optional Fields Disclosure Toggle */}
               <div
-                className="enquiry-submit-row"
+                className="enquiry-field enquiry-field--full enquiry-optional-toggle-wrap"
                 style={{ "--field-i": 5 } as React.CSSProperties}
               >
+                <button
+                  type="button"
+                  className="enquiry-optional-toggle"
+                  onClick={() => setShowOptional((prev) => !prev)}
+                  aria-expanded={showOptional}
+                  tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                >
+                  <span>
+                    {showOptional
+                      ? "Hide optional brief details"
+                      : "+ Add website, budget, timeline or reference links (optional)"}
+                  </span>
+                </button>
+              </div>
+
+              {showOptional && (
+                <>
+                  {/* Website / Social link */}
+                  <div className="enquiry-field" style={{ "--field-i": 6 } as React.CSSProperties}>
+                    <label htmlFor="contact-website">WEBSITE / SOCIAL LINK</label>
+                    <input
+                      id="contact-website"
+                      name="website"
+                      type="url"
+                      disabled={state === "submitting" || isClosing}
+                      placeholder="https://yourbrand.com or @handle"
+                      value={formData.website}
+                      onChange={(e) => setFormData((p) => ({ ...p, website: e.target.value }))}
+                      tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                    />
+                  </div>
+
+                  {/* Estimated budget */}
+                  <div className="enquiry-field" style={{ "--field-i": 6 } as React.CSSProperties}>
+                    <label htmlFor="contact-budget">ESTIMATED BUDGET</label>
+                    <input
+                      id="contact-budget"
+                      name="budget"
+                      type="text"
+                      disabled={state === "submitting" || isClosing}
+                      placeholder="Optional budget range"
+                      value={formData.budget}
+                      onChange={(e) => setFormData((p) => ({ ...p, budget: e.target.value }))}
+                      tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                    />
+                  </div>
+
+                  {/* Project timeline */}
+                  <div className="enquiry-field" style={{ "--field-i": 7 } as React.CSSProperties}>
+                    <label htmlFor="contact-timeline">PROJECT TIMELINE</label>
+                    <input
+                      id="contact-timeline"
+                      name="timeline"
+                      type="text"
+                      disabled={state === "submitting" || isClosing}
+                      placeholder="e.g., 2–3 weeks, launch date"
+                      value={formData.timeline}
+                      onChange={(e) =>
+                        setFormData((p) => ({
+                          ...p,
+                          timeline: e.target.value,
+                        }))
+                      }
+                      tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                    />
+                  </div>
+
+                  {/* Reference links */}
+                  <div className="enquiry-field" style={{ "--field-i": 7 } as React.CSSProperties}>
+                    <label htmlFor="contact-references">REFERENCE LINKS</label>
+                    <input
+                      id="contact-references"
+                      name="referenceLinks"
+                      type="text"
+                      disabled={state === "submitting" || isClosing}
+                      placeholder="Moodboard, product URL or inspirations"
+                      value={formData.referenceLinks}
+                      onChange={(e) =>
+                        setFormData((p) => ({
+                          ...p,
+                          referenceLinks: e.target.value,
+                        }))
+                      }
+                      tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                    />
+                  </div>
+                </>
+              )}
+
+              {/* Submit button & note */}
+              <div className="enquiry-submit-row" style={{ "--field-i": 8 } as React.CSSProperties}>
                 <button
                   type="submit"
                   className="enquiry-submit-btn"
                   disabled={state === "submitting" || isClosing}
                   tabIndex={isFormVisible && !isClosing ? 0 : -1}
                 >
-                  {state === "submitting" ? "SENDING..." : "SEND ENQUIRY"}
+                  {state === "submitting" ? "SENDING BRIEF..." : "START A PROJECT"}
                 </button>
                 <p className="enquiry-footer-note">
-                  Looking forward to hearing what you're creating.
+                  We reply personally with thoughtful next steps for your brand.
                 </p>
               </div>
             </form>

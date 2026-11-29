@@ -1,34 +1,41 @@
+import { brandConfig } from "../data/studio-config";
+
 /**
- * Contact Submission Adapter
+ * Contact Submission Adapter — Designmela Studio
  *
  * Handles validation, client-side rate limiting, sanitized dispatch,
- * and confirmed delivery reporting for Aurea Biazon's Editorial Contact Experience.
+ * and confirmed delivery reporting for the Editorial Project Enquiry Experience.
  *
  * Configuration:
  * 1. Transactional Email API / Webhook (Preferred):
  *    Set environment variable `VITE_CONTACT_API_URL` to your production endpoint
- *    (e.g., Resend webhook, Formspree endpoint, or serverless function:
- *     https://formspree.io/f/xxxxxx or https://api.resend.com/emails).
+ *    (e.g., Resend webhook, Formspree endpoint, or serverless function).
  *
  * 2. Test / Development Mode:
  *    Set `VITE_CONTACT_TEST_MODE="true"` to safely simulate confirmed API acceptance
- *    without sending real emails or leaking test data.
+ *    without sending real emails.
  *
- * 3. Verified Recipient:
- *    The designated creator email is `hello@aureabiazon.com`.
+ * 3. Recipient Email Placeholder:
+ *    Configured in `src/data/studio-config.ts` (`brandConfig.contactEmail`).
  */
 
 export interface ContactFormData {
   name: string;
   email: string;
-  brand?: string;
-  service?: string;
+  brand: string;
+  service: string;
   message: string;
+  website?: string;
+  budget?: string;
+  timeline?: string;
+  referenceLinks?: string;
 }
 
 export interface FormErrors {
   name?: string;
   email?: string;
+  brand?: string;
+  service?: string;
   message?: string;
 }
 
@@ -44,10 +51,8 @@ let lastSubmissionTimestamp = 0;
 let lastSubmissionHash = "";
 
 /**
- * Validates the contact form inputs according to design specification:
- * - Required name, email, message
- * - Valid RFC-compliant email pattern
- * - Trimmed lengths
+ * Validates the contact form inputs according to Section 08 brief:
+ * Required: Name, Email address, Brand / Company, Service required, Project description
  */
 export function validateContactForm(data: ContactFormData): FormErrors {
   const errors: FormErrors = {};
@@ -60,20 +65,33 @@ export function validateContactForm(data: ContactFormData): FormErrors {
   }
 
   const trimmedEmail = data.email.trim();
-  const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+  const emailRegex =
+    /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
   if (!trimmedEmail) {
     errors.email = "Please enter your email address.";
   } else if (!emailRegex.test(trimmedEmail)) {
     errors.email = "Please enter a valid email address.";
   }
 
+  const trimmedBrand = data.brand.trim();
+  if (!trimmedBrand) {
+    errors.brand = "Please enter your brand or company name.";
+  } else if (trimmedBrand.length > 120) {
+    errors.brand = "Brand or company name must be under 120 characters.";
+  }
+
+  const trimmedService = data.service.trim();
+  if (!trimmedService) {
+    errors.service = "Please select a creative discipline.";
+  }
+
   const trimmedMessage = data.message.trim();
   if (!trimmedMessage) {
-    errors.message = "Tell me a little about your project.";
+    errors.message = "Please describe your project or creative idea.";
   } else if (trimmedMessage.length < 10) {
     errors.message = "Please include a few more details (at least 10 characters).";
   } else if (trimmedMessage.length > 3000) {
-    errors.message = "Message must be under 3,000 characters.";
+    errors.message = "Project description must be under 3,000 characters.";
   }
 
   return errors;
@@ -86,7 +104,6 @@ export function extractFirstName(fullName: string): string {
   const clean = fullName.trim();
   if (!clean) return "";
   const first = clean.split(/\s+/)[0];
-  // Filter out non-alphabetic garbage or emoji
   if (!first || first.length > 30 || !/^[A-Za-zÀ-ÖØ-öø-ÿ'-]+$/.test(first)) {
     return "";
   }
@@ -94,14 +111,12 @@ export function extractFirstName(fullName: string): string {
 }
 
 /**
- * Submits the contact enquiry to the configured backend or reports unconfigured state.
+ * Submits the project enquiry to the configured backend or reports unconfigured state.
  * Only returns { success: true } after verified provider acceptance.
  */
-export async function submitContactForm(
-  data: ContactFormData
-): Promise<SubmissionResult> {
+export async function submitContactForm(data: ContactFormData): Promise<SubmissionResult> {
   const now = Date.now();
-  const submissionHash = `${data.email.trim().toLowerCase()}:${data.message.trim()}`;
+  const submissionHash = `${data.email.trim().toLowerCase()}:${data.brand.trim().toLowerCase()}:${data.message.trim()}`;
 
   // Duplicate submission protection
   if (
@@ -110,7 +125,8 @@ export async function submitContactForm(
   ) {
     return {
       success: false,
-      error: "You recently submitted this identical enquiry. Please wait a moment before trying again.",
+      error:
+        "You recently submitted this identical enquiry. Please wait a moment before trying again.",
     };
   }
 
@@ -128,7 +144,7 @@ export async function submitContactForm(
 
   // Safe testing mode (for automated / local test without sending live email)
   if (isTestMode && !apiUrl) {
-    await new Promise((res) => setTimeout(res, 800)); // Simulate realistic network roundtrip
+    await new Promise((res) => setTimeout(res, 750));
     lastSubmissionTimestamp = now;
     lastSubmissionHash = submissionHash;
     return { success: true };
@@ -138,12 +154,17 @@ export async function submitContactForm(
   if (apiUrl) {
     try {
       const payload = {
+        studio: brandConfig.fullName,
         name: data.name.trim(),
         email: data.email.trim(),
-        brand: data.brand?.trim() || "",
-        service: data.service || "Unspecified",
+        brand: data.brand.trim(),
+        service: data.service.trim(),
         message: data.message.trim(),
-        to: "hello@aureabiazon.com",
+        website: data.website?.trim() || "",
+        budget: data.budget?.trim() || "",
+        timeline: data.timeline?.trim() || "",
+        referenceLinks: data.referenceLinks?.trim() || "",
+        to: brandConfig.contactEmail,
         replyTo: data.email.trim(),
         submittedAt: new Date().toISOString(),
       };
@@ -161,11 +182,10 @@ export async function submitContactForm(
         return {
           success: false,
           error:
-            "Your enquiry couldn't be confirmed. Please try again, or contact me directly by email.",
+            "Your enquiry couldn't be confirmed. Please try again, or reach us directly via email.",
         };
       }
 
-      // Record successful submission
       lastSubmissionTimestamp = now;
       lastSubmissionHash = submissionHash;
       return { success: true };
@@ -173,17 +193,15 @@ export async function submitContactForm(
       return {
         success: false,
         error:
-          "Your enquiry couldn't be confirmed. Please try again, or contact me directly by email.",
+          "Your enquiry couldn't be confirmed. Please try again, or reach us directly via email.",
       };
     }
   }
 
-  // Unconfigured state: Do NOT fake success, do NOT show thank-you animation,
-  // report honest actionable configuration notice.
+  // Unconfigured state: Honest actionable notice
   return {
     success: false,
     unconfigured: true,
-    error:
-      "Contact backend is not configured yet (missing VITE_CONTACT_API_URL). Please configure an email API endpoint or contact hello@aureabiazon.com directly.",
+    error: `Contact backend is not configured yet (missing VITE_CONTACT_API_URL). Please connect an enquiry webhook or contact ${brandConfig.contactEmail}.`,
   };
 }

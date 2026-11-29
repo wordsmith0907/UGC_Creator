@@ -15,17 +15,17 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h1 className="font-serif text-7xl text-foreground">404</h1>
+        <h2 className="mt-4 text-xl font-medium text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-primary-foreground transition-colors hover:opacity-90"
           >
-            Go home
+            Return to Studio
           </Link>
         </div>
       </div>
@@ -40,7 +40,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-xl font-medium tracking-tight text-foreground">
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -52,13 +52,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-xs font-medium uppercase tracking-wider text-primary-foreground transition-opacity hover:opacity-90"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center justify-center rounded-full border border-border bg-background px-5 py-2 text-xs font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-secondary"
           >
             Go home
           </a>
@@ -73,12 +73,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aurea Biazon — UGC Creator" },
-      { name: "description", content: "Authentic UGC and visual storytelling for beauty, lifestyle and food brands." },
-      { property: "og:title", content: "Aurea Biazon — UGC Creator" },
-      { property: "og:description", content: "Authentic UGC and visual storytelling for beauty, lifestyle and food brands." },
+      { title: "Designmela Studio | AI Visual Production, Video & Creative Content" },
+      {
+        name: "description",
+        content:
+          "Designmela Studio creates AI-powered product visuals, engaging videos and distinctive social media content for modern brands.",
+      },
+      { name: "theme-color", content: "#F4F1E9" },
+      {
+        property: "og:title",
+        content: "Designmela Studio | AI Visual Production, Video & Creative Content",
+      },
+      {
+        property: "og:description",
+        content:
+          "Designmela Studio creates AI-powered product visuals, engaging videos and distinctive social media content for modern brands.",
+      },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Designmela Studio" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content: "Designmela Studio | AI Visual Production, Video & Creative Content",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "We transform products and ideas into distinctive visuals, engaging videos and creative content for modern brands.",
+      },
     ],
     links: [
       {
@@ -92,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap",
       },
     ],
   }),

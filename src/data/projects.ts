@@ -1,203 +1,315 @@
-// =============================================================================
-// ASSET MANIFEST — Aurea Biazon Portfolio
-// =============================================================================
-// Every temporary stock asset is catalogued here so you can replace any image
-// or video with Aurea's approved media without touching component layout.
-//
-// 👉 TO REPLACE AN ASSET: Change the `image` or `video` URL and update
-//    `poster`, `alt`, `isPlaceholder`, and `source` fields accordingly.
-// =============================================================================
-
-export interface ProjectAsset {
-  id: string;
-  section: "work" | "about" | "contact";
-  title: string;
-  category: string;
-  description: string;
-  image: string;
-  video?: string;
-  poster?: string;
-  alt: string;
-  isPlaceholder: boolean;
-  source: string;
-  license: string;
-}
-
 import { cloudinaryMedia } from "./cloudinary-media";
 
-export interface WorkProject {
+// =============================================================================
+// CENTRAL PORTFOLIO & SERVICES DATA — Designmela Studio
+// =============================================================================
+// 👉 TO REPLACE PLACEHOLDER MEDIA:
+//    Update `image`, `video`, `preview3s`, `poster`, `originalImage`,
+//    `variations`, `alt`, and set `isPlaceholder: false` on each final item.
+//    All layouts automatically adapt from this data configuration.
+// =============================================================================
+
+export const PORTFOLIO_CATEGORIES = [
+  "All",
+  "Visual Production",
+  "Video Production",
+  "Social Media & Content",
+  "One Product, Multiple Concepts",
+] as const;
+
+export type PortfolioCategoryFilter = (typeof PORTFOLIO_CATEGORIES)[number];
+export type StudioCategory = Exclude<PortfolioCategoryFilter, "All">;
+
+export interface StudioProjectVariation {
+  label: string;
+  image: string;
+  alt: string;
+}
+
+export interface StudioProject {
   id: string;
   number: string;
   title: string;
-  category: string;
-  description: string;
+  productIndustry: string;
+  category: StudioCategory;
+  concept: string;
   image: string;
   video?: string;
+  preview3s?: string;
   poster?: string;
-  alt: string;
+  aspectRatio?: "4/5" | "3/4" | "1/1";
+  originalImage?: string;
+  variations?: StudioProjectVariation[];
   isPlaceholder: boolean;
   source: string;
 }
 
-// =============================================================================
-// SELECTED WORK — 6 Curated Projects
-// =============================================================================
-// These are temporary concept titles and descriptions, NOT actual Aurea project
-// credits. Keep them editable and do not imply they represent completed client
-// campaigns.
-// =============================================================================
-export const workProjects: WorkProject[] = [
+// Legacy alias kept for backwards type compatibility if referenced elsewhere
+export type WorkProject = StudioProject;
+
+export const studioProjects: StudioProject[] = [
   {
-    id: "work-01",
+    id: "proj-01",
     number: "01",
-    title: "The Beauty Ritual",
-    category: "Beauty & Self-Care",
-    description:
-      "A closer look at the little rituals that make everyday moments feel special.",
+    title: "Botanical Formulation Study",
+    productIndustry: "Skincare · Product Campaign",
+    category: "Visual Production",
+    concept:
+      "Warm stone framing and soft morning shadows engineered to elevate hero packaging without visual clutter.",
     image:
-      "https://images.pexels.com/photos/3762466/pexels-photo-3762466.jpeg?auto=compress&cs=tinysrgb&w=800",
-    video: cloudinaryMedia.videos.video1,
-    poster: cloudinaryMedia.posters.poster1,
-    alt: "Woman applying skincare in natural light",
+      "https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=900",
+    aspectRatio: "4/5",
     isPlaceholder: true,
-    source: "Pexels / Andrea Piacquadio",
+    source: "Placeholder Stock / Monstera Production",
   },
   {
-    id: "work-02",
+    id: "proj-02",
     number: "02",
-    title: "Details That Matter",
-    category: "Skincare & Product",
-    description:
-      "Texture, light, and thoughtful product storytelling, captured up close.",
-    image:
-      "https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&w=800",
-    video: cloudinaryMedia.videos.video3,
-    poster: cloudinaryMedia.posters.poster3,
-    alt: "Skincare products arranged with warm lighting",
-    isPlaceholder: true,
-    source: "Pexels / Karolina Kaboompics",
-  },
-  {
-    id: "work-03",
-    number: "03",
-    title: "A Taste of Something Good",
-    category: "Food & Beverage",
-    description:
-      "The colors, textures, and moments that make food impossible to scroll past.",
-    image:
-      "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=800",
-    video: cloudinaryMedia.videos.video5,
-    poster: cloudinaryMedia.posters.poster5,
-    alt: "Artisan coffee preparation with latte art",
-    isPlaceholder: true,
-    source: "Pexels / Chevanon Photography",
-  },
-  {
-    id: "work-04",
-    number: "04",
-    title: "The Everyday Edit",
-    category: "Lifestyle",
-    description:
-      "Relatable lifestyle moments with an effortless, personal feel.",
-    image:
-      "https://images.pexels.com/photos/3771120/pexels-photo-3771120.jpeg?auto=compress&cs=tinysrgb&w=800",
-    video: cloudinaryMedia.videos.video7,
-    poster: cloudinaryMedia.posters.poster7,
-    alt: "Woman in warm interior enjoying everyday routine",
-    isPlaceholder: true,
-    source: "Pexels / Andrea Piacquadio",
-  },
-  {
-    id: "work-05",
-    number: "05",
-    title: "Naturally You",
-    category: "Beauty · Lifestyle",
-    description:
-      "Authentic beauty storytelling with personality at the center.",
-    image:
-      "https://images.pexels.com/photos/3373716/pexels-photo-3373716.jpeg?auto=compress&cs=tinysrgb&w=800",
+    title: "Daily Ritual — Creator Showcase",
+    productIndustry: "Beauty & Self-Care · Short-Form Video",
+    category: "Video Production",
+    concept:
+      "Creator-style AI UGC product demonstration paced for natural retention and organic social feeds.",
+    image: cloudinaryMedia.posters.poster1,
     video: cloudinaryMedia.videos.video1,
+    preview3s: cloudinaryMedia.previews3s.video1,
     poster: cloudinaryMedia.posters.poster1,
-    alt: "Creator demonstrating beauty product application",
+    aspectRatio: "4/5",
     isPlaceholder: true,
-    source: "Pexels / Cottonbro Studio",
+    source: "Placeholder / Cloudinary Ringview Set",
   },
   {
-    id: "work-06",
-    number: "06",
-    title: "The Still Collection",
-    category: "Photography",
-    description:
-      "Thoughtfully composed imagery where light, texture, and detail tell the story.",
+    id: "proj-03",
+    number: "03",
+    title: "Four Directions from One Vessel",
+    productIndustry: "Botanical Serum · Concept Exploration",
+    category: "One Product, Multiple Concepts",
+    concept:
+      "One neutral studio packshot reimagined across daylight, mineral, editorial, and vanity environments.",
     image:
-      "https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=800",
-    alt: "Editorial still-life with skincare products and botanicals",
+      "https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&w=900",
+    aspectRatio: "4/5",
+    originalImage:
+      "https://images.pexels.com/photos/4465124/pexels-photo-4465124.jpeg?auto=compress&cs=tinysrgb&w=800",
+    variations: [
+      {
+        label: "Botanical Light",
+        image:
+          "https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=600",
+        alt: "Botanical direction variation (placeholder)",
+      },
+      {
+        label: "Mineral Stone",
+        image:
+          "https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&w=600",
+        alt: "Mineral stone direction variation (placeholder)",
+      },
+      {
+        label: "Lifestyle Context",
+        image:
+          "https://images.pexels.com/photos/3762466/pexels-photo-3762466.jpeg?auto=compress&cs=tinysrgb&w=600",
+        alt: "Lifestyle application direction variation (placeholder)",
+      },
+    ],
     isPlaceholder: true,
-    source: "Pexels / Monstera Production",
+    source: "Placeholder Stock / Concept Demonstration",
+  },
+  {
+    id: "proj-04",
+    number: "04",
+    title: "Alpine Light — Lifestyle in Motion",
+    productIndustry: "Outdoor & Apparel · Short-Form Video",
+    category: "Video Production",
+    concept:
+      "Natural daylight pacing and open-air movement crafted for creator-style reels and brand storytelling.",
+    image: cloudinaryMedia.posters.poster5,
+    video: cloudinaryMedia.videos.video5,
+    preview3s: cloudinaryMedia.previews3s.video5,
+    poster: cloudinaryMedia.posters.poster5,
+    aspectRatio: "4/5",
+    isPlaceholder: true,
+    source: "Placeholder / Cloudinary Ringview Set",
+  },
+  {
+    id: "proj-05",
+    number: "05",
+    title: "Seasonal Launch Grid & Stories",
+    productIndustry: "Modern Consumer Brand · Social System",
+    category: "Social Media & Content",
+    concept:
+      "Cohesive carousel layouts, announcement stills, and 9:16 story frames designed for visual consistency.",
+    image:
+      "https://images.pexels.com/photos/3771120/pexels-photo-3771120.jpeg?auto=compress&cs=tinysrgb&w=900",
+    video: cloudinaryMedia.videos.video7,
+    preview3s: cloudinaryMedia.previews3s.video7,
+    poster: cloudinaryMedia.posters.poster7,
+    aspectRatio: "4/5",
+    isPlaceholder: true,
+    source: "Placeholder / Cloudinary + Pexels",
+  },
+  {
+    id: "proj-06",
+    number: "06",
+    title: "Tactile Surfaces & Form",
+    productIndustry: "Personal Care · E-Commerce Stills",
+    category: "Visual Production",
+    concept:
+      "Clean, editorial e-commerce visuals built to pair minimalist typography with material texture.",
+    image:
+      "https://images.pexels.com/photos/3762466/pexels-photo-3762466.jpeg?auto=compress&cs=tinysrgb&w=900",
+    aspectRatio: "4/5",
+    isPlaceholder: true,
+    source: "Placeholder Stock / Andrea Piacquadio",
+  },
+  {
+    id: "proj-07",
+    number: "07",
+    title: "Packaging Mood Matrix",
+    productIndustry: "Beauty · Multi-Environment Series",
+    category: "One Product, Multiple Concepts",
+    concept:
+      "Consistent label fidelity preserved across contrasting seasonal colour palettes and lighting setups.",
+    image:
+      "https://images.pexels.com/photos/3373716/pexels-photo-3373716.jpeg?auto=compress&cs=tinysrgb&w=900",
+    aspectRatio: "4/5",
+    originalImage:
+      "https://images.pexels.com/photos/4465124/pexels-photo-4465124.jpeg?auto=compress&cs=tinysrgb&w=800",
+    variations: [
+      {
+        label: "Warm Dusk",
+        image:
+          "https://images.pexels.com/photos/3373716/pexels-photo-3373716.jpeg?auto=compress&cs=tinysrgb&w=600",
+        alt: "Warm dusk variation (placeholder)",
+      },
+      {
+        label: "Editorial Vanity",
+        image:
+          "https://images.pexels.com/photos/3771120/pexels-photo-3771120.jpeg?auto=compress&cs=tinysrgb&w=600",
+        alt: "Editorial vanity variation (placeholder)",
+      },
+    ],
+    isPlaceholder: true,
+    source: "Placeholder Stock / Cottonbro Studio",
+  },
+  {
+    id: "proj-08",
+    number: "08",
+    title: "Editorial Social Series — Campaign Cadence",
+    productIndustry: "Beverage & Lifestyle · Monthly Content",
+    category: "Social Media & Content",
+    concept:
+      "A balanced mix of product highlights, texture details, and short motion hooks for brand feeds.",
+    image:
+      "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=900",
+    video: cloudinaryMedia.videos.video3,
+    preview3s: cloudinaryMedia.previews3s.video3,
+    poster: cloudinaryMedia.posters.poster3,
+    aspectRatio: "4/5",
+    isPlaceholder: true,
+    source: "Placeholder / Cloudinary + Pexels",
   },
 ];
 
 // =============================================================================
-// ABOUT SECTION — Editorial Portrait Assets
+// SECTION 05 — SERVICES ("What We Create")
 // =============================================================================
-export const aboutAssets = {
-  primary: {
-    image:
-      "https://images.pexels.com/photos/1382730/pexels-photo-1382730.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    alt: "Editorial portrait of Aurea Biazon in warm natural light",
-    isPlaceholder: true,
-    source: "Pexels / Tuấn Kiệt Jr.",
-  },
-  secondary: {
-    image:
-      "https://images.pexels.com/photos/1382732/pexels-photo-1382732.jpeg?auto=compress&cs=tinysrgb&w=800",
-    alt: "Creative lifestyle and botanical styling details",
-    isPlaceholder: true,
-    source: "Pexels / Tuấn Kiệt Jr.",
-  },
-};
+export interface StudioServiceGroup {
+  id: string;
+  number: string;
+  title: string;
+  enquiryValue: "AI Visual Production" | "AI Video Production" | "Social Media & Content";
+  description: string;
+  note?: string;
+  items: string[];
+  media: {
+    image: string;
+    video?: string;
+    poster?: string;
+    caption: string;
+    alt: string;
+    isPlaceholder: boolean;
+  };
+}
 
-// =============================================================================
-// SERVICES DATA
-// =============================================================================
-export const services = [
+export const studioServices: StudioServiceGroup[] = [
   {
-    id: "svc-01",
+    id: "svc-visual",
     number: "01",
-    title: "UGC Video Creation",
+    title: "AI Visual Production",
+    enquiryValue: "AI Visual Production",
     description:
-      "Natural, engaging short-form videos designed to showcase products and experiences through authentic storytelling.",
-    formats: [
-      "Product demonstrations",
-      "Beauty and self-care routines",
-      "Lifestyle content",
-      "Food and beverage content",
-      "Short-form social videos",
+      "Distinctive product and brand imagery developed through thoughtful creative direction and AI-powered production.",
+    items: [
+      "AI Product Photography",
+      "AI Lifestyle Photography",
+      "AI Model Photography",
+      "AI Virtual Influencer Imagery",
+      "AI E-commerce Product Images",
+      "AI Campaign Visuals",
+      "AI Conceptual Product Imagery",
+      "Product & Packaging Mockups",
+      "Seasonal Campaign Visuals",
     ],
+    media: {
+      image:
+        "https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=900",
+      caption: "Direction & lighting study — Visual Production (Placeholder)",
+      alt: "Minimal product photography still life with warm stone lighting (placeholder)",
+      isPlaceholder: true,
+    },
   },
   {
-    id: "svc-02",
+    id: "svc-video",
     number: "02",
-    title: "Product & Lifestyle Photography",
+    title: "AI Video Production",
+    enquiryValue: "AI Video Production",
     description:
-      "Thoughtfully composed imagery that brings attention to the textures, details, and personality of a product or experience.",
-    formats: [
-      "Product photography",
-      "Lifestyle imagery",
-      "Beauty and self-care photography",
-      "Food photography",
+      "Engaging product videos and creator-style content designed to bring products, people and ideas to life.",
+    note: "Focused on short-form product showcases, creator-style AI UGC and social reels. Cinematic multi-scene brand films are currently in development.",
+    items: [
+      "AI UGC Videos",
+      "AI Product Showcase Videos",
+      "AI Promotional Videos",
+      "AI Virtual Influencer Videos",
+      "AI Spokesperson Videos",
+      "AI Product Demonstrations",
+      "AI ASMR Videos",
+      "Short-form Reels & Videos",
     ],
+    media: {
+      image: cloudinaryMedia.posters.poster1,
+      video: cloudinaryMedia.previews3s.video1,
+      poster: cloudinaryMedia.posters.poster1,
+      caption: "Short-form AI video preview — 3s loop (Placeholder)",
+      alt: "AI short-form product video preview frame (placeholder)",
+      isPlaceholder: true,
+    },
   },
   {
-    id: "svc-03",
+    id: "svc-social",
     number: "03",
-    title: "Creative Content Packages",
+    title: "Social Media & Content",
+    enquiryValue: "Social Media & Content",
     description:
-      "A considered mix of visual assets for brands looking to tell a more complete story across their digital presence.",
-    formats: [
-      "Short-form videos",
-      "Product photographs",
-      "Multiple creative concepts",
+      "Thoughtfully designed content that helps brands maintain a distinctive and consistent visual presence.",
+    items: [
+      "Social Media Post Design",
+      "Carousel Design",
+      "Instagram Story Design",
+      "Social Media Reels",
+      "Monthly Content Packages",
+      "Product Launch Content",
+      "Brand Campaign Content",
+      "Festival & Seasonal Content",
     ],
+    media: {
+      image:
+        "https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&w=900",
+      video: cloudinaryMedia.previews3s.video5,
+      poster: cloudinaryMedia.posters.poster5,
+      caption: "Multi-format social suite — Feed, Carousel & Story (Placeholder)",
+      alt: "Social media campaign visuals styled in cohesive editorial palette (placeholder)",
+      isPlaceholder: true,
+    },
   },
 ];

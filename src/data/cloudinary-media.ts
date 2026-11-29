@@ -47,22 +47,19 @@ export const cloudinaryMedia = {
 export function getCloudinaryPreviewUrl(
   fullVideoUrl: string,
   durationSeconds: number = 3,
-  startOffsetSeconds: number = 0
+  startOffsetSeconds: number = 0,
 ): string {
   if (!fullVideoUrl.includes("/video/upload/")) return fullVideoUrl;
   return fullVideoUrl.replace(
     "/video/upload/",
-    `/video/upload/so_${startOffsetSeconds},du_${durationSeconds},q_auto,f_auto/`
+    `/video/upload/so_${startOffsetSeconds},du_${durationSeconds},q_auto,f_auto/`,
   );
 }
 
 /**
  * Utility to generate instant poster frame from video URL
  */
-export function getCloudinaryPosterUrl(
-  fullVideoUrl: string,
-  offsetSeconds: number = 0
-): string {
+export function getCloudinaryPosterUrl(fullVideoUrl: string, offsetSeconds: number = 0): string {
   if (!fullVideoUrl.includes("/video/upload/")) return fullVideoUrl;
   return fullVideoUrl
     .replace("/video/upload/", `/video/upload/so_${offsetSeconds},q_auto,f_auto/`)

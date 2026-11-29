@@ -1,26 +1,25 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState, useCallback, useMemo, type PointerEvent } from "react";
 import {
-  useEffect,
-  useRef,
-  useState,
-  useCallback,
-  type PointerEvent,
-} from "react";
-import {
-  workProjects,
-  aboutAssets,
-  services,
-  type WorkProject,
+  PORTFOLIO_CATEGORIES,
+  studioProjects,
+  studioServices,
+  type PortfolioCategoryFilter,
+  type StudioProject,
 } from "../data/projects";
-import { EditorialContact } from "../components/EditorialContact";
 import {
-  ServiceVideoPreview,
-  type ServiceVideoPreviewItem,
-} from "../components/ServiceVideoPreview";
-import { cloudinaryMedia } from "../data/cloudinary-media";
+  brandConfig,
+  navigationLinks,
+  heroConfig,
+  comingSoonConfig,
+  aboutConfig,
+} from "../data/studio-config";
+import { EditorialContact } from "../components/EditorialContact";
+import { OneProductConcepts } from "../components/OneProductConcepts";
+import { ProjectLightbox } from "../components/ProjectLightbox";
 
 // =============================================================================
-// RING CAROUSEL CONSTANTS (Hero — DO NOT MODIFY)
+// RING CAROUSEL CONSTANTS (Hero — Preserved Geometry & Physics)
 // =============================================================================
 const panelWidth = 360;
 const panelGap = 10;
@@ -31,116 +30,30 @@ const dragSensitivity = 0.25;
 const inertiaFrictionPerFrame = 0.94;
 const inertiaStopVelocity = 0.05;
 
-const assets = [
-  cloudinaryMedia.photos.photo0,
-  cloudinaryMedia.videos.video1,
-  cloudinaryMedia.photos.photo2,
-  cloudinaryMedia.videos.video3,
-  cloudinaryMedia.photos.photo4,
-  cloudinaryMedia.videos.video5,
-  cloudinaryMedia.photos.photo6,
-  cloudinaryMedia.videos.video7,
-];
-const posters = [
-  cloudinaryMedia.posters.poster1,
-  cloudinaryMedia.posters.poster3,
-  cloudinaryMedia.posters.poster5,
-  cloudinaryMedia.posters.poster7,
-];
-
 // =============================================================================
-// SERVICES VIDEO PREVIEWS (3-Second Hover Loops via Cloudinary)
-// =============================================================================
-const serviceVideoPreviews: ServiceVideoPreviewItem[] = [
-  {
-    id: "svc-01",
-    video: cloudinaryMedia.previews3s.video1,
-    poster: cloudinaryMedia.posters.poster1,
-    title: "UGC Video Creation",
-  },
-  {
-    id: "svc-02",
-    video: cloudinaryMedia.previews3s.video3,
-    poster: cloudinaryMedia.posters.poster3,
-    title: "Product & Lifestyle Photography",
-  },
-  {
-    id: "svc-03",
-    video: cloudinaryMedia.previews3s.video5,
-    poster: cloudinaryMedia.posters.poster5,
-    title: "Creative Content Packages",
-  },
-];
-
-// =============================================================================
-// BRAND LOGOS (Temporary Placeholders)
-// 👉 SWAP REAL BRAND LOGO URLs HERE:
-// =============================================================================
-const brandLogoRows: string[][] = [
-  [
-    cloudinaryMedia.photos.photo0,
-    cloudinaryMedia.posters.poster1,
-    cloudinaryMedia.photos.photo2,
-    cloudinaryMedia.posters.poster3,
-    cloudinaryMedia.photos.photo4,
-    cloudinaryMedia.posters.poster5,
-    cloudinaryMedia.photos.photo6,
-    cloudinaryMedia.posters.poster7,
-    cloudinaryMedia.photos.photo0,
-  ],
-  [
-    cloudinaryMedia.photos.photo2,
-    cloudinaryMedia.posters.poster3,
-    cloudinaryMedia.photos.photo4,
-    cloudinaryMedia.posters.poster5,
-    cloudinaryMedia.photos.photo6,
-    cloudinaryMedia.posters.poster7,
-    cloudinaryMedia.photos.photo0,
-    cloudinaryMedia.posters.poster1,
-    cloudinaryMedia.photos.photo2,
-  ],
-  [
-    cloudinaryMedia.photos.photo4,
-    cloudinaryMedia.posters.poster5,
-    cloudinaryMedia.photos.photo6,
-    cloudinaryMedia.posters.poster7,
-    cloudinaryMedia.photos.photo0,
-    cloudinaryMedia.posters.poster1,
-    cloudinaryMedia.photos.photo2,
-    cloudinaryMedia.posters.poster3,
-    cloudinaryMedia.photos.photo4,
-  ],
-  [
-    cloudinaryMedia.photos.photo6,
-    cloudinaryMedia.posters.poster7,
-    cloudinaryMedia.photos.photo0,
-    cloudinaryMedia.posters.poster1,
-    cloudinaryMedia.photos.photo2,
-    cloudinaryMedia.posters.poster3,
-    cloudinaryMedia.photos.photo4,
-    cloudinaryMedia.posters.poster5,
-    cloudinaryMedia.photos.photo6,
-  ],
-];
-
-// =============================================================================
-// ROUTE DEFINITION
+// ROUTE DEFINITION & SEO METADATA
 // =============================================================================
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aurea Biazon — UGC Creator" },
+      {
+        title: "Designmela Studio | AI Visual Production, Video & Creative Content",
+      },
       {
         name: "description",
         content:
-          "Authentic UGC and visual storytelling for beauty, lifestyle and food brands.",
+          "Designmela Studio creates AI-powered product visuals, engaging videos and distinctive social media content for modern brands.",
       },
-      { property: "og:title", content: "Aurea Biazon — UGC Creator" },
+      {
+        property: "og:title",
+        content: "Designmela Studio | AI Visual Production, Video & Creative Content",
+      },
       {
         property: "og:description",
         content:
-          "Authentic UGC and visual storytelling for beauty, lifestyle and food brands.",
+          "Designmela Studio creates AI-powered product visuals, engaging videos and distinctive social media content for modern brands.",
       },
+      { property: "og:image", content: brandConfig.ogImagePlaceholder },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -149,47 +62,50 @@ export const Route = createFileRoute("/")({
 });
 
 // =============================================================================
-// SELECTED WORK PROJECT CARD COMPONENT
+// PORTFOLIO CARD COMPONENT (Lazy Video Preview on Hover + Click Lightbox)
 // =============================================================================
-function ProjectCard({
+function PortfolioCard({
   project,
   onOpen,
 }: {
-  project: WorkProject;
-  onOpen: (p: WorkProject) => void;
+  project: StudioProject;
+  onOpen: (p: StudioProject) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [hasRequestedVideo, setHasRequestedVideo] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  const previewSource = project.preview3s || project.video;
+
   const handleMouseEnter = () => {
-    if (project.video && videoRef.current) {
-      videoRef.current.currentTime = 0;
-      videoRef.current
+    if (!previewSource) return;
+    setHasRequestedVideo(true);
+    requestAnimationFrame(() => {
+      const vid = videoRef.current;
+      if (!vid) return;
+      vid.currentTime = 0;
+      vid
         .play()
         .then(() => setIsPlaying(true))
         .catch(() => {});
-    }
+    });
   };
 
   const handleMouseLeave = () => {
-    if (project.video && videoRef.current) {
+    if (videoRef.current) {
       videoRef.current.pause();
       setIsPlaying(false);
     }
   };
 
   return (
-    <article
-      className="sw-card"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
+    <article className="sc-card" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
       <div
-        className="sw-card-media"
+        className="sc-card-media"
         onClick={() => onOpen(project)}
         role="button"
         tabIndex={0}
-        aria-label={`View ${project.title}`}
+        aria-label={`View ${project.title} (${project.category})`}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -197,83 +113,235 @@ function ProjectCard({
           }
         }}
       >
-        {project.video ? (
-          <>
-            <video
-              ref={videoRef}
-              src={project.video}
-              poster={project.poster || project.image}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-            />
-            <div
-              className={`sw-card-poster-fade ${isPlaying ? "is-playing" : ""}`}
-            >
-              <img
-                src={project.poster || project.image}
-                alt={project.alt}
-                loading="lazy"
-                draggable={false}
-              />
-            </div>
-          </>
-        ) : (
-          <img
-            src={project.image}
-            alt={project.alt}
-            loading="lazy"
-            draggable={false}
+        <img
+          src={project.poster || project.image}
+          alt={`${project.title} — ${project.productIndustry}`}
+          loading="lazy"
+          draggable={false}
+          className={`sc-card-poster ${isPlaying ? "is-hidden" : ""}`}
+        />
+
+        {previewSource && hasRequestedVideo && (
+          <video
+            ref={videoRef}
+            src={previewSource}
+            poster={project.poster || project.image}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="sc-card-video"
           />
         )}
+
+        <div className="sc-card-badges">
+          <span className="sc-card-index">{project.number}</span>
+          {project.video && (
+            <span className="sc-card-media-type" aria-label="Video project">
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 12 12"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M2.5 1.8L10 6L2.5 10.2V1.8Z" />
+              </svg>
+              Video
+            </span>
+          )}
+        </div>
       </div>
-      <div className="sw-card-info">
-        <h3 className="sw-card-title">{project.title}</h3>
-        <p className="sw-card-category">{project.category}</p>
-        <p className="sw-card-desc">{project.description}</p>
+
+      <div className="sc-card-info">
+        <div className="sc-card-meta">
+          <span className="sc-card-category">{project.category}</span>
+          <span className="sc-card-dot" aria-hidden="true">
+            ·
+          </span>
+          <span className="sc-card-industry">{project.productIndustry}</span>
+        </div>
+        <h3 className="sc-card-title">{project.title}</h3>
+        <p className="sc-card-concept">{project.concept}</p>
       </div>
     </article>
   );
 }
 
 // =============================================================================
-// MAIN COMPONENT
+// SERVICE 02 INTERACTIVE VIDEO TILE (Lazy Hover Preview)
+// =============================================================================
+function ServiceVideoShowcaseTile({
+  video,
+  poster,
+  alt,
+  caption,
+}: {
+  video?: string | undefined;
+  poster?: string | undefined;
+  alt: string;
+  caption: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [activated, setActivated] = useState(false);
+  const [playing, setPlaying] = useState(false);
+
+  const startPreview = () => {
+    if (!video) return;
+    setActivated(true);
+    requestAnimationFrame(() => {
+      const vid = videoRef.current;
+      if (!vid) return;
+      vid.currentTime = 0;
+      vid
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => {});
+    });
+  };
+
+  const stopPreview = () => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+      setPlaying(false);
+    }
+  };
+
+  return (
+    <figure
+      className="svc-media-figure svc-media-figure--video"
+      onMouseEnter={startPreview}
+      onMouseLeave={stopPreview}
+      onClick={() => (playing ? stopPreview() : startPreview())}
+    >
+      <div className="svc-media-frame svc-media-frame--dark">
+        <img
+          src={poster}
+          alt={alt}
+          loading="lazy"
+          draggable={false}
+          className={`svc-media-poster ${playing ? "is-hidden" : ""}`}
+        />
+        {video && activated && (
+          <video
+            ref={videoRef}
+            src={video}
+            poster={poster}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="svc-media-video"
+          />
+        )}
+        <span className="svc-video-pill">
+          <span className="svc-video-pill-dot" aria-hidden="true" />
+          {playing ? "Playing 3s Preview" : "Hover or Tap Preview"}
+        </span>
+      </div>
+      <figcaption className="svc-media-caption svc-media-caption--dark">{caption}</figcaption>
+    </figure>
+  );
+}
+
+// =============================================================================
+// MAIN STUDIO PAGE
 // =============================================================================
 function HomePage() {
-  // ---------------------------------------------------------------------------
-  // Ring carousel refs (Hero)
-  // ---------------------------------------------------------------------------
+  // Navigation & scroll state
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeNavSection, setActiveNavSection] = useState<string>("home");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Ring carousel refs (Hero — preserved geometry & inertia)
   const ringRef = useRef<HTMLDivElement>(null);
   const rotation = useRef(0);
   const velocity = useRef(0);
   const dragging = useRef(false);
   const lastPointer = useRef({ x: 0, time: 0 });
 
-  // ---------------------------------------------------------------------------
-  // Selected Work horizontal scroll refs
-  // ---------------------------------------------------------------------------
-  const workSectionRef = useRef<HTMLElement>(null);
-  const workTrackRef = useRef<HTMLDivElement>(null);
+  // Portfolio category filter & lightbox
+  const [activeCategory, setActiveCategory] = useState<PortfolioCategoryFilter>("All");
+  const [activeProject, setActiveProject] = useState<StudioProject | null>(null);
+  const workGridRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
-  const [workProgress, setWorkProgress] = useState(0);
 
-  // ---------------------------------------------------------------------------
-  // Services accordion & floating video preview state
-  // ---------------------------------------------------------------------------
-  const [openService, setOpenService] = useState<string | null>(null);
-  const [hoveredService, setHoveredService] = useState<string | null>(null);
-  const [previewCursorOffset, setPreviewCursorOffset] = useState({ x: 0, y: 0 });
-  const serviceRowRefs = useRef<Record<string, HTMLElement | null>>({});
+  // Contact enquiry prefill state
+  const [selectedServiceForContact, setSelectedServiceForContact] = useState<string | undefined>(
+    undefined,
+  );
+  const [contactOpenSignal, setContactOpenSignal] = useState<number>(0);
 
-  // ---------------------------------------------------------------------------
-  // Video / project lightbox state
-  // ---------------------------------------------------------------------------
-  const [activeProject, setActiveProject] = useState<WorkProject | null>(null);
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "All") return studioProjects;
+    return studioProjects.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
 
-  // ---------------------------------------------------------------------------
-  // Ring carousel animation loop (Hero — preserved exactly)
-  // ---------------------------------------------------------------------------
+  // Smooth navigation + Start a Project triggers
+  const navigateToSection = useCallback((sectionId: string) => {
+    setMobileMenuOpen(false);
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      window.history.pushState(null, "", `#${sectionId}`);
+    }
+  }, []);
+
+  const handleStartProject = useCallback((serviceValue?: string) => {
+    setMobileMenuOpen(false);
+    if (serviceValue) {
+      setSelectedServiceForContact(serviceValue);
+    }
+    setContactOpenSignal((n) => n + 1);
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: "smooth" });
+      window.history.pushState(null, "", "#contact");
+    }
+  }, []);
+
+  // Scroll listener for subtle sticky header background & active nav tracking
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = navigationLinks.map((n) => n.sectionId);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveNavSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: 0.05 },
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Escape closes mobile menu
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileMenuOpen]);
+
+  // Ring carousel animation loop (preserved)
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -290,15 +358,15 @@ function HomePage() {
           if (Math.abs(velocity.current) >= inertiaStopVelocity) {
             const frames = dt / 16;
             const decay = Math.pow(inertiaFrictionPerFrame, frames);
-            rotation.current +=
-              (velocity.current * (1 - decay)) / (1 - inertiaFrictionPerFrame);
+            rotation.current += (velocity.current * (1 - decay)) / (1 - inertiaFrictionPerFrame);
             velocity.current *= decay;
           } else {
             velocity.current = 0;
           }
         }
-        if (ringRef.current)
+        if (ringRef.current) {
           ringRef.current.style.transform = `rotateY(${rotation.current}deg)`;
+        }
       }
 
       frame = requestAnimationFrame(animate);
@@ -308,71 +376,11 @@ function HomePage() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  // ---------------------------------------------------------------------------
-  // Selected Work — horizontal scroll engine (desktop only)
-  // ---------------------------------------------------------------------------
+  // Editorial VIEW cursor on portfolio cards (desktop fine pointer only)
   useEffect(() => {
-    const section = workSectionRef.current;
-    const track = workTrackRef.current;
-    if (!section || !track) return;
-
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const isMobile = () => window.innerWidth < 768;
-
-    let ticking = false;
-
-    const onScroll = () => {
-      if (isMobile() || motion.matches) return;
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(() => {
-          const rect = section.getBoundingClientRect();
-          const sectionHeight = section.offsetHeight;
-          const viewportHeight = window.innerHeight;
-          const scrollableDistance = sectionHeight - viewportHeight;
-
-          if (scrollableDistance <= 0) {
-            ticking = false;
-            return;
-          }
-
-          // p = 0 when section top hits viewport top, p = 1 when bottom of section reaches bottom of viewport
-          const scrolled = -rect.top;
-          const p = Math.max(0, Math.min(1, scrolled / scrollableDistance));
-
-          setWorkProgress(p);
-
-          const trackWidth = track.scrollWidth;
-          const viewportWidth = window.innerWidth;
-          const maxTranslate = trackWidth - viewportWidth;
-
-          if (maxTranslate > 0) {
-            const x = -p * maxTranslate;
-            track.style.transform = `translate3d(${x}px, 0, 0)`;
-          }
-
-          ticking = false;
-        });
-      }
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    onScroll();
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  // ---------------------------------------------------------------------------
-  // Selected Work — Custom editorial VIEW cursor (desktop only)
-  // ---------------------------------------------------------------------------
-  useEffect(() => {
-    const track = workTrackRef.current;
+    const grid = workGridRef.current;
     const cursor = cursorRef.current;
-    if (!track || !cursor) return;
+    if (!grid || !cursor) return;
 
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -400,20 +408,14 @@ function HomePage() {
       rafId = requestAnimationFrame(render);
     };
 
-    const updateHoverState = (
-      x: number,
-      y: number,
-      target?: EventTarget | null
-    ) => {
+    const updateHoverState = (x: number, y: number, target?: EventTarget | null) => {
       if (document.body.style.overflow === "hidden") {
         isHovering = false;
         return;
       }
-      const el =
-        (target instanceof HTMLElement ? target : null) ||
-        document.elementFromPoint(x, y);
-      const cardMedia = el?.closest(".sw-card-media");
-      if (cardMedia && track.contains(cardMedia)) {
+      const el = (target instanceof HTMLElement ? target : null) || document.elementFromPoint(x, y);
+      const cardMedia = el?.closest(".sc-card-media");
+      if (cardMedia && grid.contains(cardMedia)) {
         if (!isHovering) {
           currentX = x;
           currentY = y;
@@ -451,7 +453,7 @@ function HomePage() {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [activeCategory]);
 
   useEffect(() => {
     if (activeProject && cursorRef.current) {
@@ -459,9 +461,7 @@ function HomePage() {
     }
   }, [activeProject]);
 
-  // ---------------------------------------------------------------------------
-  // Scroll-triggered reveal animations
-  // ---------------------------------------------------------------------------
+  // Subtle scroll-triggered editorial fade-ins
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches) return;
@@ -475,7 +475,7 @@ function HomePage() {
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -48px 0px" },
     );
 
     document.querySelectorAll(".reveal-on-scroll").forEach((el) => {
@@ -485,9 +485,7 @@ function HomePage() {
     return () => observer.disconnect();
   }, []);
 
-  // ---------------------------------------------------------------------------
-  // Pointer handlers (Hero ring — preserved exactly)
-  // ---------------------------------------------------------------------------
+  // Ring pointer handlers
   const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
     dragging.current = true;
@@ -502,69 +500,21 @@ function HomePage() {
     const dt = Math.max(now - lastPointer.current.time, 1);
     rotation.current += delta;
     if (Math.abs(delta) > 0) velocity.current = (delta / dt) * 16;
-    if (ringRef.current)
+    if (ringRef.current) {
       ringRef.current.style.transform = `rotateY(${rotation.current}deg)`;
+    }
     lastPointer.current = { x: event.clientX, time: now };
   };
 
   const onPointerEnd = () => {
-    if (performance.now() - lastPointer.current.time > 80)
+    if (performance.now() - lastPointer.current.time > 80) {
       velocity.current = 0;
+    }
     dragging.current = false;
   };
 
-  // ---------------------------------------------------------------------------
-  // Brand row hover slowdown (preserved exactly)
-  // ---------------------------------------------------------------------------
-  const onRowMouseEnter = (event: React.MouseEvent<HTMLDivElement>) => {
-    const track =
-      event.currentTarget.querySelector<HTMLElement>(".brands-track");
-    if (track) {
-      const animations = track.getAnimations();
-      animations.forEach((anim) => {
-        const a = anim as unknown as {
-          updatePlaybackRate?: (rate: number) => void;
-          playbackRate?: number;
-        };
-        if (typeof a.updatePlaybackRate === "function") {
-          a.updatePlaybackRate(0.7);
-        } else if (typeof a.playbackRate === "number") {
-          a.playbackRate = 0.7;
-        }
-      });
-    }
-  };
-
-  const onRowMouseLeave = (event: React.MouseEvent<HTMLDivElement>) => {
-    const track =
-      event.currentTarget.querySelector<HTMLElement>(".brands-track");
-    if (track) {
-      const animations = track.getAnimations();
-      animations.forEach((anim) => {
-        const a = anim as unknown as {
-          updatePlaybackRate?: (rate: number) => void;
-          playbackRate?: number;
-        };
-        if (typeof a.updatePlaybackRate === "function") {
-          a.updatePlaybackRate(1);
-        } else if (typeof a.playbackRate === "number") {
-          a.playbackRate = 1;
-        }
-      });
-    }
-  };
-
-  // ---------------------------------------------------------------------------
-  // Services accordion toggle
-  // ---------------------------------------------------------------------------
-  const toggleService = useCallback((id: string) => {
-    setOpenService((prev) => (prev === id ? null : id));
-  }, []);
-
-  // ---------------------------------------------------------------------------
-  // Lightbox handlers
-  // ---------------------------------------------------------------------------
-  const openLightbox = useCallback((project: WorkProject) => {
+  // Lightbox controls
+  const openLightbox = useCallback((project: StudioProject) => {
     setActiveProject(project);
     document.body.style.overflow = "hidden";
   }, []);
@@ -574,64 +524,155 @@ function HomePage() {
     document.body.style.overflow = "";
   }, []);
 
-  // Escape key handler for lightbox
-  useEffect(() => {
-    if (!activeProject) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeLightbox();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [activeProject, closeLightbox]);
+  // Services references for clean distinct rendering
+  const visualService = studioServices[0];
+  const videoService = studioServices[1];
+  const socialService = studioServices[2];
 
-
-
-  // ===========================================================================
-  // RENDER
-  // ===========================================================================
   return (
     <>
       {/* ================================================================== */}
-      {/* NAVIGATION (preserved exactly)                                     */}
+      {/* SECTION 01 — HEADER & NAVIGATION                                   */}
       {/* ================================================================== */}
-      <header className="site-nav">
-        <a className="site-nav-brand" href="#work">
-          AUREA BIAZON
+      <header className={`site-nav ${isScrolled ? "is-scrolled" : ""}`}>
+        <a
+          className="site-nav-brand"
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToSection("home");
+          }}
+          aria-label="Designmela Studio Home"
+        >
+          <span className="brand-primary">{brandConfig.primaryName}</span>
+          <span className="brand-secondary">{brandConfig.secondaryName}</span>
         </a>
-        <nav className="site-nav-links" aria-label="Primary">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#rates">Rates</a>
-          <a href="#contact">Contact</a>
+
+        <nav className="site-nav-links" aria-label="Primary Navigation">
+          {navigationLinks.map((item) => {
+            const isActive = activeNavSection === item.sectionId;
+            return (
+              <a
+                key={item.sectionId}
+                href={item.href}
+                className={isActive ? "is-active" : undefined}
+                aria-current={isActive ? "location" : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToSection(item.sectionId);
+                }}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
+
+        <div className="site-nav-actions">
+          <a
+            href="#contact"
+            className="site-nav-cta"
+            onClick={(e) => {
+              e.preventDefault();
+              handleStartProject();
+            }}
+          >
+            Start a Project
+          </a>
+
+          <button
+            type="button"
+            className="site-nav-burger"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+          >
+            <span className={`burger-lines ${mobileMenuOpen ? "is-open" : ""}`}>
+              <span />
+              <span />
+            </span>
+          </button>
+        </div>
       </header>
 
+      {/* Mobile Navigation Drawer */}
+      <div
+        id="mobile-nav-drawer"
+        className={`mobile-drawer ${mobileMenuOpen ? "is-open" : ""}`}
+        aria-hidden={!mobileMenuOpen}
+      >
+        <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)} />
+        <nav className="mobile-drawer-panel" aria-label="Mobile Navigation">
+          <div className="mobile-drawer-links">
+            {navigationLinks.map((item) => (
+              <a
+                key={item.sectionId}
+                href={item.href}
+                className={activeNavSection === item.sectionId ? "is-active" : undefined}
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToSection(item.sectionId);
+                }}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+          <div className="mobile-drawer-footer">
+            <button
+              type="button"
+              className="btn-studio-primary btn-full"
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => handleStartProject()}
+            >
+              Start a Project
+            </button>
+          </div>
+        </nav>
+      </div>
+
       {/* ================================================================== */}
-      {/* HERO (preserved exactly)                                           */}
+      {/* SECTION 02 — HERO                                                  */}
       {/* ================================================================== */}
-      <main id="work" className="hero-experience">
+      <main id="home" className="hero-experience">
         <div className="hero-copy-block">
           <p className="hero-eyebrow">
-            UGC CREATOR · BEAUTY · LIFESTYLE · FOOD
+            <span className="studio-eyebrow-dot" aria-hidden="true" />
+            {heroConfig.eyebrow}
           </p>
-          <h1 className="hero-heading">
-            <span>Beautifully real.</span>
-            <span>Naturally engaging.</span>
-          </h1>
-          <p className="hero-subheadline">
-            Authentic UGC and visual storytelling for beauty, lifestyle and food
-            brands.
-          </p>
-          <div className="hero-cta-wrap">
-            <a href="#selected-work" className="hero-cta">
-              View My Work →
+          <h1 className="hero-heading">{heroConfig.headline}</h1>
+          <p className="hero-subheadline">{heroConfig.subheadline}</p>
+          <div className="hero-cta-group">
+            <a
+              href={heroConfig.primaryCta.href}
+              className="btn-studio-primary"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToSection("our-work");
+              }}
+            >
+              {heroConfig.primaryCta.label}
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href={heroConfig.secondaryCta.href}
+              className="btn-studio-secondary"
+              onClick={(e) => {
+                e.preventDefault();
+                handleStartProject();
+              }}
+            >
+              {heroConfig.secondaryCta.label}
             </a>
           </div>
         </div>
 
+        {/* Preserved 3D RingView Showcase displaying studio visuals */}
         <div
           className="ringview"
-          aria-label="Rotating fashion carousel"
+          aria-label="Interactive showcase of Designmela Studio production visuals"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerEnd}
@@ -640,377 +681,368 @@ function HomePage() {
         >
           <div className="ringview-ring" ref={ringRef}>
             {Array.from({ length: panelCount }, (_, index) => {
-              const asset =
-                assets[index % assets.length] ?? cloudinaryMedia.photos.photo0;
-              const isVideo = index % 2 === 1;
-              const poster =
-                posters[Math.floor((index % assets.length) / 2)] ??
-                cloudinaryMedia.posters.poster1;
+              const panel =
+                heroConfig.ringPanels[index % heroConfig.ringPanels.length] ??
+                heroConfig.ringPanels[0];
+              if (!panel) return null;
               return (
                 <div
-                  className={`ringview-panel ringview-panel-${index % assets.length}`}
+                  className={`ringview-panel ringview-panel-${index % heroConfig.ringPanels.length}`}
                   style={{
                     transform: `rotateY(${index * 22.5}deg) translateZ(-${radius}px)`,
                   }}
                   key={index}
                   aria-hidden="true"
                 >
-                  {isVideo ? (
+                  {panel.type === "video" ? (
                     <video
-                      src={asset}
-                      poster={poster}
+                      src={panel.src}
+                      poster={panel.poster}
                       autoPlay
                       muted
                       loop
                       playsInline
-                      preload="auto"
+                      preload="metadata"
                     />
                   ) : (
-                    <img src={asset} alt="" draggable={false} />
+                    <img src={panel.src} alt="" draggable={false} />
                   )}
                 </div>
               );
             })}
           </div>
         </div>
+
+        <p className="hero-ring-caption">Selected visual studies · Drag ring to explore</p>
       </main>
 
       {/* ================================================================== */}
-      {/* BRANDS I'VE WORKED WITH (preserved exactly)                        */}
+      {/* SECTION 03 — SELECTED CREATIONS (PORTFOLIO)                        */}
       {/* ================================================================== */}
-      <section
-        className="brands-section"
-        aria-label="Brands I've Worked With"
-      >
-        <div className="brands-header">
-          <p className="brands-eyebrow">BRANDS I'VE WORKED WITH</p>
-        </div>
-        <div className="brands-grid">
-          {brandLogoRows.map((row, rowIndex) => {
-            const isLeft = rowIndex % 2 === 0;
-            return (
-              <div
-                className="brands-row"
-                key={rowIndex}
-                onMouseEnter={onRowMouseEnter}
-                onMouseLeave={onRowMouseLeave}
-              >
-                <div
-                  className={`brands-track ${
-                    isLeft ? "brands-track-left" : "brands-track-right"
-                  }`}
-                >
-                  {[0, 1, 2, 3].map((groupIndex) => (
-                    <div
-                      className="brands-group"
-                      key={groupIndex}
-                      aria-hidden={groupIndex > 0 ? "true" : undefined}
-                    >
-                      {row.map((logoSrc, logoIndex) => (
-                        <div
-                          className="brand-badge"
-                          key={`logo-${rowIndex}-${groupIndex}-${logoIndex}`}
-                        >
-                          <img
-                            src={logoSrc}
-                            alt=""
-                            loading="lazy"
-                            draggable={false}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* SELECTED WORK — Horizontal Scroll Gallery                          */}
-      {/* ================================================================== */}
-      <section
-        className="sw-section"
-        id="selected-work"
-        ref={workSectionRef}
-        aria-labelledby="sw-heading"
-      >
-        <div className="sw-sticky">
-          {/* Header */}
-          <div className="sw-header">
-            <p className="sw-eyebrow">SELECTED WORK</p>
-            <h2 className="sw-heading" id="sw-heading">
-              Stories in motion.
-            </h2>
-            <p className="sw-description reveal-on-scroll">
-              From everyday moments to memorable brand stories, explore
-              content created to capture attention and make genuine
-              connections.
+      <section className="sc-section" id="our-work" aria-labelledby="sc-heading">
+        <div className="sc-container">
+          <div className="sc-header-row reveal-on-scroll">
+            <div className="sc-header-copy">
+              <p className="studio-eyebrow">
+                <span className="studio-eyebrow-dot" aria-hidden="true" />
+                PORTFOLIO ARCHIVE
+              </p>
+              <h2 className="sc-heading" id="sc-heading">
+                Selected Creations
+              </h2>
+            </div>
+            <p className="sc-description">
+              A collection of visual ideas, product stories and creative executions.
             </p>
           </div>
 
-          {/* Project Track */}
-          <div className="sw-track" ref={workTrackRef}>
-            {workProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onOpen={openLightbox}
-              />
+          {/* Category Filter Bar */}
+          <div className="sc-filters" role="tablist" aria-label="Filter creations by discipline">
+            {PORTFOLIO_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`sc-filter-btn ${isActive ? "is-active" : ""}`}
+                  onClick={() => setActiveCategory(category)}
+                >
+                  {isActive && <span className="sc-filter-dot" aria-hidden="true" />}
+                  <span>{category}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Editorial Portfolio Grid */}
+          <div className="sc-grid" ref={workGridRef}>
+            {filteredProjects.map((project) => (
+              <PortfolioCard key={project.id} project={project} onOpen={openLightbox} />
             ))}
           </div>
-
-          {/* Progress Bar */}
-          <div className="sw-progress">
-            <div className="sw-progress-track">
-              <div
-                className="sw-progress-fill"
-                style={{ transform: `scaleX(${workProgress})` }}
-              />
-            </div>
-            <span className="sw-progress-counter">
-              {String(
-                Math.min(
-                  workProjects.length,
-                  Math.ceil(workProgress * workProjects.length) || 1
-                )
-              ).padStart(2, "0")}{" "}
-              / {String(workProjects.length).padStart(2, "0")}
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* Mobile swipe gallery (shown only < 768px) */}
-      <section className="sw-mobile-section" aria-label="Selected Work Gallery">
-        <div className="sw-mobile-header">
-          <p className="sw-eyebrow">SELECTED WORK</p>
-          <h2 className="sw-heading">Stories in motion.</h2>
-          <p className="sw-description">
-            From everyday moments to memorable brand stories, explore content
-            created to capture attention and make genuine connections.
-          </p>
-        </div>
-        <div className="sw-mobile-track">
-          {workProjects.map((project) => (
-            <article className="sw-mobile-card" key={project.id}>
-              <div
-                className="sw-card-media"
-                onClick={() => openLightbox(project)}
-                role="button"
-                tabIndex={0}
-                aria-label={`View ${project.title}`}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    openLightbox(project);
-                  }
-                }}
-              >
-                <img
-                  src={project.poster || project.image}
-                  alt={project.alt}
-                  loading="lazy"
-                  draggable={false}
-                />
-              </div>
-              <div className="sw-card-info">
-                <h3 className="sw-card-title">{project.title}</h3>
-                <p className="sw-card-category">{project.category}</p>
-                <p className="sw-card-desc">{project.description}</p>
-              </div>
-            </article>
-          ))}
         </div>
       </section>
 
       {/* ================================================================== */}
-      {/* ABOUT AUREA — Editorial Portrait                                   */}
+      {/* SECTION 04 — SIGNATURE FEATURE: ONE PRODUCT. MULTIPLE CONCEPTS.    */}
+      {/* ================================================================== */}
+      <OneProductConcepts />
+
+      {/* ================================================================== */}
+      {/* SECTION 05 — SERVICES ("WHAT WE CREATE")                           */}
+      {/* ================================================================== */}
+      <section className="services-section" id="services" aria-labelledby="services-heading">
+        <div className="services-container">
+          <div className="services-header reveal-on-scroll">
+            <p className="studio-eyebrow">
+              <span className="studio-eyebrow-dot" aria-hidden="true" />
+              STUDIO DISCIPLINES
+            </p>
+            <h2 className="services-heading" id="services-heading">
+              What We Create
+            </h2>
+            <p className="services-subtext">Three creative disciplines. One studio.</p>
+          </div>
+
+          {/* Discipline 01 — Editorial Light Spread (AI Visual Production) */}
+          {visualService && (
+            <article className="svc-band svc-band--visual reveal-on-scroll">
+              <div className="svc-visual-copy">
+                <div className="svc-title-row">
+                  <span className="svc-index">{visualService.number}</span>
+                  <h3 className="svc-title">{visualService.title}</h3>
+                </div>
+                <p className="svc-desc">{visualService.description}</p>
+
+                <ul className="svc-capabilities-grid">
+                  {visualService.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                <div className="svc-action-row">
+                  <button
+                    type="button"
+                    className="svc-enquire-link"
+                    onClick={() => handleStartProject(visualService.enquiryValue)}
+                  >
+                    Enquire about AI Visual Production
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+
+              <figure className="svc-media-figure svc-media-figure--still">
+                <div className="svc-media-frame">
+                  <img
+                    src={visualService.media.image}
+                    alt={visualService.media.alt}
+                    loading="lazy"
+                    draggable={false}
+                  />
+                </div>
+                <figcaption className="svc-media-caption">{visualService.media.caption}</figcaption>
+              </figure>
+            </article>
+          )}
+
+          {/* Discipline 02 — Deep Charcoal Motion Block (AI Video Production) */}
+          {videoService && (
+            <article className="svc-band svc-band--video reveal-on-scroll">
+              <ServiceVideoShowcaseTile
+                video={videoService.media.video}
+                poster={videoService.media.poster}
+                alt={videoService.media.alt}
+                caption={videoService.media.caption}
+              />
+
+              <div className="svc-video-copy">
+                <div className="svc-title-row svc-title-row--dark">
+                  <span className="svc-index svc-index--dark">{videoService.number}</span>
+                  <h3 className="svc-title svc-title--dark">{videoService.title}</h3>
+                </div>
+                <p className="svc-desc svc-desc--dark">{videoService.description}</p>
+
+                <ul className="svc-capabilities-grid svc-capabilities-grid--dark">
+                  {videoService.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                {videoService.note && <p className="svc-scope-note">{videoService.note}</p>}
+
+                <div className="svc-action-row">
+                  <button
+                    type="button"
+                    className="svc-enquire-link svc-enquire-link--dark"
+                    onClick={() => handleStartProject(videoService.enquiryValue)}
+                  >
+                    Enquire about AI Video Production
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          )}
+
+          {/* Discipline 03 — Structured Multi-Format Split (Social Media & Content) */}
+          {socialService && (
+            <article className="svc-band svc-band--social reveal-on-scroll">
+              <div className="svc-social-copy">
+                <div className="svc-title-row">
+                  <span className="svc-index">{socialService.number}</span>
+                  <h3 className="svc-title">{socialService.title}</h3>
+                </div>
+                <p className="svc-desc">{socialService.description}</p>
+
+                <ul className="svc-capabilities-grid">
+                  {socialService.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                <div className="svc-action-row">
+                  <button
+                    type="button"
+                    className="svc-enquire-link"
+                    onClick={() => handleStartProject(socialService.enquiryValue)}
+                  >
+                    Enquire about Social Media & Content
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="svc-social-formats-panel">
+                <div className="svc-social-tiles">
+                  <div className="svc-social-tile svc-social-tile--post">
+                    <img
+                      src={socialService.media.image}
+                      alt={socialService.media.alt}
+                      loading="lazy"
+                      draggable={false}
+                    />
+                    <span>Feed &amp; Carousel · 4:5</span>
+                  </div>
+                  <div className="svc-social-tile svc-social-tile--story">
+                    <img
+                      src={socialService.media.poster || socialService.media.image}
+                      alt="Vertical story and reels visual format study (placeholder)"
+                      loading="lazy"
+                      draggable={false}
+                    />
+                    <span>Reels &amp; Story · 9:16</span>
+                  </div>
+                </div>
+                <p className="svc-media-caption">{socialService.media.caption}</p>
+              </div>
+            </article>
+          )}
+        </div>
+      </section>
+
+      {/* ================================================================== */}
+      {/* SECTION 06 — COMING SOON ("BEYOND THE FRAME.")                     */}
+      {/* ================================================================== */}
+      <section className="cs-section" id="beyond-the-frame" aria-labelledby="cs-heading">
+        <div className="cs-container reveal-on-scroll">
+          <div className="cs-header">
+            <div className="cs-status-pill">
+              <span className="cs-status-dot" aria-hidden="true" />
+              <span>{comingSoonConfig.statusLabel}</span>
+            </div>
+            <h2 className="cs-heading" id="cs-heading">
+              {comingSoonConfig.heading}
+            </h2>
+            <p className="cs-description">{comingSoonConfig.description}</p>
+          </div>
+
+          <div className="cs-grid">
+            {comingSoonConfig.capabilities.map((cap) => (
+              <div className="cs-card" key={cap.id}>
+                <div className="cs-card-top">
+                  <span className="cs-card-index">{cap.index}</span>
+                  <span className="cs-card-badge">{cap.status}</span>
+                </div>
+                <h3 className="cs-card-title">{cap.title}</h3>
+                <p className="cs-card-desc">{cap.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================== */}
+      {/* SECTION 07 — ABOUT THE STUDIO                                      */}
       {/* ================================================================== */}
       <section className="about-section" id="about" aria-labelledby="about-h">
         <div className="about-layout">
           <div className="about-images">
             <div className="about-img-primary reveal-on-scroll">
               <img
-                src={aboutAssets.primary.image}
-                alt={aboutAssets.primary.alt}
+                src={aboutConfig.visuals.primary.image}
+                alt={aboutConfig.visuals.primary.alt}
                 loading="lazy"
                 draggable={false}
               />
             </div>
             <div className="about-img-secondary reveal-on-scroll">
               <img
-                src={aboutAssets.secondary.image}
-                alt={aboutAssets.secondary.alt}
+                src={aboutConfig.visuals.secondary.image}
+                alt={aboutConfig.visuals.secondary.alt}
                 loading="lazy"
                 draggable={false}
               />
             </div>
           </div>
+
           <div className="about-text">
-            <p className="about-eyebrow-new reveal-on-scroll">
-              BEHIND THE FRAME
+            <p className="studio-eyebrow reveal-on-scroll">
+              <span className="studio-eyebrow-dot" aria-hidden="true" />
+              {aboutConfig.eyebrow}
             </p>
             <h2 className="about-heading-new reveal-on-scroll" id="about-h">
-              Not just content.
-              <br />A point of view.
+              {aboutConfig.heading}
             </h2>
             <div className="about-body-new reveal-on-scroll">
-              <p>Hi, I'm Aurea.</p>
-              <p>
-                I create UGC and visual content inspired by the beauty of
-                everyday moments—from self-care rituals and lifestyle
-                discoveries to food experiences and thoughtfully composed
-                imagery.
-              </p>
-              <p>
-                My creative approach is centered on making content feel natural,
-                relatable, and visually engaging. I love the little details that
-                bring a story to life: the right light, a genuine moment, and a
-                perspective that feels personal.
-              </p>
-              <p>
-                Through video and photography, I bring products and experiences
-                into focus in a way that feels authentic to the people watching.
-              </p>
+              {aboutConfig.paragraphs.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
             </div>
             <a
-              href="#selected-work"
-              className="about-cta reveal-on-scroll"
+              href={aboutConfig.ctaHref}
+              className="btn-studio-secondary reveal-on-scroll"
               onClick={(e) => {
-                const target =
-                  window.innerWidth < 768
-                    ? document.querySelector(".sw-mobile-section")
-                    : document.getElementById("selected-work");
-                if (target) {
-                  e.preventDefault();
-                  target.scrollIntoView({ behavior: "smooth" });
-                  window.history.pushState(null, "", "#selected-work");
-                }
+                e.preventDefault();
+                navigateToSection("our-work");
               }}
             >
-              EXPLORE MY WORK →
+              {aboutConfig.ctaLabel}
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
       </section>
 
       {/* ================================================================== */}
-      {/* SERVICES & RATES — Typography Accordion                            */}
+      {/* SECTION 08 — CONTACT / PROJECT ENQUIRY                             */}
       {/* ================================================================== */}
-      <section
-        className="services-section"
-        id="rates"
-        aria-labelledby="services-h"
-      >
-        <div className="services-inner">
-          <div className="services-header reveal-on-scroll">
-            <p className="services-eyebrow">WORK WITH ME</p>
-            <h2 className="services-heading" id="services-h">
-              The art of creating together.
-            </h2>
-            <p className="services-subtext">
-              Every brand has a story worth sharing. Let's find the right way to
-              tell yours.
-            </p>
-          </div>
-
-          <div className="services-list">
-            {services.map((svc) => (
-              <div
-                className={`service-item ${openService === svc.id ? "service-item--open" : ""}`}
-                key={svc.id}
-                ref={(el) => {
-                  serviceRowRefs.current[svc.id] = el;
-                }}
-                onMouseEnter={() => {
-                  setHoveredService(svc.id);
-                }}
-                onMouseMove={(e) => {
-                  const target = e.currentTarget;
-                  const rect = target.getBoundingClientRect();
-                  const relativeX = (e.clientX - rect.left) / rect.width - 0.5;
-                  const relativeY = (e.clientY - rect.top) / rect.height - 0.5;
-                  setPreviewCursorOffset({
-                    x: Math.round(relativeX * 10),
-                    y: Math.round(relativeY * 10),
-                  });
-                }}
-                onMouseLeave={() => {
-                  setHoveredService((prev) => (prev === svc.id ? null : prev));
-                  setPreviewCursorOffset({ x: 0, y: 0 });
-                }}
-              >
-                <button
-                  className="service-trigger"
-                  onClick={() => toggleService(svc.id)}
-                  aria-expanded={openService === svc.id}
-                  aria-controls={`service-panel-${svc.id}`}
-                >
-                  <span className="service-number">{svc.number}</span>
-                  <span className="service-title">{svc.title}</span>
-                  <span className="service-icon" aria-hidden="true">
-                    {openService === svc.id ? "−" : "+"}
-                  </span>
-                </button>
-                <div
-                  className="service-panel"
-                  id={`service-panel-${svc.id}`}
-                  role="region"
-                  aria-labelledby={svc.id}
-                  hidden={openService !== svc.id}
-                >
-                  <div className="service-panel-inner">
-                    <p className="service-desc">{svc.description}</p>
-                    <ul className="service-formats">
-                      {svc.formats.map((f, i) => (
-                        <li key={i}>{f}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Floating editorial video preview on hover (desktop only) */}
-          <ServiceVideoPreview
-            activeServiceId={hoveredService}
-            services={serviceVideoPreviews}
-            rowRefs={serviceRowRefs.current}
-            cursorOffset={previewCursorOffset}
-          />
-        </div>
-      </section>
+      <EditorialContact
+        preselectedService={selectedServiceForContact}
+        openSignal={contactOpenSignal}
+      />
 
       {/* ================================================================== */}
-      {/* THE EDITORIAL REVEAL — Unified Interactive Contact Experience      */}
-      {/* ================================================================== */}
-      <EditorialContact />
-
-      {/* ================================================================== */}
-      {/* FOOTER                                                             */}
+      {/* SECTION 09 — FOOTER                                                */}
       {/* ================================================================== */}
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-brand-col">
-            <p className="footer-brand">AUREA BIAZON</p>
-            <p className="footer-tagline">Visual storytelling & authentic UGC creation.</p>
-            <p className="footer-bio">
-              Elevated UGC and visual storytelling for beauty, skincare, and modern lifestyle brands.
+            <p className="footer-brand">
+              <span>{brandConfig.primaryName}</span>{" "}
+              <span className="footer-brand-sub">{brandConfig.secondaryName}</span>
             </p>
+            <p className="footer-tagline">{brandConfig.descriptor}</p>
+            <p className="footer-bio">{brandConfig.tagline}</p>
           </div>
 
           <div className="footer-nav-col">
             <p className="footer-col-title">NAVIGATION</p>
             <nav className="footer-nav-links" aria-label="Footer Navigation">
-              <a href="#work">Work</a>
-              <a href="#selected-work">Selected Work</a>
-              <a href="#about">About</a>
-              <a href="#rates">Services</a>
-              <a href="#contact">Contact</a>
+              {navigationLinks.map((item) => (
+                <a
+                  key={item.sectionId}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToSection(item.sectionId);
+                  }}
+                >
+                  {item.label}
+                </a>
+              ))}
             </nav>
           </div>
 
@@ -1018,10 +1050,11 @@ function HomePage() {
             <p className="footer-col-title">CONNECT</p>
             <div className="footer-social-stack">
               <a
-                href="https://instagram.com"
+                href={brandConfig.social.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-social-link"
+                title="Instagram (Placeholder link)"
               >
                 <svg
                   className="footer-social-icon"
@@ -1037,11 +1070,11 @@ function HomePage() {
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                 </svg>
-                <span>Instagram</span>
+                <span>Instagram (Coming Soon)</span>
               </a>
 
               <a
-                href="https://tiktok.com"
+                href={brandConfig.parentBrandUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-social-link"
@@ -1056,40 +1089,16 @@ function HomePage() {
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-                </svg>
-                <span>TikTok</span>
-              </a>
-
-              <a
-                href="https://pinterest.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-link"
-                title="Pinterest profile"
-              >
-                <svg
-                  className="footer-social-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <line x1="8" y1="20" x2="12" y2="11" />
-                  <path d="M10.7 14c.45 1.25 1.45 2 2.55 2 2.1 0 3.75-1.55 3.75-4a5 5 0 1 0-9.7 1.7" />
                   <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8" />
+                  <path d="M3.6 15h16.8" />
+                  <path d="M12 3a14 14 0 0 0 0 18" />
+                  <path d="M12 3a14 14 0 0 1 0 18" />
                 </svg>
-                <span>Pinterest</span>
+                <span>designmela.com</span>
               </a>
 
-              <a
-                href="mailto:hello@aureabiazon.com"
-                className="footer-social-link"
-                title="Send an email"
-              >
+              <a href={`mailto:${brandConfig.contactEmail}`} className="footer-social-link">
                 <svg
                   className="footer-social-icon"
                   viewBox="0 0 24 24"
@@ -1103,7 +1112,7 @@ function HomePage() {
                   <rect width="20" height="16" x="2" y="4" rx="2" />
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
-                <span>Email</span>
+                <span>{brandConfig.contactEmail}</span>
               </a>
             </div>
           </div>
@@ -1111,80 +1120,37 @@ function HomePage() {
 
         <div className="footer-bottom">
           <p className="footer-copy">
-            © {new Date().getFullYear()} Aurea Biazon. All rights reserved.
+            © {new Date().getFullYear()} {brandConfig.fullName}. All rights reserved.
           </p>
-          <p className="footer-credit">
-            <span className="footer-credit-label">Crafted by </span>
-            <a
-              href="https://www.designmela.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-credit-link"
-            >
-              Designmela
-            </a>
-          </p>
+          <div className="footer-bottom-links">
+            <Link to="/privacy" className="footer-credit-link">
+              Privacy Policy
+            </Link>
+            <span className="footer-bottom-sep" aria-hidden="true">
+              ·
+            </span>
+            <p className="footer-credit">
+              <span className="footer-credit-label">A creative studio by </span>
+              <a
+                href={brandConfig.parentBrandUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-credit-link"
+              >
+                {brandConfig.parentBrandName}
+              </a>
+            </p>
+          </div>
         </div>
       </footer>
 
-      {/* ================================================================== */}
-      {/* SELECTED WORK — Custom Editorial VIEW Cursor                        */}
-      {/* ================================================================== */}
-      <div
-        ref={cursorRef}
-        className="sw-custom-cursor"
-        aria-hidden="true"
-      >
+      {/* Custom Editorial VIEW Cursor for Portfolio Cards */}
+      <div ref={cursorRef} className="sw-custom-cursor" aria-hidden="true">
         <span>VIEW</span>
       </div>
 
-      {/* ================================================================== */}
-      {/* VIDEO / IMAGE LIGHTBOX                                             */}
-      {/* ================================================================== */}
-      {activeProject && (
-        <div
-          className="lightbox"
-          onClick={closeLightbox}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeProject.title} viewer`}
-        >
-          <button
-            className="lightbox-close"
-            onClick={closeLightbox}
-            aria-label="Close viewer"
-          >
-            ✕
-          </button>
-          <div
-            className="lightbox-content"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="lightbox-media-wrap">
-              {activeProject.video ? (
-                <video
-                  src={activeProject.video}
-                  poster={activeProject.poster || activeProject.image}
-                  autoPlay
-                  controls
-                  playsInline
-                  className="lightbox-video"
-                />
-              ) : (
-                <img
-                  src={activeProject.image}
-                  alt={activeProject.alt}
-                  className="lightbox-img"
-                />
-              )}
-            </div>
-            <div className="lightbox-info">
-              <h3 className="lightbox-title">{activeProject.title}</h3>
-              <p className="lightbox-category">{activeProject.category}</p>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Project Detail & Media Lightbox */}
+      <ProjectLightbox project={activeProject} onClose={closeLightbox} />
     </>
   );
 }

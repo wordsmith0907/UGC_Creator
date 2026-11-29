@@ -1,4 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#1c1917"/>
-  <text x="32" y="45" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="40" font-weight="400" fill="#f5f3ef" text-anchor="middle">A</text>
+  <rect width="64" height="64" rx="12" fill="#202522" />
+  <text
+    x="30"
+    y="42"
+    font-family="'DM Serif Display', Georgia, 'Times New Roman', serif"
+    font-size="30"
+    font-weight="400"
+    fill="#F4F1E9"
+    text-anchor="middle"
+    letter-spacing="-0.02em"
+  >
+    D
+  </text>
+  <circle cx="46" cy="40" r="4" fill="#78947B" />
 </svg>

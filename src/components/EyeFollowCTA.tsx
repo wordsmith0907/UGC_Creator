@@ -8,7 +8,7 @@ interface EyeFollowCTAProps {
 }
 
 export function EyeFollowCTA({
-  text = "LET'S COLLABORATE",
+  text = "START A PROJECT",
   href = "#contact",
   onClick,
   className = "",
@@ -25,7 +25,7 @@ export function EyeFollowCTA({
 
     if (!finePointer.matches || reducedMotion.matches) return;
 
-    const maxRadius = 4.8; // Constrained radius in px (eye: 20px, pupil: 7px)
+    const maxRadius = 4.8;
 
     let rafId = 0;
     let isRunning = false;
@@ -45,7 +45,6 @@ export function EyeFollowCTA({
       const dist = Math.hypot(dx, dy);
       if (dist === 0) return { x: 0, y: 0 };
       const angle = Math.atan2(dy, dx);
-      // Smooth scaling towards max radius for a natural, subtle gaze
       const travel = Math.min(dist * 0.06, maxRadius);
       return {
         x: Math.cos(angle) * travel,
@@ -54,7 +53,6 @@ export function EyeFollowCTA({
     };
 
     const render = () => {
-      // Smooth interpolation (lerp)
       currentLeft.x += (targetLeft.x - currentLeft.x) * 0.18;
       currentLeft.y += (targetLeft.y - currentLeft.y) * 0.18;
       currentRight.x += (targetRight.x - currentRight.x) * 0.18;
@@ -67,7 +65,6 @@ export function EyeFollowCTA({
         rightPupilRef.current.style.transform = `translate(calc(-50% + ${currentRight.x.toFixed(2)}px), calc(-50% + ${currentRight.y.toFixed(2)}px))`;
       }
 
-      // Check if settled to stop running JavaScript when idle
       const settled =
         Math.abs(targetLeft.x - currentLeft.x) < 0.02 &&
         Math.abs(targetLeft.y - currentLeft.y) < 0.02 &&
@@ -99,7 +96,6 @@ export function EyeFollowCTA({
     };
 
     const onPointerLeave = () => {
-      // Smoothly return to center when pointer leaves the window
       targetLeft.x = 0;
       targetLeft.y = 0;
       targetRight.x = 0;
@@ -122,7 +118,6 @@ export function EyeFollowCTA({
       onClick(e);
       return;
     }
-    // Default smooth navigation to target section if hash link
     if (href.startsWith("#")) {
       const targetId = href.slice(1);
       const target = document.getElementById(targetId);
@@ -135,11 +130,7 @@ export function EyeFollowCTA({
   };
 
   return (
-    <a
-      href={href}
-      className={`eye-follow-cta ${className}`.trim()}
-      onClick={handleClick}
-    >
+    <a href={href} className={`eye-follow-cta ${className}`.trim()} onClick={handleClick}>
       <span className="eye-follow-text">{text}</span>
       <div className="eye-follow-eyes" aria-hidden="true">
         <div className="eye-follow-eye" ref={leftEyeRef}>
