@@ -1,11 +1,15 @@
 import { useState, useRef, type PointerEvent } from "react";
 import { oneProductShowcase } from "../data/studio-config";
 
-export function OneProductConcepts() {
-  const { eyebrow, heading, description, originalProduct, concepts } = oneProductShowcase;
+interface OneProductConceptsProps {
+  onExploreClick?: () => void;
+}
+
+export function OneProductConcepts({ onExploreClick }: OneProductConceptsProps) {
+  const { eyebrow, heading, description, ctaLabel, originalProduct, concepts } = oneProductShowcase;
 
   const [activeConceptId, setActiveConceptId] = useState<string>(concepts[0]?.id ?? "");
-  const [sliderPosition, setSliderPosition] = useState<number>(64);
+  const [sliderPosition, setSliderPosition] = useState<number>(52);
   const stageRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
 
@@ -41,20 +45,29 @@ export function OneProductConcepts() {
     <section className="opc-section" id="one-product" aria-labelledby="opc-heading">
       <div className="opc-inner">
         {/* Top Editorial Header */}
-        <div className="opc-header reveal-on-scroll">
-          <p className="studio-eyebrow">
-            <span className="studio-eyebrow-dot" aria-hidden="true" />
-            {eyebrow}
-          </p>
-          <h2 className="opc-heading" id="opc-heading">
-            {heading}
-          </h2>
-          <p className="opc-description">{description}</p>
+        <div className="opc-header-row">
+          <div className="opc-header">
+            <p className="studio-eyebrow">
+              <span className="studio-eyebrow-dot" aria-hidden="true" />
+              {eyebrow}
+            </p>
+            <h2 className="opc-heading" id="opc-heading">
+              {heading}
+            </h2>
+            <p className="opc-description">{description}</p>
+          </div>
+
+          <div className="opc-header-cta">
+            <button type="button" className="btn-studio-primary" onClick={onExploreClick}>
+              <span>{ctaLabel}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
 
         {/* Main Editorial Comparison Layout */}
         <div className="opc-grid">
-          {/* Left: Original Reference + Concept Selector List */}
+          {/* Left: Original Source Packshot + 6 Concept Selector Tabs */}
           <div className="opc-controls-col">
             <div className="opc-origin-card">
               <div className="opc-origin-thumb">
@@ -69,16 +82,13 @@ export function OneProductConcepts() {
                 <span className="opc-origin-label">{originalProduct.label}</span>
                 <h3 className="opc-origin-title">{originalProduct.title}</h3>
                 <p className="opc-origin-note">{originalProduct.note}</p>
-                {originalProduct.isPlaceholder && (
-                  <span className="studio-placeholder-tag">Placeholder Concept Demonstration</span>
-                )}
               </div>
             </div>
 
             <div
               className="opc-concept-list"
               role="tablist"
-              aria-label="Select creative concept variation"
+              aria-label="Select creative direction generated from source bottle"
             >
               {concepts.map((concept) => {
                 const isSelected = concept.id === activeConcept?.id;
@@ -114,7 +124,7 @@ export function OneProductConcepts() {
                 onPointerCancel={handlePointerUp}
                 onLostPointerCapture={handlePointerUp}
               >
-                {/* Transformed Concept Visual (Base layer) */}
+                {/* Transformed Concept Visual (Right side) */}
                 <img
                   src={activeConcept.image}
                   alt={activeConcept.alt}
@@ -123,7 +133,7 @@ export function OneProductConcepts() {
                   draggable={false}
                 />
 
-                {/* Original Product Layer (Clipped from left to sliderPosition) */}
+                {/* Original Source Packshot Layer (Left clip) */}
                 <div
                   className="opc-compare-original-clip"
                   style={{
@@ -170,7 +180,7 @@ export function OneProductConcepts() {
                   min={8}
                   max={92}
                   value={sliderPosition}
-                  aria-label="Compare original product image and creative concept visual"
+                  aria-label="Compare original product photograph and transformed campaign visual"
                   className="opc-compare-range"
                   onChange={(e) => setSliderPosition(Number(e.target.value))}
                 />
@@ -179,7 +189,7 @@ export function OneProductConcepts() {
               <div className="opc-stage-caption">
                 <div>
                   <p className="opc-stage-direction-label">
-                    CREATIVE DIRECTION · {activeConcept.number}
+                    DIRECTION {activeConcept.number} · {activeConcept.useCase}
                   </p>
                   <p className="opc-stage-direction-note">{activeConcept.directionNote}</p>
                 </div>

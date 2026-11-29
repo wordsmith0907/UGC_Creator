@@ -9,33 +9,54 @@ interface ProjectLightboxProps {
 export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [selectedVariationIdx, setSelectedVariationIdx] = useState<number>(-1);
+  const [activeSlideIdx, setActiveSlideIdx] = useState<number>(0);
 
   useEffect(() => {
     setSelectedVariationIdx(-1);
+    setActiveSlideIdx(0);
   }, [project]);
+
+  const slides = project?.slides;
+  const hasSlides = Boolean(slides && slides.length > 0);
 
   useEffect(() => {
     if (!project) return;
     closeBtnRef.current?.focus({ preventScroll: true });
 
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+      } else if (hasSlides && slides) {
+        if (e.key === "ArrowRight") {
+          setActiveSlideIdx((i) => Math.min(slides.length - 1, i + 1));
+        } else if (e.key === "ArrowLeft") {
+          setActiveSlideIdx((i) => Math.max(0, i - 1));
+        }
+      }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [project, onClose]);
+  }, [project, onClose, hasSlides, slides]);
 
   if (!project) return null;
 
-  const activeImage =
-    selectedVariationIdx >= 0 && project.variations?.[selectedVariationIdx]
-      ? project.variations[selectedVariationIdx].image
-      : project.image;
+  const activeSlide = hasSlides && slides ? (slides[activeSlideIdx] ?? slides[0]) : undefined;
 
-  const activeAlt =
-    selectedVariationIdx >= 0 && project.variations?.[selectedVariationIdx]
-      ? project.variations[selectedVariationIdx].alt
-      : project.title;
+  const activeImage = activeSlide
+    ? activeSlide.image
+    : selectedVariationIdx === -2 && project.originalImage
+      ? project.originalImage
+      : selectedVariationIdx >= 0 && project.variations?.[selectedVariationIdx]
+        ? project.variations[selectedVariationIdx].image
+        : project.image;
+
+  const activeAlt = activeSlide
+    ? activeSlide.alt
+    : selectedVariationIdx === -2
+      ? "Original neutral studio product packshot"
+      : selectedVariationIdx >= 0 && project.variations?.[selectedVariationIdx]
+        ? project.variations[selectedVariationIdx].alt
+        : project.title;
 
   return (
     <div
@@ -56,21 +77,53 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
       </button>
 
       <div className="lightbox-content lightbox-editorial" onClick={(e) => e.stopPropagation()}>
-        <div className="lightbox-media-wrap">
-          {project.video && selectedVariationIdx === -1 ? (
-            <video
-              src={project.video}
-              poster={project.poster || project.image}
-              autoPlay
-              controls
-              playsInline
-              className="lightbox-video"
-            />
-          ) : (
-            <img src={activeImage} alt={activeAlt} className="lightbox-img" />
+        {/* Media Stage */}
+        <div className="lightbox-media-column">
+          <div className="lightbox-media-wrap">
+            {project.video && selectedVariationIdx === -1 && !hasSlides ? (
+              <video
+                src={project.video}
+                poster={project.poster || project.image}
+                autoPlay
+                controls
+                playsInline
+                className="lightbox-video"
+              />
+            ) : (
+              <img src={activeImage} alt={activeAlt} className="lightbox-img" />
+            )}
+          </div>
+
+          {/* Interactive Carousel Slide Navigation Controls */}
+          {hasSlides && slides && (
+            <div className="lightbox-carousel-controls">
+              <button
+                type="button"
+                className="lightbox-slide-nav-btn"
+                disabled={activeSlideIdx === 0}
+                onClick={() => setActiveSlideIdx((i) => Math.max(0, i - 1))}
+                aria-label="Previous slide"
+              >
+                ← Prev
+              </button>
+              <span className="lightbox-slide-counter">
+                Slide {String(activeSlideIdx + 1).padStart(2, "0")} /{" "}
+                {String(slides.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                className="lightbox-slide-nav-btn"
+                disabled={activeSlideIdx >= slides.length - 1}
+                onClick={() => setActiveSlideIdx((i) => Math.min(slides.length - 1, i + 1))}
+                aria-label="Next slide"
+              >
+                Next →
+              </button>
+            </div>
           )}
         </div>
 
+        {/* Details & Thumbnails Sidebar */}
         <div className="lightbox-details">
           <div className="lightbox-meta-row">
             <span className="lightbox-category-badge">{project.category}</span>
@@ -79,26 +132,56 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
           <h3 className="lightbox-title">{project.title}</h3>
           <p className="lightbox-concept">{project.concept}</p>
 
-          {(project.originalImage || project.variations?.length) && (
+          {activeSlide && (
+            <div className="lightbox-active-slide-info">
+              <span className="lightbox-variations-label">
+                ACTIVE SLIDE · {activeSlide.slideNumber}
+              </span>
+              <p className="lightbox-slide-title-text">{activeSlide.title}</p>
+            </div>
+          )}
+
+          {/* Multi-Slide Filmstrip */}
+          {hasSlides && slides && (
+            <div className="lightbox-variations">
+              <p className="lightbox-variations-label">BROWSE ALL SLIDES</p>
+              <div className="lightbox-variations-strip">
+                {slides.map((s, idx) => (
+                  <button
+                    key={s.slideNumber}
+                    type="button"
+                    className={`lightbox-var-thumb ${activeSlideIdx === idx ? "is-active" : ""}`}
+                    onClick={() => setActiveSlideIdx(idx)}
+                    aria-label={`View slide ${s.slideNumber}: ${s.title}`}
+                  >
+                    <img src={s.image} alt={s.alt} />
+                    <span>Slide {s.slideNumber}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* One Product, Multiple Concepts Variation Strip */}
+          {!hasSlides && (project.originalImage || project.variations?.length) && (
             <div className="lightbox-variations">
               <p className="lightbox-variations-label">CONCEPT EXPLORATION</p>
               <div className="lightbox-variations-strip">
                 {project.originalImage && (
                   <button
                     type="button"
-                    className={`lightbox-var-thumb ${selectedVariationIdx === -1 ? "is-active" : ""}`}
-                    onClick={() => setSelectedVariationIdx(-1)}
-                    title="Lead concept visual"
+                    className={`lightbox-var-thumb ${selectedVariationIdx === -2 ? "is-active" : ""}`}
+                    onClick={() => setSelectedVariationIdx(-2)}
                   >
-                    <img src={project.image} alt={project.title} />
-                    <span>Lead</span>
+                    <img src={project.originalImage} alt="Original product input" />
+                    <span>00 Source</span>
                   </button>
                 )}
                 {project.variations?.map((v, idx) => (
                   <button
                     key={v.label}
                     type="button"
-                    className={`lightbox-var-thumb ${selectedVariationIdx === idx ? "is-active" : ""}`}
+                    className={`lightbox-var-thumb ${selectedVariationIdx === idx || (selectedVariationIdx === -1 && idx === 0) ? "is-active" : ""}`}
                     onClick={() => setSelectedVariationIdx(idx)}
                   >
                     <img src={v.image} alt={v.alt} />
@@ -109,11 +192,7 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
             </div>
           )}
 
-          {project.isPlaceholder && (
-            <p className="lightbox-placeholder-note">
-              Placeholder sample visual — ready for final Designmela Studio production assets.
-            </p>
-          )}
+          <p className="lightbox-source-note">{project.source}</p>
         </div>
       </div>
     </div>

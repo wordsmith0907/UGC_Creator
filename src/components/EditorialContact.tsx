@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback, type FormEvent, type MouseEvent } from "react";
 import { EyeFollowCTA } from "./EyeFollowCTA";
-import { contactConfig } from "../data/studio-config";
+import { brandConfig, contactConfig } from "../data/studio-config";
 import {
   validateContactForm,
   submitContactForm,
@@ -345,6 +345,32 @@ export function EditorialContact({ preselectedService, openSignal = 0 }: Editori
             >
               BACK TO OVERVIEW
             </button>
+          </div>
+
+          {/* Direct Studio Contact Channels */}
+          <div className="editorial-direct-links">
+            <a
+              href={brandConfig.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-direct-pill"
+            >
+              WhatsApp Studio
+            </a>
+            <a href={brandConfig.phoneHref} className="editorial-direct-link">
+              {brandConfig.phoneDisplay}
+            </a>
+            <a href={`mailto:${brandConfig.contactEmail}`} className="editorial-direct-link">
+              {brandConfig.contactEmail}
+            </a>
+            <a
+              href={brandConfig.social.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-direct-link"
+            >
+              {brandConfig.social.instagramHandle}
+            </a>
           </div>
 
           {isSuccess && (

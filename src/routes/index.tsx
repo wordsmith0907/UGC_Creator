@@ -2,9 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useCallback, useMemo, type PointerEvent } from "react";
 import {
   PORTFOLIO_CATEGORIES,
+  VIDEO_SUBCATEGORIES,
+  curatedAllProjects,
   studioProjects,
   studioServices,
   type PortfolioCategoryFilter,
+  type VideoSubcategory,
   type StudioProject,
 } from "../data/projects";
 import {
@@ -75,7 +78,7 @@ function PortfolioCard({
   const [hasRequestedVideo, setHasRequestedVideo] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  const previewSource = project.preview3s || project.video;
+  const previewSource = project.video;
 
   const handleMouseEnter = () => {
     if (!previewSource) return;
@@ -97,6 +100,16 @@ function PortfolioCard({
       setIsPlaying(false);
     }
   };
+
+  const badgeLabel = project.video
+    ? project.adFormat || "UGC Video"
+    : project.slides?.length
+      ? `${project.slides.length} Slides · Carousel`
+      : project.contentKind === "social-post"
+        ? "Social Post"
+        : project.contentKind === "opc"
+          ? "6 Concepts"
+          : "Product Shoot";
 
   return (
     <article className="sc-card" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
@@ -129,15 +142,14 @@ function PortfolioCard({
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             className="sc-card-video"
           />
         )}
 
-        <div className="sc-card-badges">
-          <span className="sc-card-index">{project.number}</span>
-          {project.video && (
-            <span className="sc-card-media-type" aria-label="Video project">
+        {project.video && (
+          <div className="sc-card-badges sc-card-badges--video">
+            <span className="sc-card-media-type">
               <svg
                 width="10"
                 height="10"
@@ -147,15 +159,16 @@ function PortfolioCard({
               >
                 <path d="M2.5 1.8L10 6L2.5 10.2V1.8Z" />
               </svg>
-              Video
+              {badgeLabel}
             </span>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       <div className="sc-card-info">
         <div className="sc-card-meta">
-          <span className="sc-card-category">{project.category}</span>
+          <span className="sc-card-num-tag">{project.number}</span>
+          <span className="sc-card-category">{badgeLabel}</span>
           <span className="sc-card-dot" aria-hidden="true">
             ·
           </span>
@@ -260,8 +273,13 @@ function HomePage() {
   const dragging = useRef(false);
   const lastPointer = useRef({ x: 0, time: 0 });
 
-  // Portfolio category filter & lightbox
+  // Portfolio category filter, sub-filters & lightbox
   const [activeCategory, setActiveCategory] = useState<PortfolioCategoryFilter>("All");
+  const [activeVideoSubcategory, setActiveVideoSubcategory] =
+    useState<VideoSubcategory>("All Videos");
+  const [activeSocialKind, setActiveSocialKind] = useState<"all" | "carousel" | "social-post">(
+    "all",
+  );
   const [activeProject, setActiveProject] = useState<StudioProject | null>(null);
   const workGridRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -273,9 +291,21 @@ function HomePage() {
   const [contactOpenSignal, setContactOpenSignal] = useState<number>(0);
 
   const filteredProjects = useMemo(() => {
-    if (activeCategory === "All") return studioProjects;
+    if (activeCategory === "All") {
+      return curatedAllProjects;
+    }
+    if (activeCategory === "Video Production") {
+      const videos = studioProjects.filter((p) => p.category === "Video Production");
+      if (activeVideoSubcategory === "All Videos") return videos;
+      return videos.filter((p) => p.videoSubcategory === activeVideoSubcategory);
+    }
+    if (activeCategory === "Social Media & Content") {
+      const socialItems = studioProjects.filter((p) => p.category === "Social Media & Content");
+      if (activeSocialKind === "all") return socialItems;
+      return socialItems.filter((p) => p.contentKind === activeSocialKind);
+    }
     return studioProjects.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+  }, [activeCategory, activeVideoSubcategory, activeSocialKind]);
 
   // Smooth navigation + Start a Project triggers
   const navigateToSection = useCallback((sectionId: string) => {
@@ -756,19 +786,88 @@ function HomePage() {
             })}
           </div>
 
+          {/* Secondary Sub-Filters for UGC Video Niches */}
+          {activeCategory === "Video Production" && (
+            <div className="sc-subfilters" aria-label="Filter UGC videos by industry">
+              {VIDEO_SUBCATEGORIES.map((sub) => (
+                <button
+                  key={sub}
+                  type="button"
+                  className={`sc-subfilter-btn ${activeVideoSubcategory === sub ? "is-active" : ""}`}
+                  onClick={() => setActiveVideoSubcategory(sub)}
+                >
+                  {sub}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Secondary Sub-Filters for Social Posts vs Carousels */}
+          {activeCategory === "Social Media & Content" && (
+            <div className="sc-subfilters" aria-label="Filter social deliverables">
+              <button
+                type="button"
+                className={`sc-subfilter-btn ${activeSocialKind === "all" ? "is-active" : ""}`}
+                onClick={() => setActiveSocialKind("all")}
+              >
+                All Social (10)
+              </button>
+              <button
+                type="button"
+                className={`sc-subfilter-btn ${activeSocialKind === "carousel" ? "is-active" : ""}`}
+                onClick={() => setActiveSocialKind("carousel")}
+              >
+                Multi-Slide Carousels (3)
+              </button>
+              <button
+                type="button"
+                className={`sc-subfilter-btn ${activeSocialKind === "social-post" ? "is-active" : ""}`}
+                onClick={() => setActiveSocialKind("social-post")}
+              >
+                Social Media Posts (7)
+              </button>
+            </div>
+          )}
+
           {/* Editorial Portfolio Grid */}
           <div className="sc-grid" ref={workGridRef}>
             {filteredProjects.map((project) => (
               <PortfolioCard key={project.id} project={project} onOpen={openLightbox} />
             ))}
           </div>
+
+          {activeCategory === "All" && (
+            <div className="sc-archive-bar">
+              <span>
+                Showing curated highlights across Visual, Video, Social &amp; Concept directions.
+              </span>
+              <div className="sc-archive-actions">
+                <button
+                  type="button"
+                  className="sc-archive-link"
+                  onClick={() => setActiveCategory("Video Production")}
+                >
+                  Browse all 33 UGC Videos →
+                </button>
+                <button
+                  type="button"
+                  className="sc-archive-link"
+                  onClick={() => setActiveCategory("Social Media & Content")}
+                >
+                  Explore Posts &amp; Carousels →
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
       {/* ================================================================== */}
       {/* SECTION 04 — SIGNATURE FEATURE: ONE PRODUCT. MULTIPLE CONCEPTS.    */}
       {/* ================================================================== */}
-      <OneProductConcepts />
+      <OneProductConcepts
+        onExploreClick={() => handleStartProject("One Product, Multiple Concepts")}
+      />
 
       {/* ================================================================== */}
       {/* SECTION 05 — SERVICES ("WHAT WE CREATE")                           */}
@@ -904,16 +1003,16 @@ function HomePage() {
                       loading="lazy"
                       draggable={false}
                     />
-                    <span>Feed &amp; Carousel · 4:5</span>
+                    <span>Feed Post · 4:5</span>
                   </div>
-                  <div className="svc-social-tile svc-social-tile--story">
+                  <div className="svc-social-tile svc-social-tile--post">
                     <img
                       src={socialService.media.poster || socialService.media.image}
-                      alt="Vertical story and reels visual format study (placeholder)"
+                      alt="Designmela Studio 6-slide editorial carousel cover"
                       loading="lazy"
                       draggable={false}
                     />
-                    <span>Reels &amp; Story · 9:16</span>
+                    <span>Carousel Deck · 4:5</span>
                   </div>
                 </div>
                 <p className="svc-media-caption">{socialService.media.caption}</p>
@@ -1054,7 +1153,6 @@ function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-social-link"
-                title="Instagram (Placeholder link)"
               >
                 <svg
                   className="footer-social-icon"
@@ -1070,7 +1168,61 @@ function HomePage() {
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                 </svg>
-                <span>Instagram (Coming Soon)</span>
+                <span>{brandConfig.social.instagramHandle}</span>
+              </a>
+
+              <a
+                href={brandConfig.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-social-link"
+              >
+                <svg
+                  className="footer-social-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                <span>WhatsApp Studio</span>
+              </a>
+
+              <a href={brandConfig.phoneHref} className="footer-social-link">
+                <svg
+                  className="footer-social-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>{brandConfig.phoneDisplay}</span>
+              </a>
+
+              <a href={`mailto:${brandConfig.contactEmail}`} className="footer-social-link">
+                <svg
+                  className="footer-social-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>{brandConfig.contactEmail}</span>
               </a>
 
               <a
@@ -1096,23 +1248,6 @@ function HomePage() {
                   <path d="M12 3a14 14 0 0 1 0 18" />
                 </svg>
                 <span>designmela.com</span>
-              </a>
-
-              <a href={`mailto:${brandConfig.contactEmail}`} className="footer-social-link">
-                <svg
-                  className="footer-social-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-                <span>{brandConfig.contactEmail}</span>
               </a>
             </div>
           </div>

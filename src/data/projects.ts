@@ -1,12 +1,9 @@
-import { cloudinaryMedia } from "./cloudinary-media";
-
 // =============================================================================
 // CENTRAL PORTFOLIO & SERVICES DATA — Designmela Studio
 // =============================================================================
-// 👉 TO REPLACE PLACEHOLDER MEDIA:
-//    Update `image`, `video`, `preview3s`, `poster`, `originalImage`,
-//    `variations`, `alt`, and set `isPlaceholder: false` on each final item.
-//    All layouts automatically adapt from this data configuration.
+// Single configuration file powering Selected Creations filters, Product
+// Photography, Intellio UGC Video Portfolio, One Product Multiple Concepts,
+// Social Media Posts, Multi-Slide Carousels, and Services previews.
 // =============================================================================
 
 export const PORTFOLIO_CATEGORIES = [
@@ -20,8 +17,27 @@ export const PORTFOLIO_CATEGORIES = [
 export type PortfolioCategoryFilter = (typeof PORTFOLIO_CATEGORIES)[number];
 export type StudioCategory = Exclude<PortfolioCategoryFilter, "All">;
 
+export const VIDEO_SUBCATEGORIES = [
+  "All Videos",
+  "Beauty & Skincare",
+  "Haircare",
+  "Fragrance",
+  "Jewellery & Accessories",
+  "Fashion & Lifestyle",
+  "Product Demonstrations",
+] as const;
+
+export type VideoSubcategory = (typeof VIDEO_SUBCATEGORIES)[number];
+
 export interface StudioProjectVariation {
   label: string;
+  image: string;
+  alt: string;
+}
+
+export interface StudioCarouselSlide {
+  slideNumber: string;
+  title: string;
   image: string;
   alt: string;
 }
@@ -32,183 +48,761 @@ export interface StudioProject {
   title: string;
   productIndustry: string;
   category: StudioCategory;
+  videoSubcategory?: Exclude<VideoSubcategory, "All Videos">;
+  adFormat?: "Meta Ad" | "TikTok Ad";
+  contentKind?: "photography" | "ugc-video" | "social-post" | "carousel" | "opc";
+  featuredInAll?: boolean;
   concept: string;
   image: string;
   video?: string;
-  preview3s?: string;
   poster?: string;
-  aspectRatio?: "4/5" | "3/4" | "1/1";
+  aspectRatio?: "4/5" | "3/4" | "9/16";
   originalImage?: string;
   variations?: StudioProjectVariation[];
+  slides?: StudioCarouselSlide[];
   isPlaceholder: boolean;
   source: string;
 }
 
-// Legacy alias kept for backwards type compatibility if referenced elsewhere
 export type WorkProject = StudioProject;
 
-export const studioProjects: StudioProject[] = [
+// -----------------------------------------------------------------------------
+// 1. AI PRODUCT PHOTOGRAPHY (6 Generated Commercial Samples)
+// -----------------------------------------------------------------------------
+const productPhotographyProjects: StudioProject[] = [
   {
-    id: "proj-01",
-    number: "01",
-    title: "Botanical Formulation Study",
-    productIndustry: "Skincare · Product Campaign",
+    id: "pp-01",
+    number: "P01",
+    title: "ORVÉA Extrait de Parfum",
+    productIndustry: "Perfume & Fragrance · AI Product Shoot",
     category: "Visual Production",
+    contentKind: "photography",
+    featuredInAll: true,
     concept:
-      "Warm stone framing and soft morning shadows engineered to elevate hero packaging without visual clutter.",
-    image:
-      "https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=900",
-    aspectRatio: "4/5",
-    isPlaceholder: true,
-    source: "Placeholder Stock / Monstera Production",
+      "Heavy smoked-glass flacon with brushed champagne-brass sphere cap resting on veined beige travertine beside a sunlit plaster arch.",
+    image: "/assets/studio/product-photography/01-orvea-fragrance.jpg",
+    aspectRatio: "3/4",
+    isPlaceholder: false,
+    source: "Designmela Studio AI Product Shoot (Fictional Sample Brand)",
   },
   {
-    id: "proj-02",
-    number: "02",
-    title: "Daily Ritual — Creator Showcase",
-    productIndustry: "Beauty & Self-Care · Short-Form Video",
-    category: "Video Production",
-    concept:
-      "Creator-style AI UGC product demonstration paced for natural retention and organic social feeds.",
-    image: cloudinaryMedia.posters.poster1,
-    video: cloudinaryMedia.videos.video1,
-    preview3s: cloudinaryMedia.previews3s.video1,
-    poster: cloudinaryMedia.posters.poster1,
-    aspectRatio: "4/5",
-    isPlaceholder: true,
-    source: "Placeholder / Cloudinary Ringview Set",
-  },
-  {
-    id: "proj-03",
-    number: "03",
-    title: "Four Directions from One Vessel",
-    productIndustry: "Botanical Serum · Concept Exploration",
-    category: "One Product, Multiple Concepts",
-    concept:
-      "One neutral studio packshot reimagined across daylight, mineral, editorial, and vanity environments.",
-    image:
-      "https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&w=900",
-    aspectRatio: "4/5",
-    originalImage:
-      "https://images.pexels.com/photos/4465124/pexels-photo-4465124.jpeg?auto=compress&cs=tinysrgb&w=800",
-    variations: [
-      {
-        label: "Botanical Light",
-        image:
-          "https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=600",
-        alt: "Botanical direction variation (placeholder)",
-      },
-      {
-        label: "Mineral Stone",
-        image:
-          "https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&w=600",
-        alt: "Mineral stone direction variation (placeholder)",
-      },
-      {
-        label: "Lifestyle Context",
-        image:
-          "https://images.pexels.com/photos/3762466/pexels-photo-3762466.jpeg?auto=compress&cs=tinysrgb&w=600",
-        alt: "Lifestyle application direction variation (placeholder)",
-      },
-    ],
-    isPlaceholder: true,
-    source: "Placeholder Stock / Concept Demonstration",
-  },
-  {
-    id: "proj-04",
-    number: "04",
-    title: "Alpine Light — Lifestyle in Motion",
-    productIndustry: "Outdoor & Apparel · Short-Form Video",
-    category: "Video Production",
-    concept:
-      "Natural daylight pacing and open-air movement crafted for creator-style reels and brand storytelling.",
-    image: cloudinaryMedia.posters.poster5,
-    video: cloudinaryMedia.videos.video5,
-    preview3s: cloudinaryMedia.previews3s.video5,
-    poster: cloudinaryMedia.posters.poster5,
-    aspectRatio: "4/5",
-    isPlaceholder: true,
-    source: "Placeholder / Cloudinary Ringview Set",
-  },
-  {
-    id: "proj-05",
-    number: "05",
-    title: "Seasonal Launch Grid & Stories",
-    productIndustry: "Modern Consumer Brand · Social System",
-    category: "Social Media & Content",
-    concept:
-      "Cohesive carousel layouts, announcement stills, and 9:16 story frames designed for visual consistency.",
-    image:
-      "https://images.pexels.com/photos/3771120/pexels-photo-3771120.jpeg?auto=compress&cs=tinysrgb&w=900",
-    video: cloudinaryMedia.videos.video7,
-    preview3s: cloudinaryMedia.previews3s.video7,
-    poster: cloudinaryMedia.posters.poster7,
-    aspectRatio: "4/5",
-    isPlaceholder: true,
-    source: "Placeholder / Cloudinary + Pexels",
-  },
-  {
-    id: "proj-06",
-    number: "06",
-    title: "Tactile Surfaces & Form",
-    productIndustry: "Personal Care · E-Commerce Stills",
+    id: "pp-02",
+    number: "P02",
+    title: "VERA Mineral Barrier Cream",
+    productIndustry: "Skincare & Beauty · Macro Studio",
     category: "Visual Production",
+    contentKind: "photography",
+    featuredInAll: true,
     concept:
-      "Clean, editorial e-commerce visuals built to pair minimalist typography with material texture.",
-    image:
-      "https://images.pexels.com/photos/3762466/pexels-photo-3762466.jpeg?auto=compress&cs=tinysrgb&w=900",
-    aspectRatio: "4/5",
-    isPlaceholder: true,
-    source: "Placeholder Stock / Andrea Piacquadio",
+      "Frosted sage jar styled on cool wet river stone alongside a sculpted cream texture smear and natural studio condensation.",
+    image: "/assets/studio/product-photography/02-vera-skincare.jpg",
+    aspectRatio: "3/4",
+    isPlaceholder: false,
+    source: "Designmela Studio AI Product Shoot (Fictional Sample Brand)",
   },
   {
-    id: "proj-07",
-    number: "07",
-    title: "Packaging Mood Matrix",
-    productIndustry: "Beauty · Multi-Environment Series",
-    category: "One Product, Multiple Concepts",
+    id: "pp-03",
+    number: "P03",
+    title: "KOTO Ceremonial Uji Matcha",
+    productIndustry: "Food & Packaged Goods · Still Life",
+    category: "Visual Production",
+    contentKind: "photography",
+    featuredInAll: true,
     concept:
-      "Consistent label fidelity preserved across contrasting seasonal colour palettes and lighting setups.",
-    image:
-      "https://images.pexels.com/photos/3373716/pexels-photo-3373716.jpeg?auto=compress&cs=tinysrgb&w=900",
-    aspectRatio: "4/5",
-    originalImage:
-      "https://images.pexels.com/photos/4465124/pexels-photo-4465124.jpeg?auto=compress&cs=tinysrgb&w=800",
-    variations: [
-      {
-        label: "Warm Dusk",
-        image:
-          "https://images.pexels.com/photos/3373716/pexels-photo-3373716.jpeg?auto=compress&cs=tinysrgb&w=600",
-        alt: "Warm dusk variation (placeholder)",
-      },
-      {
-        label: "Editorial Vanity",
-        image:
-          "https://images.pexels.com/photos/3771120/pexels-photo-3771120.jpeg?auto=compress&cs=tinysrgb&w=600",
-        alt: "Editorial vanity variation (placeholder)",
-      },
-    ],
-    isPlaceholder: true,
-    source: "Placeholder Stock / Cottonbro Studio",
+      "Matte forest-sage cylindrical tin with brushed brass accents paired on oiled walnut beside a speckled ceramic chawan bowl and chasen whisk.",
+    image: "/assets/studio/product-photography/03-koto-matcha.jpg",
+    aspectRatio: "3/4",
+    isPlaceholder: false,
+    source: "Designmela Studio AI Product Shoot (Fictional Sample Brand)",
   },
   {
-    id: "proj-08",
-    number: "08",
-    title: "Editorial Social Series — Campaign Cadence",
-    productIndustry: "Beverage & Lifestyle · Monthly Content",
-    category: "Social Media & Content",
+    id: "pp-04",
+    number: "P04",
+    title: "18k Sculptural Cuff & Signet",
+    productIndustry: "Jewellery & Accessories · Macro Metal",
+    category: "Visual Production",
+    contentKind: "photography",
+    featuredInAll: true,
     concept:
-      "A balanced mix of product highlights, texture details, and short motion hooks for brand feeds.",
-    image:
-      "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=900",
-    video: cloudinaryMedia.videos.video3,
-    preview3s: cloudinaryMedia.previews3s.video3,
-    poster: cloudinaryMedia.posters.poster3,
-    aspectRatio: "4/5",
-    isPlaceholder: true,
-    source: "Placeholder / Cloudinary + Pexels",
+      "Warm gold organic cuff and oval signet ring catching directional key light across porous travertine and champagne raw silk.",
+    image: "/assets/studio/product-photography/04-sculptural-gold-jewellery.jpg",
+    aspectRatio: "3/4",
+    isPlaceholder: false,
+    source: "Designmela Studio AI Product Shoot (Fictional Sample Brand)",
+  },
+  {
+    id: "pp-05",
+    number: "P05",
+    title: "NOMA Tortoiseshell Lip Duo",
+    productIndustry: "Cosmetics · Architectural Flat-Lay",
+    category: "Visual Production",
+    contentKind: "photography",
+    featuredInAll: false,
+    concept:
+      "Fluted amber tortoiseshell and brushed champagne cosmetics arranged on travertine with tactile terracotta and gloss pigment swatches.",
+    image: "/assets/studio/product-photography/05-noma-cosmetics.jpg",
+    aspectRatio: "3/4",
+    isPlaceholder: false,
+    source: "Designmela Studio AI Product Shoot (Fictional Sample Brand)",
+  },
+  {
+    id: "pp-06",
+    number: "P06",
+    title: "VESPERA Blood Orange Aperitif",
+    productIndustry: "Beverage · Mediterranean Daylight",
+    category: "Visual Production",
+    contentKind: "photography",
+    featuredInAll: false,
+    concept:
+      "Fluted flint glass aperitif bottle and hand-cut crystal glass chilled on honed limestone in late-afternoon sun caustics.",
+    image: "/assets/studio/product-photography/06-vespera-beverage.jpg",
+    aspectRatio: "3/4",
+    isPlaceholder: false,
+    source: "Designmela Studio AI Product Shoot (Fictional Sample Brand)",
   },
 ];
+
+// -----------------------------------------------------------------------------
+// 2. ONE PRODUCT, MULTIPLE CONCEPTS (SOLÈNE Botanical Serum)
+// -----------------------------------------------------------------------------
+const oneProductProjects: StudioProject[] = [
+  {
+    id: "opc-01",
+    number: "M01",
+    title: "SOLÈNE — One Bottle, Six Campaign Worlds",
+    productIndustry: "Botanical Skincare · Concept Series",
+    category: "One Product, Multiple Concepts",
+    contentKind: "opc",
+    featuredInAll: true,
+    concept:
+      "A single cyclorama packshot transformed across luxury travertine, minimalist slate, morning vanity, autumn harvest, surreal resin and botanical studio directions with identical packaging.",
+    image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.jpg",
+    aspectRatio: "3/4",
+    originalImage: "/assets/studio/one-product-multiple-concepts/00-original-product.jpg",
+    variations: [
+      {
+        label: "01 Luxury",
+        image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.jpg",
+        alt: "SOLÈNE Serum in wet travertine luxury setting",
+      },
+      {
+        label: "02 Minimal",
+        image: "/assets/studio/one-product-multiple-concepts/02-minimal-editorial.jpg",
+        alt: "SOLÈNE Serum on minimalist sage slate and plaster",
+      },
+      {
+        label: "03 Lifestyle",
+        image: "/assets/studio/one-product-multiple-concepts/03-lifestyle-vanity.jpg",
+        alt: "SOLÈNE Serum on sunlit bathroom vanity tray",
+      },
+      {
+        label: "04 Autumn",
+        image: "/assets/studio/one-product-multiple-concepts/04-autumn-harvest.jpg",
+        alt: "SOLÈNE Serum in warm autumn terracotta setting",
+      },
+      {
+        label: "05 Concept",
+        image: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.jpg",
+        alt: "SOLÈNE Serum on amber resin wedge with liquid spheres",
+      },
+      {
+        label: "06 Botanical",
+        image: "/assets/studio/one-product-multiple-concepts/06-botanical-terrazzo.jpg",
+        alt: "SOLÈNE Serum on cream terrazzo surrounded by dew leaves",
+      },
+    ],
+    isPlaceholder: false,
+    source: "Designmela Studio Signature Concept Demonstration",
+  },
+  {
+    id: "opc-02",
+    number: "M02",
+    title: "SOLÈNE — Architectural Slate & Shadow",
+    productIndustry: "E-Commerce Lookbook Direction",
+    category: "One Product, Multiple Concepts",
+    contentKind: "opc",
+    featuredInAll: false,
+    concept:
+      "Clean geometric contrast on brushed sage slate with diagonal Venetian window shadows built for PDP hero galleries.",
+    image: "/assets/studio/one-product-multiple-concepts/02-minimal-editorial.jpg",
+    aspectRatio: "3/4",
+    originalImage: "/assets/studio/one-product-multiple-concepts/00-original-product.jpg",
+    isPlaceholder: false,
+    source: "Designmela Studio Signature Concept Demonstration",
+  },
+  {
+    id: "opc-03",
+    number: "M03",
+    title: "SOLÈNE — Conceptual Prism & Spheres",
+    productIndustry: "High-Impact Paid Campaign",
+    category: "One Product, Multiple Concepts",
+    contentKind: "opc",
+    featuredInAll: false,
+    concept:
+      "Deep charcoal studio atmosphere elevating formula potency with refractive amber liquid spheres and geometric resin.",
+    image: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.jpg",
+    aspectRatio: "3/4",
+    originalImage: "/assets/studio/one-product-multiple-concepts/00-original-product.jpg",
+    isPlaceholder: false,
+    source: "Designmela Studio Signature Concept Demonstration",
+  },
+];
+
+// -----------------------------------------------------------------------------
+// 3. REAL UGC VIDEO PORTFOLIO (33 Videos from intellio.online/portfolio)
+// -----------------------------------------------------------------------------
+const rawUgcVideos: Array<{
+  num: number;
+  title: string;
+  file: string;
+  format: "Meta Ad" | "TikTok Ad";
+  sub: Exclude<VideoSubcategory, "All Videos">;
+  featured?: boolean;
+}> = [
+  {
+    num: 1,
+    title: "French Pear Sugar Scrub",
+    file: "20-skincare-sugar-scrub.mp4",
+    format: "Meta Ad",
+    sub: "Beauty & Skincare",
+    featured: true,
+  },
+  {
+    num: 2,
+    title: "Hair Oil Routine",
+    file: "21-haircare-hair-oil.mp4",
+    format: "TikTok Ad",
+    sub: "Haircare",
+    featured: true,
+  },
+  {
+    num: 3,
+    title: "Halo Studs Showcase",
+    file: "01-jewelry-halo-studs.mp4",
+    format: "Meta Ad",
+    sub: "Jewellery & Accessories",
+    featured: true,
+  },
+  {
+    num: 4,
+    title: "Dropper Serum Duo",
+    file: "02-skincare-serum-duo.mp4",
+    format: "TikTok Ad",
+    sub: "Beauty & Skincare",
+  },
+  {
+    num: 5,
+    title: "Reformulating Serum",
+    file: "03-skincare-banana-serum.mp4",
+    format: "Meta Ad",
+    sub: "Product Demonstrations",
+  },
+  {
+    num: 6,
+    title: "Rose Day Cream",
+    file: "04-skincare-rose-day-cream.mp4",
+    format: "TikTok Ad",
+    sub: "Beauty & Skincare",
+  },
+  {
+    num: 7,
+    title: "Apparel UGC Ad",
+    file: "05-fashion-apparel-ugc.mp4",
+    format: "Meta Ad",
+    sub: "Fashion & Lifestyle",
+    featured: true,
+  },
+  {
+    num: 8,
+    title: "Dress Showcase",
+    file: "06-fashion-dress.mp4",
+    format: "TikTok Ad",
+    sub: "Fashion & Lifestyle",
+  },
+  {
+    num: 9,
+    title: "Flawless Foundation",
+    file: "07-beauty-flawless-foundation.mp4",
+    format: "Meta Ad",
+    sub: "Beauty & Skincare",
+  },
+  {
+    num: 10,
+    title: "Miracle Balm",
+    file: "08-beauty-miracle-balm.mp4",
+    format: "TikTok Ad",
+    sub: "Beauty & Skincare",
+  },
+  {
+    num: 11,
+    title: "Everyday Skincare",
+    file: "09-skincare-routine-3.mp4",
+    format: "Meta Ad",
+    sub: "Beauty & Skincare",
+  },
+  {
+    num: 12,
+    title: "Energy Lifting Cream",
+    file: "10-skincare-lifting-cream.mp4",
+    format: "TikTok Ad",
+    sub: "Product Demonstrations",
+  },
+  {
+    num: 13,
+    title: "Gold Bracelet Stack",
+    file: "11-jewelry-bracelet-stack.mp4",
+    format: "Meta Ad",
+    sub: "Jewellery & Accessories",
+  },
+  {
+    num: 14,
+    title: "Perfume Product Ad",
+    file: "12-fragrance-perfume-product.mp4",
+    format: "TikTok Ad",
+    sub: "Fragrance",
+    featured: true,
+  },
+  {
+    num: 15,
+    title: "Everything Wash",
+    file: "13-skincare-everything-wash.mp4",
+    format: "Meta Ad",
+    sub: "Product Demonstrations",
+  },
+  {
+    num: 16,
+    title: "Name Bracelet",
+    file: "14-jewelry-name-bracelet.mp4",
+    format: "TikTok Ad",
+    sub: "Jewellery & Accessories",
+  },
+  {
+    num: 17,
+    title: "Boutique Fashion Ad",
+    file: "15-fashion-boutique.mp4",
+    format: "Meta Ad",
+    sub: "Fashion & Lifestyle",
+  },
+  {
+    num: 18,
+    title: "Belt Ad",
+    file: "16-fashion-belt.mp4",
+    format: "TikTok Ad",
+    sub: "Fashion & Lifestyle",
+  },
+  {
+    num: 19,
+    title: "Wallet Ad",
+    file: "17-fashion-wallet.mp4",
+    format: "Meta Ad",
+    sub: "Fashion & Lifestyle",
+  },
+  {
+    num: 20,
+    title: "Moisturizer Routine",
+    file: "18-skincare-moisturizer.mp4",
+    format: "TikTok Ad",
+    sub: "Beauty & Skincare",
+  },
+  {
+    num: 21,
+    title: "Serum Routine",
+    file: "19-skincare-serum-routine.mp4",
+    format: "Meta Ad",
+    sub: "Beauty & Skincare",
+  },
+  {
+    num: 22,
+    title: "Foundation Routine",
+    file: "Woman_applies_foundation_to_face_Cosmatics.mp4",
+    format: "Meta Ad",
+    sub: "Product Demonstrations",
+  },
+  {
+    num: 23,
+    title: "Eye Makeup Look",
+    file: "Woman_applying_eye_makeup_Cosmatics.mp4",
+    format: "TikTok Ad",
+    sub: "Product Demonstrations",
+  },
+  {
+    num: 24,
+    title: "Lip Product",
+    file: "Woman_applying_lip_product_smiling_Cosmatics.mp4",
+    format: "Meta Ad",
+    sub: "Beauty & Skincare",
+  },
+  {
+    num: 25,
+    title: "Concealer Application",
+    file: "Dabs_concealer_under_eyes_Cosmatics.mp4",
+    format: "TikTok Ad",
+    sub: "Product Demonstrations",
+  },
+  {
+    num: 26,
+    title: "On-The-Go Mascara",
+    file: "Woman_applies_mascara_driving_Cosmatics.mp4",
+    format: "Meta Ad",
+    sub: "Product Demonstrations",
+  },
+  {
+    num: 27,
+    title: "Skincare Routine",
+    file: "Skincare-Routine-1.mp4",
+    format: "Meta Ad",
+    sub: "Beauty & Skincare",
+  },
+  {
+    num: 28,
+    title: "Glow Routine",
+    file: "Skincare-Routine-2.mp4",
+    format: "TikTok Ad",
+    sub: "Product Demonstrations",
+  },
+  {
+    num: 29,
+    title: "Signature Scent",
+    file: "Sprays_bottle_into_air_Perfume___Fragnance.mp4",
+    format: "TikTok Ad",
+    sub: "Fragrance",
+  },
+  {
+    num: 30,
+    title: "Fragrance Review",
+    file: "Woman_applying_perfume_and_speaking_Perfume___Fragnance.mp4",
+    format: "Meta Ad",
+    sub: "Fragrance",
+  },
+  {
+    num: 31,
+    title: "Perfume Talk-Through",
+    file: "Woman_sprays_perfume_smiles_talks_Perfume___Fragnance.mp4",
+    format: "TikTok Ad",
+    sub: "Fragrance",
+  },
+  {
+    num: 32,
+    title: "Scent Story",
+    file: "Perfume-Talk-1.mp4",
+    format: "Meta Ad",
+    sub: "Fragrance",
+  },
+  {
+    num: 33,
+    title: "Fragrance Feature",
+    file: "Perfume-Talk-2.mp4",
+    format: "TikTok Ad",
+    sub: "Fragrance",
+  },
+];
+
+export const ugcVideoProjects: StudioProject[] = rawUgcVideos.map((v) => {
+  const padded = String(v.num).padStart(2, "0");
+  const poster = `/assets/studio/video-posters/ugc-${padded}.jpg`;
+  return {
+    id: `ugc-${padded}`,
+    number: `V${padded}`,
+    title: v.title,
+    productIndustry: `${v.sub} · ${v.format}`,
+    category: "Video Production",
+    videoSubcategory: v.sub,
+    adFormat: v.format,
+    contentKind: "ugc-video",
+    featuredInAll: Boolean(v.featured),
+    concept: `Creator-style ${v.format.toLowerCase()} video tailored for vertical social discovery and product demonstration.`,
+    image: poster,
+    poster,
+    video: `https://www.intellio.online/videos/${v.file}#t=0.1`,
+    aspectRatio: "9/16",
+    isPlaceholder: false,
+    source: "Portfolio Video Archive (intellio.online/portfolio)",
+  };
+});
+
+// -----------------------------------------------------------------------------
+// 4. SOCIAL MEDIA & CONTENT — 3 COMPLETE CAROUSEL PROJECTS + 7 SOCIAL POSTS
+// -----------------------------------------------------------------------------
+export const socialAndCarouselProjects: StudioProject[] = [
+  // Carousel 01
+  {
+    id: "car-01",
+    number: "C01",
+    title: "Why Your Product Needs Better Visual Content",
+    productIndustry: "6-Slide Carousel · Educational Series",
+    category: "Social Media & Content",
+    contentKind: "carousel",
+    featuredInAll: true,
+    concept:
+      "Six-slide editorial strategy deck unpacking the 0.8-second buyer impression gap, surface craft, and a practical visual upgrade system.",
+    image: "/assets/studio/carousels/carousel-01/slide-01.jpg",
+    aspectRatio: "4/5",
+    slides: [
+      {
+        slideNumber: "01",
+        title: "Cover — Why Your Product Needs Better Visual Content",
+        image: "/assets/studio/carousels/carousel-01/slide-01.jpg",
+        alt: "Carousel 01 cover slide introducing visual strategy for modern product brands",
+      },
+      {
+        slideNumber: "02",
+        title: "The First 0.8 Seconds — Generic Packshot vs. Directed World",
+        image: "/assets/studio/carousels/carousel-01/slide-02.jpg",
+        alt: "Slide 02 comparing an isolated bottle shot against a directed travertine visual",
+      },
+      {
+        slideNumber: "03",
+        title: "The Production Bottleneck & Shift",
+        image: "/assets/studio/carousels/carousel-01/slide-03.jpg",
+        alt: "Slide 03 explaining why traditional shoots limit campaign output",
+      },
+      {
+        slideNumber: "04",
+        title: "Sensory Detail — Show Texture Instead of Adjectives",
+        image: "/assets/studio/carousels/carousel-01/slide-04.jpg",
+        alt: "Slide 04 showing macro cream texture and brushed gold reflections",
+      },
+      {
+        slideNumber: "05",
+        title: "Three Practical System Upgrades",
+        image: "/assets/studio/carousels/carousel-01/slide-05.jpg",
+        alt: "Slide 05 listing three practical steps to build a coherent visual system",
+      },
+      {
+        slideNumber: "06",
+        title: "Closing — Good Creative Earns Attention",
+        image: "/assets/studio/carousels/carousel-01/slide-06.jpg",
+        alt: "Slide 06 closing takeaway card for Designmela Studio",
+      },
+    ],
+    isPlaceholder: false,
+    source: "Designmela Studio Social System Sample",
+  },
+  // Carousel 02
+  {
+    id: "car-02",
+    number: "C02",
+    title: "One Product, Five Ways to Make It Stand Out",
+    productIndustry: "6-Slide Carousel · SOLÈNE Case Study",
+    category: "Social Media & Content",
+    contentKind: "carousel",
+    featuredInAll: true,
+    concept:
+      "Complete case-study walkthrough illustrating how a single SOLÈNE bottle transitions across luxury stone, minimal plaster, vanity, autumn, and conceptual worlds.",
+    image: "/assets/studio/carousels/carousel-02/slide-01.jpg",
+    aspectRatio: "4/5",
+    slides: [
+      {
+        slideNumber: "01",
+        title: "Cover — The Source Packshot Input",
+        image: "/assets/studio/carousels/carousel-02/slide-01.jpg",
+        alt: "Carousel 02 cover featuring the source SOLÈNE 30ml bottle packshot",
+      },
+      {
+        slideNumber: "02",
+        title: "Direction 01 — Sculptural Stone & Golden Caustics",
+        image: "/assets/studio/carousels/carousel-02/slide-02.jpg",
+        alt: "Slide 02 presenting wet travertine luxury direction",
+      },
+      {
+        slideNumber: "03",
+        title: "Direction 02 — Plaster Blocks & Venetian Shadows",
+        image: "/assets/studio/carousels/carousel-02/slide-03.jpg",
+        alt: "Slide 03 presenting architectural minimal studio direction",
+      },
+      {
+        slideNumber: "04",
+        title: "Direction 03 — Sunlit Morning Vanity Ritual",
+        image: "/assets/studio/carousels/carousel-02/slide-04.jpg",
+        alt: "Slide 04 presenting lifestyle oak and marble vanity context",
+      },
+      {
+        slideNumber: "05",
+        title: "Directions 04 & 05 — Seasonal & Surreal Resin",
+        image: "/assets/studio/carousels/carousel-02/slide-05.jpg",
+        alt: "Slide 05 contrasting terracotta harvest and conceptual resin compositions",
+      },
+      {
+        slideNumber: "06",
+        title: "Overview — Complete Campaign Matrix",
+        image: "/assets/studio/carousels/carousel-02/slide-06.jpg",
+        alt: "Slide 06 grid comparing source image with all campaign outputs",
+      },
+    ],
+    isPlaceholder: false,
+    source: "Designmela Studio Social System Sample",
+  },
+  // Carousel 03
+  {
+    id: "car-03",
+    number: "C03",
+    title: "5 Visual Content Mistakes That Make Brands Look Generic",
+    productIndustry: "6-Slide Carousel · Marketing Audit",
+    category: "Social Media & Content",
+    contentKind: "carousel",
+    featuredInAll: true,
+    concept:
+      "Tactile editorial audit breaking down flat lighting, inconsistent spatial worlds, cluttered props, and static-only feeds with actionable fixes.",
+    image: "/assets/studio/carousels/carousel-03/slide-01.jpg",
+    aspectRatio: "4/5",
+    slides: [
+      {
+        slideNumber: "01",
+        title: "Cover — 5 Visual Content Mistakes",
+        image: "/assets/studio/carousels/carousel-03/slide-01.jpg",
+        alt: "Carousel 03 cover slide on warm stone surface with product previews",
+      },
+      {
+        slideNumber: "02",
+        title: "Mistake 01 — Flat Shadowless Studio Light",
+        image: "/assets/studio/carousels/carousel-03/slide-02.jpg",
+        alt: "Slide 02 demonstrating directional shadow contrast using VESPERA bottle",
+      },
+      {
+        slideNumber: "03",
+        title: "Mistake 02 — Lack of Spatial Consistency",
+        image: "/assets/studio/carousels/carousel-03/slide-03.jpg",
+        alt: "Slide 03 highlighting disciplined two-material palette pairing",
+      },
+      {
+        slideNumber: "04",
+        title: "Mistake 03 — Prop Overload Hiding the Label",
+        image: "/assets/studio/carousels/carousel-03/slide-04.jpg",
+        alt: "Slide 04 showing negative space and tactile pigment discipline",
+      },
+      {
+        slideNumber: "05",
+        title: "Mistakes 04 & 05 — Cropping & Stills vs. Motion",
+        image: "/assets/studio/carousels/carousel-03/slide-05.jpg",
+        alt: "Slide 05 comparing native vertical framing and still-plus-motion strategy",
+      },
+      {
+        slideNumber: "06",
+        title: "Closing — Restraint Creates Authority",
+        image: "/assets/studio/carousels/carousel-03/slide-06.jpg",
+        alt: "Slide 06 closing summary with Designmela Studio contact details",
+      },
+    ],
+    isPlaceholder: false,
+    source: "Designmela Studio Social System Sample",
+  },
+  // 7 Individual Social Posts (Fictional Brand: SOLÈNE Botanicals)
+  {
+    id: "sp-01",
+    number: "S01",
+    title: "Quiet Luminosity — Launch Announcement",
+    productIndustry: "SOLÈNE Botanicals · Launch Post",
+    category: "Social Media & Content",
+    contentKind: "social-post",
+    featuredInAll: true,
+    concept:
+      "High-contrast editorial launch post pairing metallic cream typography with wet limestone hero photography.",
+    image: "/assets/studio/social-posts/post-01-launch.jpg",
+    aspectRatio: "4/5",
+    isPlaceholder: false,
+    source: "Designmela Studio Social Creative (SOLÈNE Fictional Brand)",
+  },
+  {
+    id: "sp-02",
+    number: "S02",
+    title: "Three Drops, Zero Filler — Active Matrix",
+    productIndustry: "SOLÈNE Botanicals · Feature Spec",
+    category: "Social Media & Content",
+    contentKind: "social-post",
+    featuredInAll: false,
+    concept:
+      "Swiss editorial split layout breaking down Olive Squalane, Sea Buckthorn, and Bisabolol alongside architectural shadow photography.",
+    image: "/assets/studio/social-posts/post-02-feature.jpg",
+    aspectRatio: "4/5",
+    isPlaceholder: false,
+    source: "Designmela Studio Social Creative (SOLÈNE Fictional Brand)",
+  },
+  {
+    id: "sp-03",
+    number: "S03",
+    title: "Private Edit — Complimentary Travel Pouch",
+    productIndustry: "SOLÈNE Botanicals · Promotional Offer",
+    category: "Social Media & Content",
+    contentKind: "social-post",
+    featuredInAll: false,
+    concept:
+      "Restrained Deep Charcoal offer card integrating studio gift-with-purchase code without aggressive retail badges.",
+    image: "/assets/studio/social-posts/post-03-offer.jpg",
+    aspectRatio: "4/5",
+    isPlaceholder: false,
+    source: "Designmela Studio Social Creative (SOLÈNE Fictional Brand)",
+  },
+  {
+    id: "sp-04",
+    number: "S04",
+    title: "AM / PM Layering — Educational Guide",
+    productIndustry: "SOLÈNE Botanicals · Routine Education",
+    category: "Social Media & Content",
+    contentKind: "social-post",
+    featuredInAll: false,
+    concept:
+      "Three-step visual skincare routine comparing water hydration, barrier emulsion, and botanical oil lock.",
+    image: "/assets/studio/social-posts/post-04-educational.jpg",
+    aspectRatio: "4/5",
+    isPlaceholder: false,
+    source: "Designmela Studio Social Creative (SOLÈNE Fictional Brand)",
+  },
+  {
+    id: "sp-05",
+    number: "S05",
+    title: "Studio Journal — Why We Designed the Vessel",
+    productIndustry: "SOLÈNE Botanicals · Brand Storytelling",
+    category: "Social Media & Content",
+    contentKind: "social-post",
+    featuredInAll: true,
+    concept:
+      "Packaging craft story highlighting frosted amber UV protection set against sunlight and linen textures.",
+    image: "/assets/studio/social-posts/post-05-storytelling.jpg",
+    aspectRatio: "4/5",
+    isPlaceholder: false,
+    source: "Designmela Studio Social Creative (SOLÈNE Fictional Brand)",
+  },
+  {
+    id: "sp-06",
+    number: "S06",
+    title: "Autumn Edit — Barrier Recovery",
+    productIndustry: "SOLÈNE Botanicals · Seasonal Campaign",
+    category: "Social Media & Content",
+    contentKind: "social-post",
+    featuredInAll: false,
+    concept:
+      "Arched gallery crop set in deep autumn umber tones introducing seasonal lipid skincare.",
+    image: "/assets/studio/social-posts/post-06-seasonal.jpg",
+    aspectRatio: "4/5",
+    isPlaceholder: false,
+    source: "Designmela Studio Social Creative (SOLÈNE Fictional Brand)",
+  },
+  {
+    id: "sp-07",
+    number: "S07",
+    title: "Suspended Clarity — Advertising Key Visual",
+    productIndustry: "SOLÈNE Botanicals · Paid Ad Visual",
+    category: "Social Media & Content",
+    contentKind: "social-post",
+    featuredInAll: false,
+    concept:
+      "Clean typographic ad poster spotlighting translucent resin refraction and concentrated radiance messaging.",
+    image: "/assets/studio/social-posts/post-07-concept-ad.jpg",
+    aspectRatio: "4/5",
+    isPlaceholder: false,
+    source: "Designmela Studio Social Creative (SOLÈNE Fictional Brand)",
+  },
+];
+
+export const studioProjects: StudioProject[] = [
+  ...productPhotographyProjects,
+  ...oneProductProjects,
+  ...ugcVideoProjects,
+  ...socialAndCarouselProjects,
+];
+
+// Curated subset for the default "All" tab so every discipline shines without overwhelming the grid
+export const curatedAllProjects: StudioProject[] = studioProjects.filter((p) => p.featuredInAll);
 
 // =============================================================================
 // SECTION 05 — SERVICES ("What We Create")
@@ -251,11 +845,10 @@ export const studioServices: StudioServiceGroup[] = [
       "Seasonal Campaign Visuals",
     ],
     media: {
-      image:
-        "https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=900",
-      caption: "Direction & lighting study — Visual Production (Placeholder)",
-      alt: "Minimal product photography still life with warm stone lighting (placeholder)",
-      isPlaceholder: true,
+      image: "/assets/studio/product-photography/01-orvea-fragrance.jpg",
+      caption: "AI Product Shoot — ORVÉA Extrait de Parfum (Sample Brand)",
+      alt: "ORVÉA smoked glass perfume bottle on sunlit warm travertine beside an architectural arch",
+      isPlaceholder: false,
     },
   },
   {
@@ -277,12 +870,12 @@ export const studioServices: StudioServiceGroup[] = [
       "Short-form Reels & Videos",
     ],
     media: {
-      image: cloudinaryMedia.posters.poster1,
-      video: cloudinaryMedia.previews3s.video1,
-      poster: cloudinaryMedia.posters.poster1,
-      caption: "Short-form AI video preview — 3s loop (Placeholder)",
-      alt: "AI short-form product video preview frame (placeholder)",
-      isPlaceholder: true,
+      image: "/assets/studio/video-posters/ugc-01.jpg",
+      video: "https://www.intellio.online/videos/20-skincare-sugar-scrub.mp4#t=0.1",
+      poster: "/assets/studio/video-posters/ugc-01.jpg",
+      caption: "Creator UGC Video — French Pear Sugar Scrub (Meta Ad Sample)",
+      alt: "UGC skincare demonstration frame holding botanical body scrub jar",
+      isPlaceholder: false,
     },
   },
   {
@@ -303,13 +896,11 @@ export const studioServices: StudioServiceGroup[] = [
       "Festival & Seasonal Content",
     ],
     media: {
-      image:
-        "https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&w=900",
-      video: cloudinaryMedia.previews3s.video5,
-      poster: cloudinaryMedia.posters.poster5,
-      caption: "Multi-format social suite — Feed, Carousel & Story (Placeholder)",
-      alt: "Social media campaign visuals styled in cohesive editorial palette (placeholder)",
-      isPlaceholder: true,
+      image: "/assets/studio/social-posts/post-01-launch.jpg",
+      poster: "/assets/studio/carousels/carousel-01/slide-01.jpg",
+      caption: "Social Suite — Editorial Launch Posts & 6-Slide Brand Carousels",
+      alt: "SOLÈNE Botanicals launch social post and Designmela Studio strategy carousel",
+      isPlaceholder: false,
     },
   },
 ];
