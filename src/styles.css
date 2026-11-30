@@ -282,11 +282,17 @@
 
 .site-nav-brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
+  align-items: center;
   text-decoration: none;
   color: var(--studio-charcoal);
   flex-shrink: 0;
+}
+
+.site-nav-logo {
+  height: clamp(28px, 2.8vw, 38px);
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .site-nav-brand:focus-visible {
@@ -2563,7 +2569,19 @@
 .footer-brand-col {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+}
+
+.footer-brand-link {
+  display: inline-block;
+  width: fit-content;
+}
+
+.footer-brand-logo {
+  height: clamp(32px, 3.2vw, 42px);
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .footer-brand {

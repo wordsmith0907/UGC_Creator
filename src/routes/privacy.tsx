@@ -18,9 +18,13 @@ function PrivacyPage() {
   return (
     <div className="privacy-page">
       <header className="site-nav is-scrolled">
-        <Link className="site-nav-brand" to="/">
-          <span className="brand-primary">{brandConfig.primaryName}</span>
-          <span className="brand-secondary">{brandConfig.secondaryName}</span>
+        <Link className="site-nav-brand" to="/" aria-label="Designmela Studio Home">
+          <img
+            src={brandConfig.logoDark}
+            alt={brandConfig.fullName}
+            className="site-nav-logo"
+            draggable={false}
+          />
         </Link>
         <Link className="site-nav-cta" to="/">
           Back to Studio

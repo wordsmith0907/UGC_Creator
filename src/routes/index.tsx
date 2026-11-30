@@ -574,8 +574,12 @@ function HomePage() {
           }}
           aria-label="Designmela Studio Home"
         >
-          <span className="brand-primary">{brandConfig.primaryName}</span>
-          <span className="brand-secondary">{brandConfig.secondaryName}</span>
+          <img
+            src={brandConfig.logoDark}
+            alt={brandConfig.fullName}
+            className="site-nav-logo"
+            draggable={false}
+          />
         </a>
 
         <nav className="site-nav-links" aria-label="Primary Navigation">
@@ -1119,10 +1123,22 @@ function HomePage() {
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-brand-col">
-            <p className="footer-brand">
-              <span>{brandConfig.primaryName}</span>{" "}
-              <span className="footer-brand-sub">{brandConfig.secondaryName}</span>
-            </p>
+            <a
+              href="#home"
+              className="footer-brand-link"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToSection("home");
+              }}
+              aria-label="Back to top"
+            >
+              <img
+                src={brandConfig.logoLight}
+                alt={brandConfig.fullName}
+                className="footer-brand-logo"
+                draggable={false}
+              />
+            </a>
             <p className="footer-tagline">{brandConfig.descriptor}</p>
             <p className="footer-bio">{brandConfig.tagline}</p>
           </div>

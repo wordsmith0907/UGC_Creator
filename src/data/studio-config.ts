@@ -27,7 +27,9 @@ export const brandConfig = {
     isInstagramPlaceholder: false,
   },
   ogImagePlaceholder: "/assets/studio/product-photography/01-orvea-fragrance.jpg",
-  logoTreatment: "typographic-placeholder" as const,
+  logoDark: "/assets/studio/brand/designmela-studio-logo.png",
+  logoLight: "/assets/studio/brand/designmela-studio-logo-light.png",
+  logoTreatment: "official-transparent-png" as const,
 };
 
 export const navigationLinks = [
