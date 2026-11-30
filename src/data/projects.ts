@@ -12,6 +12,7 @@ export const PORTFOLIO_CATEGORIES = [
   "Video Production",
   "Social Media & Content",
   "One Product, Multiple Concepts",
+  "Brand Identity",
 ] as const;
 
 export type PortfolioCategoryFilter = (typeof PORTFOLIO_CATEGORIES)[number];
@@ -19,6 +20,7 @@ export type StudioCategory = Exclude<PortfolioCategoryFilter, "All">;
 
 export const VIDEO_SUBCATEGORIES = [
   "All Videos",
+  "Home, Food & Gifting",
   "Beauty & Skincare",
   "Haircare",
   "Fragrance",
@@ -32,6 +34,13 @@ export type VideoSubcategory = (typeof VIDEO_SUBCATEGORIES)[number];
 export interface StudioProjectVariation {
   label: string;
   image: string;
+  alt: string;
+}
+
+export interface StudioVideoVariation {
+  label: string;
+  video: string;
+  poster: string;
   alt: string;
 }
 
@@ -49,16 +58,20 @@ export interface StudioProject {
   productIndustry: string;
   category: StudioCategory;
   videoSubcategory?: Exclude<VideoSubcategory, "All Videos">;
-  adFormat?: "Meta Ad" | "TikTok Ad";
-  contentKind?: "photography" | "ugc-video" | "social-post" | "carousel" | "opc";
+  adFormat?: "Meta Ad" | "TikTok Ad" | "Brand Reel";
+  contentKind?: "photography" | "ugc-video" | "social-post" | "carousel" | "opc" | "brand-identity";
+  mediaFit?: "cover" | "contain";
   featuredInAll?: boolean;
   concept: string;
+  executionNotes?: string;
+  tags?: string[];
   image: string;
   video?: string;
   poster?: string;
-  aspectRatio?: "4/5" | "3/4" | "9/16";
+  aspectRatio?: "4/5" | "3/4" | "9/16" | "1/1" | "3/2";
   originalImage?: string;
   variations?: StudioProjectVariation[];
+  videoVariations?: StudioVideoVariation[];
   slides?: StudioCarouselSlide[];
   isPlaceholder: boolean;
   source: string;
@@ -159,6 +172,92 @@ const productPhotographyProjects: StudioProject[] = [
     aspectRatio: "3/4",
     isPlaceholder: false,
     source: "Designmela Studio AI Product Shoot (Fictional Sample Brand)",
+  },
+  {
+    id: "pp-07",
+    number: "P07",
+    title: "Urban Graphic Tee Lookbook — Flat-Lay Series",
+    productIndustry: "Apparel & Streetwear · 2 Looks",
+    category: "Visual Production",
+    contentKind: "photography",
+    featuredInAll: true,
+    concept:
+      "Overhead street-concrete flat-lay series presenting heavyweight printed tees amidst raw spray cans and crisp directional daylight.",
+    executionNotes:
+      "Staged on weathered graffiti-painted concrete with natural angled shadows to preserve cotton weave, seam stitching, and full back-print legibility across two colourways ('Cosmic Drifter' espresso brown and 'Find Peace' forest green).",
+    tags: ["Streetwear", "Apparel Flat-Lay", "Art Direction", "Lookbook"],
+    image: "/assets/studio/product-photography/07-cosmic-drifter-tee.jpg",
+    aspectRatio: "4/5",
+    variations: [
+      {
+        label: "01 Cosmic Drifter",
+        image: "/assets/studio/product-photography/07-cosmic-drifter-tee.jpg",
+        alt: "Brown oversized graphic tee reading Cosmic Drifter flat-laid on graffiti concrete with metallic spray cans",
+      },
+      {
+        label: "02 Find Peace",
+        image: "/assets/studio/product-photography/08-lost-space-tee.jpg",
+        alt: "Forest green oversized graphic tee reading Lost In Space Find Peace on spray-painted concrete",
+      },
+    ],
+    isPlaceholder: false,
+    source: "Designmela Studio Client Portfolio — Streetwear Visual Series",
+  },
+  {
+    id: "pp-08",
+    number: "P08",
+    title: "Amethyst Crystal Lamp — E-Commerce & Packaging Visuals",
+    productIndustry: "Home Decor & Giftware · Packaging & Listing",
+    category: "Visual Production",
+    contentKind: "photography",
+    mediaFit: "contain",
+    featuredInAll: true,
+    concept:
+      "Dual-format marketplace listing suite combining an annotated component breakdown with a warm unboxing lifestyle vignette.",
+    executionNotes:
+      "Developed to turn a tactile crystal light object into an immediately legible online product story: the primary specification spread pairs the glowing lamp with its violet retail carton and five close-up detail strips (crystals, inline switch, USB cable, anti-slip base, box), while the lifestyle companion stages the lamp beside its printed User Guide, Thank You card, and natural stone specimen.",
+    tags: ["E-Commerce Listing", "Packaging Visualization", "Product Infographic", "Home Decor"],
+    image: "/assets/studio/product-photography/09-amethyst-lamp-infographic.jpg",
+    aspectRatio: "3/2",
+    variations: [
+      {
+        label: "01 Spec Sheet",
+        image: "/assets/studio/product-photography/09-amethyst-lamp-infographic.jpg",
+        alt: "Amethyst Crystal Lamp marketplace infographic with retail box and five feature callouts",
+      },
+      {
+        label: "02 Unboxing Scene",
+        image: "/assets/studio/product-photography/10-amethyst-lamp-lifestyle.jpg",
+        alt: "Warm sunlit wooden tabletop scene featuring Amethyst Crystal Lamp, retail box, User Guide, and Thank You card",
+      },
+    ],
+    isPlaceholder: false,
+    source: "Designmela Studio Client Portfolio — Marketplace & Packaging Direction",
+  },
+];
+
+// -----------------------------------------------------------------------------
+// 1B. BRAND IDENTITY & LOGO DESIGN
+// -----------------------------------------------------------------------------
+const brandIdentityProjects: StudioProject[] = [
+  {
+    id: "bi-01",
+    number: "B01",
+    title: "Jain Invisible Grill — Architectural Brand Mark",
+    productIndustry: "Architectural Safety · Brand Identity",
+    category: "Brand Identity",
+    contentKind: "brand-identity",
+    mediaFit: "contain",
+    featuredInAll: true,
+    concept:
+      "Monogram and custom typographic lockup translating architectural balcony safety into an open, reassuring visual frame.",
+    executionNotes:
+      "The emblem shapes the initial 'J' as a perspective window frame strung with fine vertical tension wires—communicating unobstructed views alongside child protection. A soft blue curved bridge under the 'A' anchors the uppercase wordmark with technical precision.",
+    tags: ["Brand Identity", "Logo Design", "Architectural Monogram", "Typography"],
+    image: "/assets/studio/brand-identity/01-jain-invisible-grill-logo.jpg",
+    aspectRatio: "1/1",
+    isPlaceholder: false,
+    source: "Designmela Studio Brand Identity Project — Jain Invisible Grill",
   },
 ];
 
@@ -497,12 +596,96 @@ const rawUgcVideos: Array<{
   },
 ];
 
+const clientVideoProjects: StudioProject[] = [
+  {
+    id: "cv-01",
+    number: "V01",
+    title: "Dawnsil — Corporate & Festive Gifting Campaign",
+    productIndustry: "Home, Food & Gifting · 2 Brand Reels",
+    category: "Video Production",
+    videoSubcategory: "Home, Food & Gifting",
+    adFormat: "Brand Reel",
+    contentKind: "ugc-video",
+    featuredInAll: true,
+    concept:
+      "Two conversational Hindi AI presenter reels framing luxury metallic giftware and forest-green velvet hampers for corporate and festive buyers.",
+    executionNotes:
+      "Produced as a paired campaign testing two buying triggers for Dawnsil: Spot 01 addresses executive client gifting with brushed-gold stainless cup-and-saucer sets styled on warm travertine; Spot 02 shifts to an office conversation around Diwali procurement, opening the gold-embossed dark-green hamper box to reveal brass katori bowls.",
+    tags: ["AI Video Production", "Corporate Gifting", "Hindi Presenter", "9:16 Vertical"],
+    image: "/assets/studio/video-posters/client-dawnsil-01.jpg",
+    poster: "/assets/studio/video-posters/client-dawnsil-01.jpg",
+    video: "/assets/studio/client-videos/dawnsil-01.mp4#t=0.1",
+    aspectRatio: "9/16",
+    videoVariations: [
+      {
+        label: "Spot 01 · Cup Set",
+        video: "/assets/studio/client-videos/dawnsil-01.mp4#t=0.1",
+        poster: "/assets/studio/video-posters/client-dawnsil-01.jpg",
+        alt: "Dawnsil gold metallic cup and saucer set on sunlit travertine surface",
+      },
+      {
+        label: "Spot 02 · Festive Box",
+        video: "/assets/studio/client-videos/dawnsil-02.mp4#t=0.1",
+        poster: "/assets/studio/video-posters/client-dawnsil-02.jpg",
+        alt: "Dawnsil deep forest-green and gold foil festive gift hamper box",
+      },
+    ],
+    isPlaceholder: false,
+    source: "Designmela Studio Client Video Production — Dawnsil",
+  },
+  {
+    id: "cv-02",
+    number: "V02",
+    title: "Elysore — Artisanal Mandala Candle Film",
+    productIndustry: "Home, Food & Gifting · Brand Reel",
+    category: "Video Production",
+    videoSubcategory: "Home, Food & Gifting",
+    adFormat: "Brand Reel",
+    contentKind: "ugc-video",
+    featuredInAll: true,
+    concept:
+      "Warm window-lit lifestyle reel moving from an intimate presenter introduction to a sensory match-lighting macro close-up.",
+    executionNotes:
+      "Designed around tactile warmth and surface detail: soft sunlit interior tones frame the geometric yellow-and-crimson mandala tin in motion before cutting to an unhurried close-up of the wick catching flame.",
+    tags: ["Lifestyle Reel", "Home Fragrance", "Macro Product Shot", "Sensory Storytelling"],
+    image: "/assets/studio/video-posters/client-elysore.jpg",
+    poster: "/assets/studio/video-posters/client-elysore.jpg",
+    video: "/assets/studio/client-videos/elysore-candle.mp4#t=0.1",
+    aspectRatio: "9/16",
+    isPlaceholder: false,
+    source: "Designmela Studio Client Video Production — Elysore",
+  },
+  {
+    id: "cv-03",
+    number: "V03",
+    title: "Haldiva India — Kitchen Pantry Narrative Reel",
+    productIndustry: "Home, Food & Gifting · Brand Reel",
+    category: "Video Production",
+    videoSubcategory: "Home, Food & Gifting",
+    adFormat: "Brand Reel",
+    contentKind: "ugc-video",
+    featuredInAll: true,
+    concept:
+      "Relatable domestic kitchen dialogue placing Haldiva India's Black Mustard Oil bottles and Masala Tea jar at the centre of the countertop.",
+    executionNotes:
+      "Long-form 30-second vertical narrative built for household discovery: conversational pacing keeps attention natural while keeping front-of-pack typography ('HALDIVA INDIA — Black Mustard Oil' and cloth-tied 'Authentic Masala Tea') sharp and legible throughout.",
+    tags: ["FMCG & Pantry", "Dialogue UGC", "Packaging Clarity", "9:16 Vertical"],
+    image: "/assets/studio/video-posters/client-haldiva.jpg",
+    poster: "/assets/studio/video-posters/client-haldiva.jpg",
+    video: "/assets/studio/client-videos/haldiva-pantry.mp4#t=0.1",
+    aspectRatio: "9/16",
+    isPlaceholder: false,
+    source: "Designmela Studio Client Video Production — Haldiva India",
+  },
+];
+
 export const ugcVideoProjects: StudioProject[] = rawUgcVideos.map((v) => {
   const padded = String(v.num).padStart(2, "0");
+  const displayNumber = `V${String(v.num + clientVideoProjects.length).padStart(2, "0")}`;
   const poster = `/assets/studio/video-posters/ugc-${padded}.jpg`;
   return {
     id: `ugc-${padded}`,
-    number: `V${padded}`,
+    number: displayNumber,
     title: v.title,
     productIndustry: `${v.sub} · ${v.format}`,
     category: "Video Production",
@@ -796,7 +979,9 @@ export const socialAndCarouselProjects: StudioProject[] = [
 
 export const studioProjects: StudioProject[] = [
   ...productPhotographyProjects,
+  ...brandIdentityProjects,
   ...oneProductProjects,
+  ...clientVideoProjects,
   ...ugcVideoProjects,
   ...socialAndCarouselProjects,
 ];

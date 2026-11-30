@@ -10,17 +10,20 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [selectedVariationIdx, setSelectedVariationIdx] = useState<number>(-1);
   const [activeSlideIdx, setActiveSlideIdx] = useState<number>(0);
+  const [activeVideoIdx, setActiveVideoIdx] = useState<number>(0);
   const [videoError, setVideoError] = useState<boolean>(false);
 
   useEffect(() => {
     setSelectedVariationIdx(-1);
     setActiveSlideIdx(0);
+    setActiveVideoIdx(0);
     setVideoError(false);
 
     if (!project) return;
     const urls: string[] = [];
     project.slides?.forEach((s) => urls.push(s.image));
     project.variations?.forEach((v) => urls.push(v.image));
+    project.videoVariations?.forEach((vv) => urls.push(vv.poster));
     if (project.originalImage) urls.push(project.originalImage);
     urls.forEach((src) => {
       const img = new Image();
@@ -54,13 +57,19 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
 
   const activeSlide = hasSlides && slides ? (slides[activeSlideIdx] ?? slides[0]) : undefined;
 
+  const activeVideoItem = project.videoVariations?.[activeVideoIdx];
+  const currentVideoSrc = activeVideoItem?.video ?? project.video;
+  const currentVideoPoster = activeVideoItem?.poster ?? project.poster ?? project.image;
+
   const activeImage = activeSlide
     ? activeSlide.image
     : selectedVariationIdx === -2 && project.originalImage
       ? project.originalImage
       : selectedVariationIdx >= 0 && project.variations?.[selectedVariationIdx]
         ? project.variations[selectedVariationIdx].image
-        : project.image;
+        : activeVideoItem
+          ? activeVideoItem.poster
+          : project.image;
 
   const activeAlt = activeSlide
     ? activeSlide.alt
@@ -68,7 +77,9 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
       ? "Original neutral studio product packshot"
       : selectedVariationIdx >= 0 && project.variations?.[selectedVariationIdx]
         ? project.variations[selectedVariationIdx].alt
-        : project.title;
+        : activeVideoItem
+          ? activeVideoItem.alt
+          : project.title;
 
   return (
     <div
@@ -92,10 +103,11 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
         {/* Media Stage */}
         <div className="lightbox-media-column">
           <div className="lightbox-media-wrap">
-            {project.video && selectedVariationIdx === -1 && !hasSlides && !videoError ? (
+            {currentVideoSrc && selectedVariationIdx === -1 && !hasSlides && !videoError ? (
               <video
-                src={project.video}
-                poster={project.poster || project.image}
+                key={currentVideoSrc}
+                src={currentVideoSrc}
+                poster={currentVideoPoster}
                 autoPlay
                 controls
                 playsInline
@@ -144,6 +156,45 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
           </div>
           <h3 className="lightbox-title">{project.title}</h3>
           <p className="lightbox-concept">{project.concept}</p>
+
+          {project.executionNotes && (
+            <p className="lightbox-execution-note">{project.executionNotes}</p>
+          )}
+
+          {project.tags && project.tags.length > 0 && (
+            <div className="lightbox-tags" aria-label="Project keywords">
+              {project.tags.map((tag) => (
+                <span key={tag} className="lightbox-tag-pill">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {project.videoVariations && project.videoVariations.length > 0 && (
+            <div className="lightbox-variations">
+              <p className="lightbox-variations-label">
+                CAMPAIGN SPOTS ({project.videoVariations.length})
+              </p>
+              <div className="lightbox-variations-strip">
+                {project.videoVariations.map((vv, idx) => (
+                  <button
+                    key={vv.label}
+                    type="button"
+                    className={`lightbox-var-thumb ${activeVideoIdx === idx ? "is-active" : ""}`}
+                    onClick={() => {
+                      setVideoError(false);
+                      setActiveVideoIdx(idx);
+                    }}
+                    aria-label={`Play ${vv.label}`}
+                  >
+                    <img src={vv.poster} alt={vv.alt} />
+                    <span>{vv.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {activeSlide && (
             <div className="lightbox-active-slide-info">

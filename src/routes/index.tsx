@@ -100,20 +100,26 @@ function PortfolioCard({
     setIsPlaying(false);
   };
 
-  const badgeLabel = project.video
-    ? project.adFormat || "UGC Video"
-    : project.slides?.length
-      ? `${project.slides.length} Slides · Carousel`
-      : project.contentKind === "social-post"
-        ? "Social Post"
-        : project.contentKind === "opc"
-          ? "6 Concepts"
-          : "Product Shoot";
+  const badgeLabel = project.videoVariations?.length
+    ? `${project.videoVariations.length} Spots · Brand Reel`
+    : project.video
+      ? project.adFormat || "UGC Video"
+      : project.slides?.length
+        ? `${project.slides.length} Slides · Carousel`
+        : project.contentKind === "brand-identity"
+          ? "Brand Identity"
+          : project.contentKind === "social-post"
+            ? "Social Post"
+            : project.contentKind === "opc"
+              ? "6 Concepts"
+              : project.variations?.length
+                ? `${project.variations.length} Visuals · Series`
+                : "Product Shoot";
 
   return (
     <article className="sc-card" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
       <div
-        className="sc-card-media"
+        className={`sc-card-media ${project.mediaFit === "contain" ? "sc-card-media--contain" : ""}`}
         onClick={() => onOpen(project)}
         role="button"
         tabIndex={0}
@@ -863,7 +869,8 @@ function HomePage() {
                   className="sc-archive-link"
                   onClick={() => setActiveCategory("Video Production")}
                 >
-                  Browse all 33 UGC Videos →
+                  Browse all{" "}
+                  {studioProjects.filter((p) => p.category === "Video Production").length} Videos →
                 </button>
                 <button
                   type="button"
