@@ -10,10 +10,22 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [selectedVariationIdx, setSelectedVariationIdx] = useState<number>(-1);
   const [activeSlideIdx, setActiveSlideIdx] = useState<number>(0);
+  const [videoError, setVideoError] = useState<boolean>(false);
 
   useEffect(() => {
     setSelectedVariationIdx(-1);
     setActiveSlideIdx(0);
+    setVideoError(false);
+
+    if (!project) return;
+    const urls: string[] = [];
+    project.slides?.forEach((s) => urls.push(s.image));
+    project.variations?.forEach((v) => urls.push(v.image));
+    if (project.originalImage) urls.push(project.originalImage);
+    urls.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
   }, [project]);
 
   const slides = project?.slides;
@@ -80,13 +92,14 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
         {/* Media Stage */}
         <div className="lightbox-media-column">
           <div className="lightbox-media-wrap">
-            {project.video && selectedVariationIdx === -1 && !hasSlides ? (
+            {project.video && selectedVariationIdx === -1 && !hasSlides && !videoError ? (
               <video
                 src={project.video}
                 poster={project.poster || project.image}
                 autoPlay
                 controls
                 playsInline
+                onError={() => setVideoError(true)}
                 className="lightbox-video"
               />
             ) : (

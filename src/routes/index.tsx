@@ -87,18 +87,17 @@ function PortfolioCard({
       const vid = videoRef.current;
       if (!vid) return;
       vid.currentTime = 0;
-      vid
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {});
+      vid.play().catch(() => {
+        setIsPlaying(false);
+      });
     });
   };
 
   const handleMouseLeave = () => {
     if (videoRef.current) {
       videoRef.current.pause();
-      setIsPlaying(false);
     }
+    setIsPlaying(false);
   };
 
   const badgeLabel = project.video
@@ -129,7 +128,8 @@ function PortfolioCard({
         <img
           src={project.poster || project.image}
           alt={`${project.title} — ${project.productIndustry}`}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           draggable={false}
           className={`sc-card-poster ${isPlaying ? "is-hidden" : ""}`}
         />
@@ -142,7 +142,13 @@ function PortfolioCard({
             muted
             loop
             playsInline
-            preload="none"
+            preload="metadata"
+            onPlaying={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onError={() => {
+              setIsPlaying(false);
+              setHasRequestedVideo(false);
+            }}
             className="sc-card-video"
           />
         )}
@@ -206,18 +212,17 @@ function ServiceVideoShowcaseTile({
       const vid = videoRef.current;
       if (!vid) return;
       vid.currentTime = 0;
-      vid
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => {});
+      vid.play().catch(() => {
+        setPlaying(false);
+      });
     });
   };
 
   const stopPreview = () => {
     if (videoRef.current) {
       videoRef.current.pause();
-      setPlaying(false);
     }
+    setPlaying(false);
   };
 
   return (
@@ -231,7 +236,8 @@ function ServiceVideoShowcaseTile({
         <img
           src={poster}
           alt={alt}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           draggable={false}
           className={`svc-media-poster ${playing ? "is-hidden" : ""}`}
         />
@@ -244,6 +250,12 @@ function ServiceVideoShowcaseTile({
             loop
             playsInline
             preload="metadata"
+            onPlaying={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onError={() => {
+              setPlaying(false);
+              setActivated(false);
+            }}
             className="svc-media-video"
           />
         )}
