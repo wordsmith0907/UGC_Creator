@@ -8,10 +8,12 @@
 
 export const PORTFOLIO_CATEGORIES = [
   "All",
-  "Visual Production",
-  "Video Production",
-  "Social Media & Content",
+  "AI Product Photography",
+  "AI Video Production / UGC",
   "One Product, Multiple Concepts",
+  "Social Media Posts",
+  "Carousels",
+  "Packaging & Product Design",
   "Brand Identity",
 ] as const;
 
@@ -88,7 +90,7 @@ const productPhotographyProjects: StudioProject[] = [
     number: "P01",
     title: "ORVÉA Extrait de Parfum",
     productIndustry: "Perfume & Fragrance · AI Product Shoot",
-    category: "Visual Production",
+    category: "AI Product Photography",
     contentKind: "photography",
     featuredInAll: true,
     concept:
@@ -103,7 +105,7 @@ const productPhotographyProjects: StudioProject[] = [
     number: "P02",
     title: "VERA Mineral Barrier Cream",
     productIndustry: "Skincare & Beauty · Macro Studio",
-    category: "Visual Production",
+    category: "AI Product Photography",
     contentKind: "photography",
     featuredInAll: true,
     concept:
@@ -118,7 +120,7 @@ const productPhotographyProjects: StudioProject[] = [
     number: "P03",
     title: "KOTO Ceremonial Uji Matcha",
     productIndustry: "Food & Packaged Goods · Still Life",
-    category: "Visual Production",
+    category: "AI Product Photography",
     contentKind: "photography",
     featuredInAll: true,
     concept:
@@ -133,7 +135,7 @@ const productPhotographyProjects: StudioProject[] = [
     number: "P04",
     title: "18k Sculptural Cuff & Signet",
     productIndustry: "Jewellery & Accessories · Macro Metal",
-    category: "Visual Production",
+    category: "AI Product Photography",
     contentKind: "photography",
     featuredInAll: true,
     concept:
@@ -148,7 +150,7 @@ const productPhotographyProjects: StudioProject[] = [
     number: "P05",
     title: "NOMA Tortoiseshell Lip Duo",
     productIndustry: "Cosmetics · Architectural Flat-Lay",
-    category: "Visual Production",
+    category: "AI Product Photography",
     contentKind: "photography",
     featuredInAll: false,
     concept:
@@ -163,7 +165,7 @@ const productPhotographyProjects: StudioProject[] = [
     number: "P06",
     title: "VESPERA Blood Orange Aperitif",
     productIndustry: "Beverage · Mediterranean Daylight",
-    category: "Visual Production",
+    category: "AI Product Photography",
     contentKind: "photography",
     featuredInAll: false,
     concept:
@@ -178,7 +180,7 @@ const productPhotographyProjects: StudioProject[] = [
     number: "P07",
     title: "Urban Graphic Tee Lookbook — Flat-Lay Series",
     productIndustry: "Apparel & Streetwear · 2 Looks",
-    category: "Visual Production",
+    category: "AI Product Photography",
     contentKind: "photography",
     featuredInAll: true,
     concept:
@@ -208,7 +210,7 @@ const productPhotographyProjects: StudioProject[] = [
     number: "P08",
     title: "Amethyst Crystal Lamp — E-Commerce & Packaging Visuals",
     productIndustry: "Home Decor & Giftware · Packaging & Listing",
-    category: "Visual Production",
+    category: "Packaging & Product Design",
     contentKind: "photography",
     mediaFit: "contain",
     featuredInAll: true,
@@ -310,38 +312,6 @@ const oneProductProjects: StudioProject[] = [
         alt: "SOLÈNE Serum on cream terrazzo surrounded by dew leaves",
       },
     ],
-    isPlaceholder: false,
-    source: "Designmela Studio Signature Concept Demonstration",
-  },
-  {
-    id: "opc-02",
-    number: "M02",
-    title: "SOLÈNE — Architectural Slate & Shadow",
-    productIndustry: "E-Commerce Lookbook Direction",
-    category: "One Product, Multiple Concepts",
-    contentKind: "opc",
-    featuredInAll: false,
-    concept:
-      "Clean geometric contrast on brushed sage slate with diagonal Venetian window shadows built for PDP hero galleries.",
-    image: "/assets/studio/one-product-multiple-concepts/02-minimal-editorial.jpg",
-    aspectRatio: "3/4",
-    originalImage: "/assets/studio/one-product-multiple-concepts/00-original-product.jpg",
-    isPlaceholder: false,
-    source: "Designmela Studio Signature Concept Demonstration",
-  },
-  {
-    id: "opc-03",
-    number: "M03",
-    title: "SOLÈNE — Conceptual Prism & Spheres",
-    productIndustry: "High-Impact Paid Campaign",
-    category: "One Product, Multiple Concepts",
-    contentKind: "opc",
-    featuredInAll: false,
-    concept:
-      "Deep charcoal studio atmosphere elevating formula potency with refractive amber liquid spheres and geometric resin.",
-    image: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.jpg",
-    aspectRatio: "3/4",
-    originalImage: "/assets/studio/one-product-multiple-concepts/00-original-product.jpg",
     isPlaceholder: false,
     source: "Designmela Studio Signature Concept Demonstration",
   },
@@ -602,7 +572,7 @@ const clientVideoProjects: StudioProject[] = [
     number: "V01",
     title: "Dawnsil — Corporate & Festive Gifting Campaign",
     productIndustry: "Home, Food & Gifting · 2 Brand Reels",
-    category: "Video Production",
+    category: "AI Video Production / UGC",
     videoSubcategory: "Home, Food & Gifting",
     adFormat: "Brand Reel",
     contentKind: "ugc-video",
@@ -638,7 +608,7 @@ const clientVideoProjects: StudioProject[] = [
     number: "V02",
     title: "Elysore — Artisanal Mandala Candle Film",
     productIndustry: "Home, Food & Gifting · Brand Reel",
-    category: "Video Production",
+    category: "AI Video Production / UGC",
     videoSubcategory: "Home, Food & Gifting",
     adFormat: "Brand Reel",
     contentKind: "ugc-video",
@@ -660,7 +630,7 @@ const clientVideoProjects: StudioProject[] = [
     number: "V03",
     title: "Haldiva India — Kitchen Pantry Narrative Reel",
     productIndustry: "Home, Food & Gifting · Brand Reel",
-    category: "Video Production",
+    category: "AI Video Production / UGC",
     videoSubcategory: "Home, Food & Gifting",
     adFormat: "Brand Reel",
     contentKind: "ugc-video",
@@ -688,7 +658,7 @@ export const ugcVideoProjects: StudioProject[] = rawUgcVideos.map((v) => {
     number: displayNumber,
     title: v.title,
     productIndustry: `${v.sub} · ${v.format}`,
-    category: "Video Production",
+    category: "AI Video Production / UGC",
     videoSubcategory: v.sub,
     adFormat: v.format,
     contentKind: "ugc-video",
@@ -713,8 +683,8 @@ export const socialAndCarouselProjects: StudioProject[] = [
     number: "C01",
     title: "Why Your Product Needs Better Visual Content",
     productIndustry: "6-Slide Carousel · Educational Series",
-    category: "Social Media & Content",
     contentKind: "carousel",
+    category: "Carousels",
     featuredInAll: true,
     concept:
       "Six-slide editorial strategy deck unpacking the 0.8-second buyer impression gap, surface craft, and a practical visual upgrade system.",
@@ -767,8 +737,8 @@ export const socialAndCarouselProjects: StudioProject[] = [
     number: "C02",
     title: "One Product, Five Ways to Make It Stand Out",
     productIndustry: "6-Slide Carousel · SOLÈNE Case Study",
-    category: "Social Media & Content",
     contentKind: "carousel",
+    category: "Carousels",
     featuredInAll: true,
     concept:
       "Complete case-study walkthrough illustrating how a single SOLÈNE bottle transitions across luxury stone, minimal plaster, vanity, autumn, and conceptual worlds.",
@@ -821,8 +791,8 @@ export const socialAndCarouselProjects: StudioProject[] = [
     number: "C03",
     title: "5 Visual Content Mistakes That Make Brands Look Generic",
     productIndustry: "6-Slide Carousel · Marketing Audit",
-    category: "Social Media & Content",
     contentKind: "carousel",
+    category: "Carousels",
     featuredInAll: true,
     concept:
       "Tactile editorial audit breaking down flat lighting, inconsistent spatial worlds, cluttered props, and static-only feeds with actionable fixes.",
@@ -875,8 +845,8 @@ export const socialAndCarouselProjects: StudioProject[] = [
     number: "S01",
     title: "Quiet Luminosity — Launch Announcement",
     productIndustry: "SOLÈNE Botanicals · Launch Post",
-    category: "Social Media & Content",
     contentKind: "social-post",
+    category: "Social Media Posts",
     featuredInAll: true,
     concept:
       "High-contrast editorial launch post pairing metallic cream typography with wet limestone hero photography.",
@@ -890,8 +860,8 @@ export const socialAndCarouselProjects: StudioProject[] = [
     number: "S02",
     title: "Three Drops, Zero Filler — Active Matrix",
     productIndustry: "SOLÈNE Botanicals · Feature Spec",
-    category: "Social Media & Content",
     contentKind: "social-post",
+    category: "Social Media Posts",
     featuredInAll: false,
     concept:
       "Swiss editorial split layout breaking down Olive Squalane, Sea Buckthorn, and Bisabolol alongside architectural shadow photography.",
@@ -905,8 +875,8 @@ export const socialAndCarouselProjects: StudioProject[] = [
     number: "S03",
     title: "Private Edit — Complimentary Travel Pouch",
     productIndustry: "SOLÈNE Botanicals · Promotional Offer",
-    category: "Social Media & Content",
     contentKind: "social-post",
+    category: "Social Media Posts",
     featuredInAll: false,
     concept:
       "Restrained Deep Charcoal offer card integrating studio gift-with-purchase code without aggressive retail badges.",
@@ -920,8 +890,8 @@ export const socialAndCarouselProjects: StudioProject[] = [
     number: "S04",
     title: "AM / PM Layering — Educational Guide",
     productIndustry: "SOLÈNE Botanicals · Routine Education",
-    category: "Social Media & Content",
     contentKind: "social-post",
+    category: "Social Media Posts",
     featuredInAll: false,
     concept:
       "Three-step visual skincare routine comparing water hydration, barrier emulsion, and botanical oil lock.",
@@ -935,8 +905,8 @@ export const socialAndCarouselProjects: StudioProject[] = [
     number: "S05",
     title: "Studio Journal — Why We Designed the Vessel",
     productIndustry: "SOLÈNE Botanicals · Brand Storytelling",
-    category: "Social Media & Content",
     contentKind: "social-post",
+    category: "Social Media Posts",
     featuredInAll: true,
     concept:
       "Packaging craft story highlighting frosted amber UV protection set against sunlight and linen textures.",
@@ -950,8 +920,8 @@ export const socialAndCarouselProjects: StudioProject[] = [
     number: "S06",
     title: "Autumn Edit — Barrier Recovery",
     productIndustry: "SOLÈNE Botanicals · Seasonal Campaign",
-    category: "Social Media & Content",
     contentKind: "social-post",
+    category: "Social Media Posts",
     featuredInAll: false,
     concept:
       "Arched gallery crop set in deep autumn umber tones introducing seasonal lipid skincare.",
@@ -965,8 +935,8 @@ export const socialAndCarouselProjects: StudioProject[] = [
     number: "S07",
     title: "Suspended Clarity — Advertising Key Visual",
     productIndustry: "SOLÈNE Botanicals · Paid Ad Visual",
-    category: "Social Media & Content",
     contentKind: "social-post",
+    category: "Social Media Posts",
     featuredInAll: false,
     concept:
       "Clean typographic ad poster spotlighting translucent resin refraction and concentrated radiance messaging.",
@@ -986,8 +956,18 @@ export const studioProjects: StudioProject[] = [
   ...socialAndCarouselProjects,
 ];
 
-// Curated subset for the default "All" tab so every discipline shines without overwhelming the grid
+// Curated subset for the default "All" tab
 export const curatedAllProjects: StudioProject[] = studioProjects.filter((p) => p.featuredInAll);
+
+// Minimal homepage showcase: strictly 4 flagship projects representing diverse disciplines
+const HOMEPAGE_FEATURED_IDS = ["pp-01", "pp-07", "cv-01", "pp-08"] as const;
+export const homepageFeaturedProjects: StudioProject[] = HOMEPAGE_FEATURED_IDS.map((id) =>
+  studioProjects.find((p) => p.id === id),
+).filter((p): p is StudioProject => Boolean(p));
+
+export function getProjectById(id: string): StudioProject | undefined {
+  return studioProjects.find((p) => p.id === id);
+}
 
 // =============================================================================
 // SECTION 05 — SERVICES ("What We Create")
@@ -996,10 +976,13 @@ export interface StudioServiceGroup {
   id: string;
   number: string;
   title: string;
+  to: "/services/visual-production" | "/services/video-production" | "/services/social-content";
   enquiryValue: "AI Visual Production" | "AI Video Production" | "Social Media & Content";
   description: string;
+  extendedIntro: string;
   note?: string;
   items: string[];
+  deliverables: string[];
   media: {
     image: string;
     video?: string;
@@ -1015,9 +998,12 @@ export const studioServices: StudioServiceGroup[] = [
     id: "svc-visual",
     number: "01",
     title: "AI Visual Production",
+    to: "/services/visual-production",
     enquiryValue: "AI Visual Production",
     description:
       "Distinctive product and brand imagery developed through thoughtful creative direction and AI-powered production.",
+    extendedIntro:
+      "We take a single product reference and art-direct cohesive photography across studio packshots, tactile surface flat-lays, campaign visuals and packaging presentations—preserving packaging labels, shape and textures across every shot.",
     items: [
       "AI Product Photography",
       "AI Lifestyle Photography",
@@ -1028,6 +1014,11 @@ export const studioServices: StudioServiceGroup[] = [
       "AI Conceptual Product Imagery",
       "Product & Packaging Mockups",
       "Seasonal Campaign Visuals",
+    ],
+    deliverables: [
+      "4:5 / 3:4 high-resolution master visuals",
+      "Multi-concept lookbook matrices per SKU",
+      "Marketplace infographics & packaging suites",
     ],
     media: {
       image: "/assets/studio/product-photography/01-orvea-fragrance.jpg",
@@ -1040,9 +1031,12 @@ export const studioServices: StudioServiceGroup[] = [
     id: "svc-video",
     number: "02",
     title: "AI Video Production",
+    to: "/services/video-production",
     enquiryValue: "AI Video Production",
     description:
       "Engaging product videos and creator-style content designed to bring products, people and ideas to life.",
+    extendedIntro:
+      "Built for mobile vertical viewing where the first second earns attention. We combine scripted presenter hooks, tactile product macro cuts and regional-language storytelling into clean short-form reels and creator-style ads.",
     note: "Focused on short-form product showcases, creator-style AI UGC and social reels. Cinematic multi-scene brand films are currently in development.",
     items: [
       "AI UGC Videos",
@@ -1054,12 +1048,17 @@ export const studioServices: StudioServiceGroup[] = [
       "AI ASMR Videos",
       "Short-form Reels & Videos",
     ],
+    deliverables: [
+      "9:16 vertical MP4 exports (10s–30s)",
+      "Multi-hook A/B variation cuts",
+      "Frame-accurate custom video posters",
+    ],
     media: {
-      image: "/assets/studio/video-posters/ugc-01.jpg",
-      video: "https://www.intellio.online/videos/20-skincare-sugar-scrub.mp4#t=0.1",
-      poster: "/assets/studio/video-posters/ugc-01.jpg",
-      caption: "Creator UGC Video — French Pear Sugar Scrub (Meta Ad Sample)",
-      alt: "UGC skincare demonstration frame holding botanical body scrub jar",
+      image: "/assets/studio/video-posters/client-elysore.jpg",
+      video: "/assets/studio/client-videos/elysore-candle.mp4#t=0.1",
+      poster: "/assets/studio/video-posters/client-elysore.jpg",
+      caption: "Vertical Brand Reel — Elysore Artisanal Mandala Candle (10s)",
+      alt: "Presenter holding patterned candle tin in soft natural afternoon light",
       isPlaceholder: false,
     },
   },
@@ -1067,9 +1066,12 @@ export const studioServices: StudioServiceGroup[] = [
     id: "svc-social",
     number: "03",
     title: "Social Media & Content",
+    to: "/services/social-content",
     enquiryValue: "Social Media & Content",
     description:
       "Thoughtfully designed content that helps brands maintain a distinctive and consistent visual presence.",
+    extendedIntro:
+      "Structured multi-slide carousels, typographic feed posts and seasonal edits designed as unified systems rather than disconnected one-off graphics—so every post reinforces brand authority.",
     items: [
       "Social Media Post Design",
       "Carousel Design",
@@ -1079,6 +1081,11 @@ export const studioServices: StudioServiceGroup[] = [
       "Product Launch Content",
       "Brand Campaign Content",
       "Festival & Seasonal Content",
+    ],
+    deliverables: [
+      "4:5 Instagram feed post suites",
+      "6-slide educational & story carousels",
+      "Coordinated launch & seasonal packs",
     ],
     media: {
       image: "/assets/studio/social-posts/post-01-launch.jpg",

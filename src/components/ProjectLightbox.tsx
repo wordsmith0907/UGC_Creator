@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import type { StudioProject } from "../data/projects";
 
 interface ProjectLightboxProps {
@@ -256,7 +257,17 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
             </div>
           )}
 
-          <p className="lightbox-source-note">{project.source}</p>
+          <div className="lightbox-footer-actions">
+            <Link
+              to="/work/$projectId"
+              params={{ projectId: project.id }}
+              className="lightbox-detail-link"
+              onClick={onClose}
+            >
+              Open Dedicated Project View →
+            </Link>
+            <p className="lightbox-source-note">{project.source}</p>
+          </div>
         </div>
       </div>
     </div>

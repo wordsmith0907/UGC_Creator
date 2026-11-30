@@ -1,5 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { brandConfig } from "../data/studio-config";
+import { StudioLayout } from "../components/StudioLayout";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -16,21 +17,7 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <div className="privacy-page">
-      <header className="site-nav is-scrolled">
-        <Link className="site-nav-brand" to="/" aria-label="Designmela Studio Home">
-          <img
-            src={brandConfig.logoDark}
-            alt={brandConfig.fullName}
-            className="site-nav-logo"
-            draggable={false}
-          />
-        </Link>
-        <Link className="site-nav-cta" to="/">
-          Back to Studio
-        </Link>
-      </header>
-
+    <StudioLayout>
       <main className="privacy-main">
         <div className="privacy-container">
           <p className="studio-eyebrow">
@@ -73,6 +60,6 @@ function PrivacyPage() {
           </div>
         </div>
       </main>
-    </div>
+    </StudioLayout>
   );
 }

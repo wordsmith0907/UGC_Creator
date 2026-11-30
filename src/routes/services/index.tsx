@@ -1,0 +1,123 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { studioServices } from "../../data/projects";
+import { signatureExperiencesConfig } from "../../data/studio-config";
+import { StudioLayout } from "../../components/StudioLayout";
+
+export const Route = createFileRoute("/services/")({
+  head: () => ({
+    meta: [
+      { title: "Services | Designmela Studio" },
+      {
+        name: "description",
+        content:
+          "Three specialised creative departments at Designmela Studio: AI Visual Production, AI Video Production, and Social Media & Content.",
+      },
+    ],
+  }),
+  component: ServicesOverviewPage,
+});
+
+function ServicesOverviewPage() {
+  return (
+    <StudioLayout>
+      <main className="page-hero-band">
+        <div className="studio-container">
+          <p className="studio-eyebrow">
+            <span className="studio-eyebrow-dot" aria-hidden="true" />
+            STUDIO DISCIPLINES
+          </p>
+          <h1 className="page-hero-title">What We Create</h1>
+          <p className="page-hero-lead">
+            Three focused creative departments pairing senior art direction with modern AI-powered
+            production to help brands launch faster without looking generic.
+          </p>
+        </div>
+      </main>
+
+      <section className="svc-overview-section">
+        <div className="studio-container svc-overview-stack">
+          {studioServices.map((svc, idx) => (
+            <article
+              key={svc.id}
+              className={`svc-overview-row ${idx % 2 === 1 ? "is-reversed" : ""}`}
+            >
+              <div className="svc-overview-copy">
+                <span className="svc-index">{svc.number}</span>
+                <h2 className="svc-overview-title">{svc.title}</h2>
+                <p className="svc-overview-desc">{svc.extendedIntro}</p>
+
+                <ul className="svc-capabilities-grid">
+                  {svc.items.slice(0, 6).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                <div className="svc-action-row" style={{ gap: "18px" }}>
+                  <Link to={svc.to} className="btn-studio-primary">
+                    Explore {svc.title} <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link
+                    to="/contact"
+                    search={{ service: svc.enquiryValue }}
+                    className="sc-archive-link"
+                  >
+                    Start Project →
+                  </Link>
+                </div>
+              </div>
+
+              <div className="svc-overview-media">
+                {svc.media.video ? (
+                  <video
+                    src={svc.media.video}
+                    poster={svc.media.poster || svc.media.image}
+                    controls
+                    playsInline
+                    className="svc-overview-video"
+                  />
+                ) : (
+                  <img src={svc.media.image} alt={svc.media.alt} loading="lazy" draggable={false} />
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-exp-section" style={{ borderTop: "1px solid var(--studio-stone)" }}>
+        <div className="studio-container">
+          <div className="sc-header-row">
+            <div className="sc-header-copy">
+              <p className="studio-eyebrow">
+                <span className="studio-eyebrow-dot" aria-hidden="true" />
+                DEEP DIVES
+              </p>
+              <h2 className="sc-heading">See Our Capabilities in Action</h2>
+            </div>
+            <Link to="/process" className="sc-archive-link">
+              Read How We Work →
+            </Link>
+          </div>
+
+          <div className="home-exp-grid">
+            {signatureExperiencesConfig.map((exp) => (
+              <Link key={exp.id} to={exp.to} className="home-exp-card">
+                <div className="home-exp-media">
+                  <img src={exp.image} alt={exp.alt} loading="lazy" draggable={false} />
+                </div>
+                <div className="home-exp-body">
+                  <span className="home-exp-num">EXPERIENCE {exp.number}</span>
+                  <h3 className="home-exp-title">{exp.title}</h3>
+                  <p className="home-exp-summary">{exp.summary}</p>
+                  <span className="home-exp-link">
+                    {exp.ctaLabel} <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </StudioLayout>
+  );
+}

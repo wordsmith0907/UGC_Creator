@@ -15,6 +15,7 @@ export type ContactSectionState =
 interface EditorialContactProps {
   preselectedService?: string | undefined;
   openSignal?: number;
+  initialExpanded?: boolean;
 }
 
 const initialFormState: ContactFormData = {
@@ -29,9 +30,16 @@ const initialFormState: ContactFormData = {
   referenceLinks: "",
 };
 
-export function EditorialContact({ preselectedService, openSignal = 0 }: EditorialContactProps) {
-  const [state, setState] = useState<ContactSectionState>("invitation");
-  const [formData, setFormData] = useState<ContactFormData>(initialFormState);
+export function EditorialContact({
+  preselectedService,
+  openSignal = 0,
+  initialExpanded = false,
+}: EditorialContactProps) {
+  const [state, setState] = useState<ContactSectionState>(initialExpanded ? "form" : "invitation");
+  const [formData, setFormData] = useState<ContactFormData>({
+    ...initialFormState,
+    service: preselectedService || "",
+  });
   const [showOptional, setShowOptional] = useState(false);
 
   const [confirmedFirstName, setConfirmedFirstName] = useState<string>("");
@@ -300,12 +308,21 @@ export function EditorialContact({ preselectedService, openSignal = 0 }: Editori
             >
               {contactConfig.collapsedHeading}
             </h2>
-            <h2
-              className={`editorial-heading heading-state-b ${isExpanded ? "is-active" : ""}`}
-              aria-hidden={!isExpanded}
-            >
-              {contactConfig.expandedHeading}
-            </h2>
+            {initialExpanded ? (
+              <h1
+                className={`editorial-heading heading-state-b ${isExpanded ? "is-active" : ""}`}
+                aria-hidden={!isExpanded}
+              >
+                {contactConfig.expandedHeading}
+              </h1>
+            ) : (
+              <h2
+                className={`editorial-heading heading-state-b ${isExpanded ? "is-active" : ""}`}
+                aria-hidden={!isExpanded}
+              >
+                {contactConfig.expandedHeading}
+              </h2>
+            )}
           </div>
 
           <div className="editorial-subtext-wrap">

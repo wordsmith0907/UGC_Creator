@@ -10,11 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProcessRouteImport } from './routes/process'
+import { Route as ServicesIndexRouteImport } from './routes/services/index'
+import { Route as ServicesSocialContentRouteImport } from './routes/services/social-content'
+import { Route as ServicesVideoProductionRouteImport } from './routes/services/video-production'
+import { Route as ServicesVisualProductionRouteImport } from './routes/services/visual-production'
+import { Route as WorkIndexRouteImport } from './routes/work/index'
+import { Route as WorkProjectIdRouteImport } from './routes/work/$projectId'
+import { Route as WorkFromBriefToFinalFilmRouteImport } from './routes/work/from-brief-to-final-film'
+import { Route as WorkInsideTheCreativeProcessRouteImport } from './routes/work/inside-the-creative-process'
+import { Route as WorkOneProductMultipleConceptsRouteImport } from './routes/work/one-product-multiple-concepts'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -22,31 +44,176 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProcessRoute = ProcessRouteImport.update({
+  id: '/process',
+  path: '/process',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSocialContentRoute = ServicesSocialContentRouteImport.update({
+  id: '/services/social-content',
+  path: '/services/social-content',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesVideoProductionRoute = ServicesVideoProductionRouteImport.update({
+  id: '/services/video-production',
+  path: '/services/video-production',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesVisualProductionRoute =
+  ServicesVisualProductionRouteImport.update({
+    id: '/services/visual-production',
+    path: '/services/visual-production',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WorkIndexRoute = WorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkProjectIdRoute = WorkProjectIdRouteImport.update({
+  id: '/work/$projectId',
+  path: '/work/$projectId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkFromBriefToFinalFilmRoute =
+  WorkFromBriefToFinalFilmRouteImport.update({
+    id: '/work/from-brief-to-final-film',
+    path: '/work/from-brief-to-final-film',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WorkInsideTheCreativeProcessRoute =
+  WorkInsideTheCreativeProcessRouteImport.update({
+    id: '/work/inside-the-creative-process',
+    path: '/work/inside-the-creative-process',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WorkOneProductMultipleConceptsRoute =
+  WorkOneProductMultipleConceptsRouteImport.update({
+    id: '/work/one-product-multiple-concepts',
+    path: '/work/one-product-multiple-concepts',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
+  '/process': typeof ProcessRoute
+  '/services/social-content': typeof ServicesSocialContentRoute
+  '/services/video-production': typeof ServicesVideoProductionRoute
+  '/services/visual-production': typeof ServicesVisualProductionRoute
+  '/work/$projectId': typeof WorkProjectIdRoute
+  '/work/from-brief-to-final-film': typeof WorkFromBriefToFinalFilmRoute
+  '/work/inside-the-creative-process': typeof WorkInsideTheCreativeProcessRoute
+  '/work/one-product-multiple-concepts': typeof WorkOneProductMultipleConceptsRoute
+  '/services/': typeof ServicesIndexRoute
+  '/work/': typeof WorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
+  '/process': typeof ProcessRoute
+  '/services/social-content': typeof ServicesSocialContentRoute
+  '/services/video-production': typeof ServicesVideoProductionRoute
+  '/services/visual-production': typeof ServicesVisualProductionRoute
+  '/work/$projectId': typeof WorkProjectIdRoute
+  '/work/from-brief-to-final-film': typeof WorkFromBriefToFinalFilmRoute
+  '/work/inside-the-creative-process': typeof WorkInsideTheCreativeProcessRoute
+  '/work/one-product-multiple-concepts': typeof WorkOneProductMultipleConceptsRoute
+  '/services': typeof ServicesIndexRoute
+  '/work': typeof WorkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
+  '/process': typeof ProcessRoute
+  '/services/social-content': typeof ServicesSocialContentRoute
+  '/services/video-production': typeof ServicesVideoProductionRoute
+  '/services/visual-production': typeof ServicesVisualProductionRoute
+  '/work/$projectId': typeof WorkProjectIdRoute
+  '/work/from-brief-to-final-film': typeof WorkFromBriefToFinalFilmRoute
+  '/work/inside-the-creative-process': typeof WorkInsideTheCreativeProcessRoute
+  '/work/one-product-multiple-concepts': typeof WorkOneProductMultipleConceptsRoute
+  '/services/': typeof ServicesIndexRoute
+  '/work/': typeof WorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/privacy'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/privacy'
+    | '/process'
+    | '/services/social-content'
+    | '/services/video-production'
+    | '/services/visual-production'
+    | '/work/$projectId'
+    | '/work/from-brief-to-final-film'
+    | '/work/inside-the-creative-process'
+    | '/work/one-product-multiple-concepts'
+    | '/services/'
+    | '/work/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/privacy'
-  id: '__root__' | '/' | '/privacy'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/privacy'
+    | '/process'
+    | '/services/social-content'
+    | '/services/video-production'
+    | '/services/visual-production'
+    | '/work/$projectId'
+    | '/work/from-brief-to-final-film'
+    | '/work/inside-the-creative-process'
+    | '/work/one-product-multiple-concepts'
+    | '/services'
+    | '/work'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/privacy'
+    | '/process'
+    | '/services/social-content'
+    | '/services/video-production'
+    | '/services/visual-production'
+    | '/work/$projectId'
+    | '/work/from-brief-to-final-film'
+    | '/work/inside-the-creative-process'
+    | '/work/one-product-multiple-concepts'
+    | '/services/'
+    | '/work/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
   PrivacyRoute: typeof PrivacyRoute
+  ProcessRoute: typeof ProcessRoute
+  ServicesSocialContentRoute: typeof ServicesSocialContentRoute
+  ServicesVideoProductionRoute: typeof ServicesVideoProductionRoute
+  ServicesVisualProductionRoute: typeof ServicesVisualProductionRoute
+  WorkProjectIdRoute: typeof WorkProjectIdRoute
+  WorkFromBriefToFinalFilmRoute: typeof WorkFromBriefToFinalFilmRoute
+  WorkInsideTheCreativeProcessRoute: typeof WorkInsideTheCreativeProcessRoute
+  WorkOneProductMultipleConceptsRoute: typeof WorkOneProductMultipleConceptsRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
+  WorkIndexRoute: typeof WorkIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +225,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -65,12 +246,94 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/process': {
+      id: '/process'
+      path: '/process'
+      fullPath: '/process'
+      preLoaderRoute: typeof ProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/social-content': {
+      id: '/services/social-content'
+      path: '/services/social-content'
+      fullPath: '/services/social-content'
+      preLoaderRoute: typeof ServicesSocialContentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/video-production': {
+      id: '/services/video-production'
+      path: '/services/video-production'
+      fullPath: '/services/video-production'
+      preLoaderRoute: typeof ServicesVideoProductionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/visual-production': {
+      id: '/services/visual-production'
+      path: '/services/visual-production'
+      fullPath: '/services/visual-production'
+      preLoaderRoute: typeof ServicesVisualProductionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/': {
+      id: '/work/'
+      path: '/work'
+      fullPath: '/work/'
+      preLoaderRoute: typeof WorkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/$projectId': {
+      id: '/work/$projectId'
+      path: '/work/$projectId'
+      fullPath: '/work/$projectId'
+      preLoaderRoute: typeof WorkProjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/from-brief-to-final-film': {
+      id: '/work/from-brief-to-final-film'
+      path: '/work/from-brief-to-final-film'
+      fullPath: '/work/from-brief-to-final-film'
+      preLoaderRoute: typeof WorkFromBriefToFinalFilmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/inside-the-creative-process': {
+      id: '/work/inside-the-creative-process'
+      path: '/work/inside-the-creative-process'
+      fullPath: '/work/inside-the-creative-process'
+      preLoaderRoute: typeof WorkInsideTheCreativeProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/one-product-multiple-concepts': {
+      id: '/work/one-product-multiple-concepts'
+      path: '/work/one-product-multiple-concepts'
+      fullPath: '/work/one-product-multiple-concepts'
+      preLoaderRoute: typeof WorkOneProductMultipleConceptsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
   PrivacyRoute: PrivacyRoute,
+  ProcessRoute: ProcessRoute,
+  ServicesSocialContentRoute: ServicesSocialContentRoute,
+  ServicesVideoProductionRoute: ServicesVideoProductionRoute,
+  ServicesVisualProductionRoute: ServicesVisualProductionRoute,
+  WorkProjectIdRoute: WorkProjectIdRoute,
+  WorkFromBriefToFinalFilmRoute: WorkFromBriefToFinalFilmRoute,
+  WorkInsideTheCreativeProcessRoute: WorkInsideTheCreativeProcessRoute,
+  WorkOneProductMultipleConceptsRoute: WorkOneProductMultipleConceptsRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
+  WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
