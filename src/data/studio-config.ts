@@ -421,8 +421,19 @@ export const contactConfig = {
 // =============================================================================
 export const signatureExperiencesConfig = [
   {
-    id: "exp-opc",
+    id: "exp-virtual",
     number: "01",
+    title: "Consistent Virtual Characters",
+    summary:
+      "One synthetic model keeping identical facial proportions across multi-angle sheets, outfits, product campaigns and creator framing.",
+    to: "/work/consistent-virtual-models" as const,
+    image: "/assets/studio/virtual-models/03-aanya-skincare-campaign.webp",
+    alt: "Virtual model Aanya holding SOLÈNE Botanical Serum bottle in morning vanity light",
+    ctaLabel: "Explore Virtual Model Ecosystem",
+  },
+  {
+    id: "exp-opc",
+    number: "02",
     title: "One Product, Multiple Concepts",
     summary:
       "How a single studio packshot expands into six cohesive campaign worlds without altering packaging, glass tone or label typography.",
@@ -433,7 +444,7 @@ export const signatureExperiencesConfig = [
   },
   {
     id: "exp-process",
-    number: "02",
+    number: "03",
     title: "Inside the Creative Process",
     summary:
       "Interactive seven-node production canvas tracing a brief through moodboard, storyboard, scene lighting, motion and final delivery.",
@@ -444,7 +455,7 @@ export const signatureExperiencesConfig = [
   },
   {
     id: "exp-film",
-    number: "03",
+    number: "04",
     title: "From Brief to Final Film",
     summary:
       "A complete short-form vertical ad breakdown from strategic brief and sequential storyboard beats to the finished playable film.",
@@ -713,4 +724,256 @@ export const filmCaseStudyData = {
   ],
   productionNote:
     "Because external generative video synthesis APIs (such as Veo, Runway or Kling) are not connected in this environment, the player below presents the finished studio-produced Elysore vertical film (.mp4) alongside bespoke storyboard beat analysis rather than fabricating unverified API video clips.",
+};
+
+// =============================================================================
+// CREATIVE CAPABILITIES — HOMEPAGE SHOWCASE & DEDICATED ECOSYSTEMS
+// =============================================================================
+export interface CreativeCapabilityItem {
+  id: string;
+  number: string;
+  badge?: "Signature capability";
+  title: string;
+  supportingCopy: string;
+  disclosure: string;
+  to: string;
+  ctaLabel: string;
+  mediaKind:
+    "character-suite" | "concept-triptych" | "opc-split" | "carousel-spread" | "video-loop";
+  primaryImage: string;
+  primaryAlt: string;
+  secondaryImages?: { src: string; alt: string; label?: string }[];
+  videoSrc?: string;
+  videoWebm?: string;
+  videoPoster?: string;
+}
+
+export const creativeCapabilitiesConfig: CreativeCapabilityItem[] = [
+  {
+    id: "cap-virtual-characters",
+    number: "01",
+    badge: "Signature capability",
+    title: "Consistent Virtual Characters",
+    supportingCopy: "One recognisable character. Multiple scenes, campaigns and content formats.",
+    disclosure: "Designmela Studio Concept · Virtual AI-Generated Model (Aanya)",
+    to: "/work/consistent-virtual-models",
+    ctaLabel: "Explore Character Ecosystem",
+    mediaKind: "character-suite",
+    primaryImage: "/assets/studio/virtual-models/01-aanya-turnaround.webp",
+    primaryAlt:
+      "Three-angle turnaround identity sheet of virtual model Aanya across front, profile and three-quarter studio views",
+    secondaryImages: [
+      {
+        src: "/assets/studio/virtual-models/02-aanya-expressions-outfits.webp",
+        alt: "Aanya expressing candid laughter in sage blazer vs poised editorial look in charcoal knit",
+        label: "Expressions & Outfits",
+      },
+      {
+        src: "/assets/studio/virtual-models/03-aanya-skincare-campaign.webp",
+        alt: "Aanya holding SOLÈNE amber dropper serum in warm sunlit vanity photography",
+        label: "Beauty Campaign",
+      },
+      {
+        src: "/assets/studio/virtual-models/04-aanya-lifestyle-social.webp",
+        alt: "Aanya at sunny stone table beside KOTO ceremonial matcha tin and iced latte",
+        label: "Social Lifestyle",
+      },
+    ],
+  },
+  {
+    id: "cap-concept-advertising",
+    number: "02",
+    title: "Concept-Driven Advertising",
+    supportingCopy: "Unexpected ideas, imaginative visuals and product stories that stand out.",
+    disclosure: "Designmela Studio Concept Work · Fictional Campaign Studies",
+    to: "/work?category=Campaign%20Concepts",
+    ctaLabel: "Explore Campaign Concepts",
+    mediaKind: "concept-triptych",
+    primaryImage: "/assets/studio/product-advertising/01-solstice-liquid-splash.webp",
+    primaryAlt:
+      "SOLSTICE Botanical Tonic bottle hovering amidst sculpted water splash and citrus slices",
+    secondaryImages: [
+      {
+        src: "/assets/studio/product-advertising/06-aurel-acoustic-exploded.webp",
+        alt: "Exploded aluminum headphones revealing copper coils and acoustic chamber inside limestone arch",
+        label: "Exploded Tech",
+      },
+      {
+        src: "/assets/studio/product-advertising/04-orvea-surreal-arch.webp",
+        alt: "ORVÉA fragrance flacon suspended with drifting silk before sunlit colonnade water",
+        label: "Surreal Scent",
+      },
+    ],
+  },
+  {
+    id: "cap-one-product",
+    number: "03",
+    badge: "Signature capability",
+    title: "One Product, Multiple Concepts",
+    supportingCopy: "One product. Multiple creative directions. One consistent identity.",
+    disclosure: "Designmela Studio Concept Work · Single-SKU Fidelity System",
+    to: "/work/one-product-multiple-concepts",
+    ctaLabel: "Compare 6 Concept Worlds",
+    mediaKind: "opc-split",
+    primaryImage: "/assets/studio/one-product-multiple-concepts/00-original-product.webp",
+    primaryAlt: "Unmodified SOLÈNE 30ml amber serum reference packshot",
+    secondaryImages: [
+      {
+        src: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.webp",
+        alt: "SOLÈNE Serum styled on wet architectural travertine pedestal",
+        label: "Luxury",
+      },
+      {
+        src: "/assets/studio/one-product-multiple-concepts/06-botanical-terrazzo.webp",
+        alt: "SOLÈNE Serum nestled in dewy cream terrazzo & botanicals",
+        label: "Botanical",
+      },
+      {
+        src: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.webp",
+        alt: "SOLÈNE Serum in amber light refraction and suspended droplets",
+        label: "Prism",
+      },
+    ],
+  },
+  {
+    id: "cap-carousel-storytelling",
+    number: "04",
+    title: "Creative Carousel Storytelling",
+    supportingCopy:
+      "Ideas and products transformed into engaging visual stories, one slide at a time.",
+    disclosure: "Designmela Studio Sample Work · Multi-Slide Editorial Decks",
+    to: "/services/carousel-design",
+    ctaLabel: "Open Carousel Previewer",
+    mediaKind: "carousel-spread",
+    primaryImage: "/assets/studio/carousels/carousel-01/slide-01.webp",
+    primaryAlt: "Cover slide of Strategy Deck: Why Your Product Needs Better Visual Content",
+    secondaryImages: [
+      {
+        src: "/assets/studio/carousels/carousel-01/slide-04.webp",
+        alt: "Fourth narrative frame highlighting tactile lighting and typography hierarchy",
+        label: "Slide 04 · Craft",
+      },
+      {
+        src: "/assets/studio/carousels/carousel-02/slide-01.webp",
+        alt: "Product storytelling deck cover showcasing five concepts from one serum bottle",
+        label: "Deck 02 · Cover",
+      },
+    ],
+  },
+  {
+    id: "cap-product-films",
+    number: "05",
+    title: "AI-Powered Product Films",
+    supportingCopy: "From striking product showcases to cinematic visual storytelling.",
+    disclosure: "Finished Studio Films & Motion Studies · Multi-Scene Spots Coming Soon",
+    to: "/work?category=Product%20Films",
+    ctaLabel: "Browse Product Films",
+    mediaKind: "video-loop",
+    primaryImage: "/assets/studio/video-posters/client-elysore.webp",
+    primaryAlt: "Elysore Mandala Candle sunlit product commercial film frame",
+    videoSrc: "/assets/studio/hero-loops/hero-elysore-candle.mp4",
+    videoPoster: "/assets/studio/video-posters/client-elysore.webp",
+  },
+];
+
+export interface VirtualCharacterFrame {
+  id: string;
+  code: string;
+  formatTag: string;
+  title: string;
+  caption: string;
+  consistencyDetails: string;
+  image: string;
+  aspectRatio: "3/2" | "3/4" | "9/16";
+  alt: string;
+}
+
+export const virtualCharacterEcosystemData = {
+  characterName: "Aanya",
+  disclosureBadge: "VIRTUAL AI-GENERATED CHARACTER · DESIGNMELA STUDIO CONCEPT",
+  eyebrow: "CAPABILITY 01 · CONSISTENT VIRTUAL CHARACTERS",
+  title: "One Recognisable Identity Across Every Campaign Format.",
+  intro:
+    "Most AI imagery breaks down across angles—subtle facial shifts, shifting eye proportions, or altered complexions erode audience trust. We lock core character geometry first across a multi-view studio sheet before directing her seamlessly across wardrobe changes, product photography, creator-style vertical frames, and social storytelling.",
+  identitySpecs: [
+    {
+      label: "ANATOMICAL ANCHOR",
+      value:
+        "Locked almond brown eyes, arched brows, narrow nose bridge & right-cheek beauty marks",
+    },
+    {
+      label: "BRAND PROP INTEGRATION",
+      value:
+        "Interacts naturally with locked SOLÈNE Serum & KOTO Matcha SKUs without label distortion",
+    },
+    {
+      label: "ETHICAL DISCLOSURE",
+      value:
+        "100% synthetic virtual character built for Designmela Studio demonstration—no real person depicted",
+    },
+  ],
+  frames: [
+    {
+      id: "vm-turnaround",
+      code: "01 · IDENTITY SHEET",
+      formatTag: "Front · Side Profile · 3/4",
+      title: "Multi-Angle Architectural Turnaround",
+      caption:
+        "Straight-on, 90-degree right profile, and serene three-quarter studio portrait under even daylight—establishing bone structure and proportions prior to scene generation.",
+      consistencyDetails: "Locked neutral Warm Stone knit, sleek low bun, right-cheek marks.",
+      image: "/assets/studio/virtual-models/01-aanya-turnaround.webp",
+      aspectRatio: "3/2" as const,
+      alt: "Turnaround studio reference sheet showing virtual model Aanya in front, profile and three-quarter angles",
+    },
+    {
+      id: "vm-diptych",
+      code: "02 · EXPRESSIONS & WARDROBE",
+      formatTag: "Candid Emotion vs Editorial Poise",
+      title: "Varied Expressions, Hair & Styling Range",
+      caption:
+        "Demonstrates expressive range from a relaxed genuine laugh in loose waves and Muted Sage linen blazer to calm monochrome poise in Deep Charcoal knitwear.",
+      consistencyDetails: "Identical eye aperture, brow curve, dental alignment & cheek geometry.",
+      image: "/assets/studio/virtual-models/02-aanya-expressions-outfits.webp",
+      aspectRatio: "3/2" as const,
+      alt: "Split editorial portrait of Aanya laughing in sage linen blazer vs composed pose in charcoal sweater",
+    },
+    {
+      id: "vm-beauty",
+      code: "03 · PRODUCT PHOTOGRAPHY",
+      formatTag: "Beauty & Skincare Campaign · 3:4",
+      title: "SOLÈNE Serum Morning Vanity Key Visual",
+      caption:
+        "Placed into warm architectural limestone morning light holding the locked SOLÈNE frosted amber serum bottle with natural skin translucency and texture.",
+      consistencyDetails: "Combined identity lock (Aanya) + product lock (SOLÈNE 30ml dropper).",
+      image: "/assets/studio/virtual-models/03-aanya-skincare-campaign.webp",
+      aspectRatio: "3/4" as const,
+      alt: "Virtual model Aanya holding SOLÈNE amber dropper serum bottle in warm morning vanity sunlight",
+    },
+    {
+      id: "vm-social",
+      code: "04 · SOCIAL MEDIA CAMPAIGN",
+      formatTag: "Lifestyle Hospitality Feed · 3:4",
+      title: "KOTO Matcha Courtyard Café Story",
+      caption:
+        "Relaxed weekend knitwear and dappled Mediterranean courtyard light pairing organic beverage storytelling with the brushed sage KOTO ceremonial matcha canister.",
+      consistencyDetails:
+        "Warm relaxed gaze, oatmeal crewneck styling & consistent KOTO tin craft.",
+      image: "/assets/studio/virtual-models/04-aanya-lifestyle-social.webp",
+      aspectRatio: "3/4" as const,
+      alt: "Virtual model Aanya seated at travertine terrace cafe table beside KOTO matcha tin and iced latte",
+    },
+    {
+      id: "vm-ugc",
+      code: "05 · CREATOR UGC FRAMING",
+      formatTag: "9:16 Vertical Presenter Frame",
+      title: "Conversational Vertical Creator Frame",
+      caption:
+        "Eye-level handheld sunlit apartment framing designed for hook scripting, lip-sync dialogue, and creator-led social ads (visual presenter frame; live audio generation external to local sandbox).",
+      consistencyDetails:
+        "Natural indoor window key light, relaxed down hair & accurate bottle scale.",
+      image: "/assets/studio/virtual-models/05-aanya-ugc-frame.webp",
+      aspectRatio: "9/16" as const,
+      alt: "Vertical 9:16 creator presenter frame of Aanya speaking warmly toward camera with SOLÈNE serum bottle",
+    },
+  ] satisfies VirtualCharacterFrame[],
 };

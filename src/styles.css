@@ -5362,6 +5362,697 @@ picture {
 }
 
 /* ==========================================================================
+   CREATIVE CAPABILITIES — ASYMMETRICAL EDITORIAL SHOWCASE
+   ========================================================================== */
+.cap-section {
+  padding: clamp(64px, 7.5vw, 108px) 0;
+  background-color: var(--studio-ivory);
+  border-top: 1px solid var(--studio-stone);
+}
+
+.cap-header-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 440px;
+}
+
+.cap-asymmetric-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.cap-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid var(--studio-stone);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cap-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--studio-sage);
+  box-shadow: 0 18px 42px -18px rgba(32, 37, 34, 0.14);
+}
+
+.cap-card:focus-visible {
+  outline: 2px solid var(--studio-sage);
+  outline-offset: 3px;
+}
+
+.cap-card--hero {
+  grid-column: span 7;
+}
+
+.cap-card--concepts {
+  grid-column: span 5;
+}
+
+.cap-card--opc {
+  grid-column: span 5;
+}
+
+.cap-card--carousel {
+  grid-column: span 4;
+}
+
+.cap-card--film {
+  grid-column: span 3;
+}
+
+/* Capability Visual Stages */
+.cap-visual {
+  position: relative;
+  background-color: #efece3;
+  overflow: hidden;
+}
+
+.cap-visual img,
+.cap-visual video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cap-card:hover .cap-visual img,
+.cap-card:hover .cap-visual video {
+  transform: scale(1.028);
+}
+
+.cap-media-chip {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: rgba(32, 37, 34, 0.8);
+  color: #f4f1e9;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.cap-thumb-caption {
+  display: block;
+  padding: 5px 8px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--studio-charcoal);
+  background-color: rgba(244, 241, 233, 0.92);
+  border-top: 1px solid rgba(217, 211, 198, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 01 Consistent Virtual Characters Stage */
+.cap-visual--character {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #f6f3ec;
+}
+
+.cap-char-main {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background-color: var(--studio-ivory);
+}
+
+.cap-char-main img {
+  object-position: center 20%;
+}
+
+.cap-char-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cap-char-thumb {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 211, 198, 0.85);
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.cap-char-thumb img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+/* 02 Concept-Driven Advertising Triptych */
+.cap-visual--concepts {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 10px;
+  height: 100%;
+  min-height: 360px;
+  background-color: #efece3;
+}
+
+.cap-concept-lead,
+.cap-concept-sub {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 211, 198, 0.7);
+}
+
+.cap-concept-lead {
+  height: 100%;
+}
+
+.cap-concept-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+}
+
+/* 03 One Product, Multiple Concepts Split */
+.cap-visual--opc {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr;
+  gap: 10px;
+  background-color: #f6f3ec;
+}
+
+.cap-opc-source {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 211, 198, 0.85);
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.cap-opc-source img {
+  aspect-ratio: 4 / 5;
+  flex: 1;
+}
+
+.cap-opc-variants {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-content: stretch;
+}
+
+.cap-opc-var {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 211, 198, 0.8);
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.cap-opc-var img {
+  flex: 1;
+  aspect-ratio: 3 / 5;
+}
+
+/* 04 Creative Carousel Storytelling Spread */
+.cap-visual--carousel {
+  padding: 16px 16px 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  min-height: 290px;
+  background-color: #eae4d8;
+}
+
+.cap-carousel-cover {
+  flex: 1.15;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(32, 37, 34, 0.14);
+}
+
+.cap-carousel-cover img {
+  aspect-ratio: 4 / 5;
+}
+
+.cap-carousel-peek {
+  flex: 0.85;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  transform: translateY(-10px);
+  box-shadow: 0 10px 24px rgba(32, 37, 34, 0.1);
+}
+
+.cap-carousel-peek img {
+  aspect-ratio: 4 / 5;
+}
+
+/* 05 AI-Powered Product Films */
+.cap-visual--film {
+  min-height: 290px;
+  height: 100%;
+  background-color: #202522;
+}
+
+.cap-film-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 290px;
+}
+
+.cap-film-poster,
+.cap-film-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: opacity 0.35s ease;
+}
+
+.cap-film-poster {
+  z-index: 2;
+}
+
+.cap-film-poster.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cap-film-video {
+  z-index: 1;
+}
+
+/* Card Copy Footer */
+.cap-card-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cap-card-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cap-num-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--studio-grey-ink);
+}
+
+.cap-sig-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(120, 148, 123, 0.16);
+  color: #36503a;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.cap-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.28rem, 1.8vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.22;
+  color: var(--studio-charcoal);
+}
+
+.cap-card-copy {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--studio-grey-ink);
+}
+
+.cap-card-footer {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(217, 211, 198, 0.7);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.cap-disclosure {
+  font-size: 0.72rem;
+  color: var(--studio-grey-ink);
+}
+
+.cap-explore-cta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--studio-charcoal);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.cap-card:hover .cap-explore-cta {
+  color: #4b654e;
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   VIRTUAL CHARACTER ECOSYSTEM & CREATIVE CAPABILITIES INDEX
+   ========================================================================== */
+.vm-disclosure-bar {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  border: 1px solid var(--studio-stone);
+}
+
+.vm-disclosure-text {
+  font-size: 0.84rem;
+  color: var(--studio-charcoal);
+}
+
+.vm-inspector-section {
+  padding: 48px 0 64px;
+  background-color: var(--studio-ivory);
+  border-top: 1px solid var(--studio-stone);
+}
+
+.vm-inspector-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.vm-selector-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vm-specs-card {
+  background-color: #ffffff;
+  border: 1px solid var(--studio-stone);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.vm-specs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.vm-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(217, 211, 198, 0.55);
+}
+
+.vm-spec-k {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #4b654e;
+}
+
+.vm-spec-v {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--studio-charcoal);
+}
+
+.vm-stage-col {
+  background-color: #ffffff;
+  border: 1px solid var(--studio-stone);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.vm-stage-frame {
+  background-color: #efece3;
+  max-height: 620px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vm-stage-img {
+  width: 100%;
+  max-height: 620px;
+  object-fit: contain;
+}
+
+.vm-stage-caption {
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--studio-stone);
+}
+
+.vm-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.vm-stage-tag {
+  font-size: 0.78rem;
+  color: var(--studio-grey-ink);
+}
+
+.vm-stage-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--studio-charcoal);
+}
+
+.vm-stage-copy {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--studio-charcoal);
+}
+
+.vm-consistency-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #4b654e;
+}
+
+.vm-sequence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.vm-seq-card {
+  background-color: #ffffff;
+  border: 1px solid var(--studio-stone);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.vm-seq-card.is-wide {
+  grid-column: span 2;
+}
+
+.vm-seq-card:hover,
+.vm-seq-card.is-highlighted {
+  border-color: var(--studio-sage);
+  transform: translateY(-2px);
+}
+
+.vm-seq-media {
+  background-color: #efece3;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.vm-seq-card.is-wide .vm-seq-media {
+  aspect-ratio: 3 / 2;
+}
+
+.vm-seq-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.vm-seq-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cc-trio-pillars {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cc-pillar-box {
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--studio-stone);
+  background-color: #ffffff;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.25s ease;
+}
+
+.cc-pillar-box:hover {
+  border-color: var(--studio-sage);
+}
+
+.cc-pillar-box.is-current {
+  border-color: var(--studio-charcoal);
+  background-color: #202522;
+  color: #f4f1e9;
+}
+
+.cc-pillar-k {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+  margin-bottom: 4px;
+}
+
+.cc-pillar-v {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 1024px) {
+  .cap-card--hero,
+  .cap-card--concepts,
+  .cap-card--opc,
+  .cap-card--carousel,
+  .cap-card--film {
+    grid-column: span 6;
+  }
+
+  .cap-card--hero {
+    grid-column: span 12;
+  }
+
+  .vm-inspector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vm-sequence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vm-seq-card.is-wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .cap-asymmetric-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cap-card--hero,
+  .cap-card--concepts,
+  .cap-card--opc,
+  .cap-card--carousel,
+  .cap-card--film {
+    grid-column: span 1;
+  }
+
+  .cap-visual--concepts {
+    min-height: 280px;
+    grid-template-columns: 1.2fr 0.9fr;
+  }
+
+  .cap-visual--opc {
+    grid-template-columns: 1fr;
+  }
+
+  .cap-opc-source img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .cap-visual--carousel,
+  .cap-visual--film,
+  .cap-film-stage {
+    min-height: 260px;
+  }
+
+  .cap-card-body {
+    padding: 18px;
+  }
+
+  .vm-sequence-grid,
+  .cc-trio-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .vm-seq-card.is-wide {
+    grid-column: span 1;
+  }
+}
+
+/* ==========================================================================
    REDUCED MOTION GLOBAL GUARDS
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -5377,7 +6068,10 @@ picture {
   .editorial-eyebrow,
   .editorial-heading,
   .editorial-subtext,
-  .editorial-form-col {
+  .editorial-form-col,
+  .cap-card,
+  .cap-visual img,
+  .cap-visual video {
     transition: none !important;
     animation: none !important;
   }

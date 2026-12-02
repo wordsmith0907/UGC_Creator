@@ -5,7 +5,7 @@ import { brandConfig, heroConfig, processStages } from "../data/studio-config";
 import { StudioLayout } from "../components/StudioLayout";
 import { HeroShowcase } from "../components/HeroShowcase";
 import { PortfolioCard } from "../components/PortfolioCard";
-import { OneProductConcepts } from "../components/OneProductConcepts";
+import { CreativeCapabilities } from "../components/CreativeCapabilities";
 import { ProjectLightbox } from "../components/ProjectLightbox";
 import { EditorialContact } from "../components/EditorialContact";
 
@@ -219,13 +219,9 @@ function HomePage() {
       </section>
 
       {/* ================================================================== */}
-      {/* 3. ONE PRODUCT, MULTIPLE CONCEPTS FEATURE                          */}
+      {/* 3. CREATIVE CAPABILITIES — ASYMMETRICAL EDITORIAL SHOWCASE          */}
       {/* ================================================================== */}
-      <OneProductConcepts
-        onExploreClick={() => {
-          window.location.href = "/work/one-product-multiple-concepts";
-        }}
-      />
+      <CreativeCapabilities />
 
       {/* ================================================================== */}
       {/* 4. THREE SERVICE DEPARTMENTS PREVIEW                               */}

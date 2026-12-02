@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CreativeCapabilitiesRouteImport } from './routes/creative-capabilities'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
@@ -21,6 +22,7 @@ import { Route as ServicesVideoProductionRouteImport } from './routes/services/v
 import { Route as ServicesVisualProductionRouteImport } from './routes/services/visual-production'
 import { Route as WorkIndexRouteImport } from './routes/work/index'
 import { Route as WorkProjectIdRouteImport } from './routes/work/$projectId'
+import { Route as WorkConsistentVirtualModelsRouteImport } from './routes/work/consistent-virtual-models'
 import { Route as WorkFromBriefToFinalFilmRouteImport } from './routes/work/from-brief-to-final-film'
 import { Route as WorkInsideTheCreativeProcessRouteImport } from './routes/work/inside-the-creative-process'
 import { Route as WorkOneProductMultipleConceptsRouteImport } from './routes/work/one-product-multiple-concepts'
@@ -38,6 +40,11 @@ const AboutRoute = AboutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreativeCapabilitiesRoute = CreativeCapabilitiesRouteImport.update({
+  id: '/creative-capabilities',
+  path: '/creative-capabilities',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -86,6 +93,12 @@ const WorkProjectIdRoute = WorkProjectIdRouteImport.update({
   path: '/work/$projectId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkConsistentVirtualModelsRoute =
+  WorkConsistentVirtualModelsRouteImport.update({
+    id: '/work/consistent-virtual-models',
+    path: '/work/consistent-virtual-models',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WorkFromBriefToFinalFilmRoute =
   WorkFromBriefToFinalFilmRouteImport.update({
     id: '/work/from-brief-to-final-film',
@@ -109,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/creative-capabilities': typeof CreativeCapabilitiesRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
@@ -116,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/services/video-production': typeof ServicesVideoProductionRoute
   '/services/visual-production': typeof ServicesVisualProductionRoute
   '/work/$projectId': typeof WorkProjectIdRoute
+  '/work/consistent-virtual-models': typeof WorkConsistentVirtualModelsRoute
   '/work/from-brief-to-final-film': typeof WorkFromBriefToFinalFilmRoute
   '/work/inside-the-creative-process': typeof WorkInsideTheCreativeProcessRoute
   '/work/one-product-multiple-concepts': typeof WorkOneProductMultipleConceptsRoute
@@ -126,6 +141,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/creative-capabilities': typeof CreativeCapabilitiesRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
@@ -133,6 +149,7 @@ export interface FileRoutesByTo {
   '/services/video-production': typeof ServicesVideoProductionRoute
   '/services/visual-production': typeof ServicesVisualProductionRoute
   '/work/$projectId': typeof WorkProjectIdRoute
+  '/work/consistent-virtual-models': typeof WorkConsistentVirtualModelsRoute
   '/work/from-brief-to-final-film': typeof WorkFromBriefToFinalFilmRoute
   '/work/inside-the-creative-process': typeof WorkInsideTheCreativeProcessRoute
   '/work/one-product-multiple-concepts': typeof WorkOneProductMultipleConceptsRoute
@@ -144,6 +161,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/creative-capabilities': typeof CreativeCapabilitiesRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
@@ -151,6 +169,7 @@ export interface FileRoutesById {
   '/services/video-production': typeof ServicesVideoProductionRoute
   '/services/visual-production': typeof ServicesVisualProductionRoute
   '/work/$projectId': typeof WorkProjectIdRoute
+  '/work/consistent-virtual-models': typeof WorkConsistentVirtualModelsRoute
   '/work/from-brief-to-final-film': typeof WorkFromBriefToFinalFilmRoute
   '/work/inside-the-creative-process': typeof WorkInsideTheCreativeProcessRoute
   '/work/one-product-multiple-concepts': typeof WorkOneProductMultipleConceptsRoute
@@ -163,6 +182,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/creative-capabilities'
     | '/privacy'
     | '/process'
     | '/services/carousel-design'
@@ -170,6 +190,7 @@ export interface FileRouteTypes {
     | '/services/video-production'
     | '/services/visual-production'
     | '/work/$projectId'
+    | '/work/consistent-virtual-models'
     | '/work/from-brief-to-final-film'
     | '/work/inside-the-creative-process'
     | '/work/one-product-multiple-concepts'
@@ -180,6 +201,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/creative-capabilities'
     | '/privacy'
     | '/process'
     | '/services/carousel-design'
@@ -187,6 +209,7 @@ export interface FileRouteTypes {
     | '/services/video-production'
     | '/services/visual-production'
     | '/work/$projectId'
+    | '/work/consistent-virtual-models'
     | '/work/from-brief-to-final-film'
     | '/work/inside-the-creative-process'
     | '/work/one-product-multiple-concepts'
@@ -197,6 +220,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/creative-capabilities'
     | '/privacy'
     | '/process'
     | '/services/carousel-design'
@@ -204,6 +228,7 @@ export interface FileRouteTypes {
     | '/services/video-production'
     | '/services/visual-production'
     | '/work/$projectId'
+    | '/work/consistent-virtual-models'
     | '/work/from-brief-to-final-film'
     | '/work/inside-the-creative-process'
     | '/work/one-product-multiple-concepts'
@@ -215,6 +240,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  CreativeCapabilitiesRoute: typeof CreativeCapabilitiesRoute
   PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
   ServicesCarouselDesignRoute: typeof ServicesCarouselDesignRoute
@@ -222,6 +248,7 @@ export interface RootRouteChildren {
   ServicesVideoProductionRoute: typeof ServicesVideoProductionRoute
   ServicesVisualProductionRoute: typeof ServicesVisualProductionRoute
   WorkProjectIdRoute: typeof WorkProjectIdRoute
+  WorkConsistentVirtualModelsRoute: typeof WorkConsistentVirtualModelsRoute
   WorkFromBriefToFinalFilmRoute: typeof WorkFromBriefToFinalFilmRoute
   WorkInsideTheCreativeProcessRoute: typeof WorkInsideTheCreativeProcessRoute
   WorkOneProductMultipleConceptsRoute: typeof WorkOneProductMultipleConceptsRoute
@@ -250,6 +277,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creative-capabilities': {
+      id: '/creative-capabilities'
+      path: '/creative-capabilities'
+      fullPath: '/creative-capabilities'
+      preLoaderRoute: typeof CreativeCapabilitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -315,6 +349,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkProjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/consistent-virtual-models': {
+      id: '/work/consistent-virtual-models'
+      path: '/work/consistent-virtual-models'
+      fullPath: '/work/consistent-virtual-models'
+      preLoaderRoute: typeof WorkConsistentVirtualModelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/from-brief-to-final-film': {
       id: '/work/from-brief-to-final-film'
       path: '/work/from-brief-to-final-film'
@@ -343,6 +384,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  CreativeCapabilitiesRoute: CreativeCapabilitiesRoute,
   PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
   ServicesCarouselDesignRoute: ServicesCarouselDesignRoute,
@@ -350,6 +392,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesVideoProductionRoute: ServicesVideoProductionRoute,
   ServicesVisualProductionRoute: ServicesVisualProductionRoute,
   WorkProjectIdRoute: WorkProjectIdRoute,
+  WorkConsistentVirtualModelsRoute: WorkConsistentVirtualModelsRoute,
   WorkFromBriefToFinalFilmRoute: WorkFromBriefToFinalFilmRoute,
   WorkInsideTheCreativeProcessRoute: WorkInsideTheCreativeProcessRoute,
   WorkOneProductMultipleConceptsRoute: WorkOneProductMultipleConceptsRoute,

@@ -164,6 +164,7 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
                   {item.label}
                 </Link>
               ))}
+              <Link to="/creative-capabilities">Creative Capabilities</Link>
               <Link to="/contact">Contact</Link>
             </nav>
           </div>
@@ -171,6 +172,7 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
           <div className="footer-nav-col">
             <p className="footer-col-title">EXPERIENCES</p>
             <nav className="footer-nav-links" aria-label="Signature Experiences">
+              <Link to="/work/consistent-virtual-models">Consistent Virtual Models</Link>
               <Link to="/work/one-product-multiple-concepts">One Product, Multiple Concepts</Link>
               <Link to="/work/inside-the-creative-process">Inside the Creative Process</Link>
               <Link to="/work/from-brief-to-final-film">From Brief to Final Film</Link>

@@ -295,6 +295,56 @@ const productWorldsProjects: StudioProject[] = [
     isPlaceholder: false,
     source: "Designmela Studio Concept (Fictional Brand: VESPERA)",
   },
+  {
+    id: "vm-01",
+    number: "P10",
+    title: "Aanya — Consistent Virtual Model Ecosystem",
+    productIndustry: "Virtual Character · 5-Scene Identity Lock",
+    category: "Product Worlds",
+    classification: "Studio Concept (Fictional Brand)",
+    contentKind: "photography",
+    featuredInAll: true,
+    concept:
+      "One synthetic virtual character directed across a multi-angle turnaround sheet, varied wardrobe expressions, skincare campaign, matcha social photography and vertical UGC framing.",
+    creativeObjective:
+      "Demonstrate repeatable facial identity, proportions and natural expression control across an entire brand campaign ecosystem.",
+    creativeDirection:
+      "Locked architectural studio turnaround reference paired seamlessly with SOLÈNE and KOTO prop integration.",
+    executionNotes:
+      "Every scene explicitly depicts Aanya, an original synthetic virtual character built for Designmela Studio capability proofs—never conflating unrelated AI faces.",
+    tags: ["Consistent Virtual Model", "Identity Lock", "Multi-Scene", "AI-Generated Character"],
+    image: "/assets/studio/virtual-models/03-aanya-skincare-campaign.webp",
+    aspectRatio: "3/4",
+    variations: [
+      {
+        label: "01 Turnaround",
+        image: "/assets/studio/virtual-models/01-aanya-turnaround.webp",
+        alt: "Front, profile and three-quarter turnaround identity sheet of Aanya",
+      },
+      {
+        label: "02 Wardrobe & Mood",
+        image: "/assets/studio/virtual-models/02-aanya-expressions-outfits.webp",
+        alt: "Split diptych of Aanya laughing in sage blazer vs serene charcoal knit",
+      },
+      {
+        label: "03 Skincare Campaign",
+        image: "/assets/studio/virtual-models/03-aanya-skincare-campaign.webp",
+        alt: "Aanya holding frosted amber SOLÈNE serum bottle in warm morning vanity light",
+      },
+      {
+        label: "04 Café Social",
+        image: "/assets/studio/virtual-models/04-aanya-lifestyle-social.webp",
+        alt: "Aanya at travertine café table with iced matcha and KOTO matcha tin",
+      },
+      {
+        label: "05 Creator Frame",
+        image: "/assets/studio/virtual-models/05-aanya-ugc-frame.webp",
+        alt: "Vertical 9:16 creator presenter frame of Aanya holding SOLÈNE bottle in sunlit home",
+      },
+    ],
+    isPlaceholder: false,
+    source: "Designmela Studio Concept — Virtual AI-Generated Character (Aanya)",
+  },
 ];
 
 // -----------------------------------------------------------------------------
@@ -405,6 +455,27 @@ const campaignConceptsProjects: StudioProject[] = [
     aspectRatio: "3/4",
     isPlaceholder: false,
     source: "Designmela Studio Concept (Fictional Brand: KOTO)",
+  },
+  {
+    id: "adv-07",
+    number: "K07",
+    title: "AUREL — Acoustic Driver Architecture",
+    productIndustry: "Consumer Electronics · Exploded Tech",
+    category: "Campaign Concepts",
+    classification: "Studio Concept (Fictional Brand)",
+    contentKind: "photography",
+    featuredInAll: false,
+    concept:
+      "Brushed-champagne aluminum wireless headphones suspended in mid-air with the earcup cleanly exploded into acoustic chamber, copper coil ring and damping mesh.",
+    creativeObjective:
+      "Turn internal audio engineering into serene architectural luxury rather than dark-neon tech clichés.",
+    creativeDirection:
+      "Directional shadow projection across a rippled limestone arch in Warm Ivory light.",
+    tags: ["Consumer Electronics", "Exploded View", "Architectural Tech Ad"],
+    image: "/assets/studio/product-advertising/06-aurel-acoustic-exploded.webp",
+    aspectRatio: "3/4",
+    isPlaceholder: false,
+    source: "Designmela Studio Concept (Fictional Brand: AUREL Audio)",
   },
   {
     id: "opc-01",
@@ -1248,12 +1319,11 @@ export const studioServices: StudioServiceGroup[] = [
     extendedIntro:
       "We turn a single product reference into coherent studio packshots, e-commerce graphics, packaging vignettes and conceptual advertising metaphors—preserving shape, materials and label legibility across every scene.",
     items: [
-      "AI Product Photography",
-      "Lifestyle & Editorial Imagery",
-      "E-Commerce Product Visuals",
-      "Campaign Key Visuals",
-      "Virtual Influencer Imagery",
-      "Conceptual Advertising Concepts",
+      "Consistent AI Model Photography",
+      "Virtual Character Imagery",
+      "Concept-Driven Product Advertising",
+      "One Product, Multiple Concepts",
+      "Product & Lifestyle Photography",
     ],
     deliverables: [
       "3:4 & 4:5 print-crisp campaign masters",
@@ -1279,14 +1349,12 @@ export const studioServices: StudioServiceGroup[] = [
       "Vertical video direction engineered for mobile discovery. From conversational creator hooks and bilingual product dialogues to sensory match-strike macro films, every frame shares cohesive lighting and pacing.",
     note: "Focused on short-form reels, AI UGC and product showcases. Cinematic multi-scene commercials are currently Coming Soon.",
     items: [
-      "AI UGC Videos",
-      "Product Showcase Videos",
-      "Promotional Videos",
       "Virtual Influencer Videos",
-      "Spokesperson Videos",
+      "Consistent AI Presenters",
+      "AI UGC Videos",
+      "Product Films",
       "Product Demonstrations",
-      "ASMR & Sensory Reels",
-      "Short-Form Reels",
+      "Short-Form Promotional Videos",
     ],
     deliverables: [
       "9:16 native vertical H.264/MP4 exports",
@@ -1313,13 +1381,11 @@ export const studioServices: StudioServiceGroup[] = [
     extendedIntro:
       "Consistent brand storytelling across social channels without generic Canva templates. We pair custom AI imagery with clean typographic hierarchy across single feed posts, multi-slide carousels and coordinated campaign launches.",
     items: [
-      "Social Media Posts",
-      "Dedicated Carousel Design",
-      "Instagram Stories",
-      "Social Media Reels",
-      "Product Launch Creatives",
-      "Brand Campaign Content",
-      "Monthly Content Packages",
+      "Carousel Design",
+      "Character-Based Social Campaigns",
+      "Product Launch Content",
+      "Social Media Posts & Stories",
+      "Reels & Campaign Content",
     ],
     deliverables: [
       "4:5 Instagram feed post suites",
