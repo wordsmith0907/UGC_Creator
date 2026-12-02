@@ -6,6 +6,7 @@ import { StudioLayout } from "./StudioLayout";
 import { PortfolioCard } from "./PortfolioCard";
 import { ProjectLightbox } from "./ProjectLightbox";
 import { OptimizedImage } from "./StudioMedia";
+import { ManagedVideo } from "./ManagedVideo";
 
 interface ServiceDepartmentPageProps {
   service: StudioServiceGroup;
@@ -125,10 +126,12 @@ export function ServiceDepartmentPage({
 
           <figure className="svc-detail-featured-media">
             {service.media.video ? (
-              <video
+              <ManagedVideo
+                videoId={`svc-dept-${service.id}`}
                 src={service.media.video}
                 poster={service.media.poster || service.media.image}
                 controls
+                muted={false}
                 playsInline
                 preload="metadata"
                 className="svc-detail-video"

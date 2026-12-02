@@ -1,7 +1,8 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { heroShowcaseGroups, type HeroShowcaseCard } from "../data/studio-config";
 import { OptimizedImage } from "./StudioMedia";
+import { ManagedVideo } from "./ManagedVideo";
 
 function HeroMediaTile({
   card,
@@ -12,7 +13,6 @@ function HeroMediaTile({
 }) {
   const [videoReady, setVideoReady] = useState(false);
   const [rotIdx, setRotIdx] = useState(0);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     if (card.kind !== "rotating-image" || !card.rotatingImages?.length || !allowMediaMount) {
@@ -26,40 +26,6 @@ function HeroMediaTile({
     }, 2800);
     return () => window.clearInterval(timer);
   }, [card, allowMediaMount]);
-
-  useEffect(() => {
-    if (card.kind !== "video" || !allowMediaMount) return;
-    const el = videoRef.current;
-    if (!el) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) {
-      el.pause();
-      return;
-    }
-
-    el.muted = true;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry) return;
-        if (entry.isIntersecting) {
-          el.play().catch(() => {
-            // Fallback: poster stays visible cleanly
-          });
-        } else {
-          el.pause();
-        }
-      },
-      { threshold: 0.05 },
-    );
-
-    observer.observe(el);
-    el.play().catch(() => {
-      // Fallback: poster stays visible automatically if browser blocks autoplay
-    });
-
-    return () => observer.disconnect();
-  }, [card.kind, allowMediaMount]);
 
   const sizes =
     card.shape === "landscape"
@@ -83,21 +49,21 @@ function HeroMediaTile({
               className={`hsc-poster ${videoReady ? "is-faded" : ""}`}
             />
             {allowMediaMount && (
-              <video
-                ref={videoRef}
+              <ManagedVideo
+                videoId={`hero-${card.id}`}
+                src={card.src}
+                webmSrc={card.webmSrc}
                 poster={card.poster}
-                autoPlay
+                autoPlayWhenVisible
                 muted
                 loop
                 playsInline
                 preload={card.group === 1 ? "auto" : "metadata"}
                 onPlaying={() => setVideoReady(true)}
+                onPause={() => setVideoReady(false)}
                 onError={() => setVideoReady(false)}
                 className="hsc-video"
-              >
-                {card.webmSrc && <source src={card.webmSrc} type="video/webm" />}
-                <source src={card.src} type="video/mp4" />
-              </video>
+              />
             )}
           </>
         ) : card.kind === "rotating-image" && card.rotatingImages?.length ? (

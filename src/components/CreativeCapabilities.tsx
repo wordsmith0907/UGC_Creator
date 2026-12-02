@@ -1,36 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { creativeCapabilitiesConfig, type CreativeCapabilityItem } from "../data/studio-config";
+import {
+  creativeCapabilitiesConfig,
+  productToVideoShowcaseData,
+  type CreativeCapabilityItem,
+} from "../data/studio-config";
 import { OptimizedImage } from "./StudioMedia";
+import { ManagedVideo } from "./ManagedVideo";
 
 function CapabilityVideoPreview({ cap }: { cap: CreativeCapabilityItem }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches) {
-      el.pause();
-      return;
-    }
-
-    el.muted = true;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry) return;
-        if (entry.isIntersecting) {
-          el.play().catch(() => {});
-        } else {
-          el.pause();
-        }
-      },
-      { threshold: 0.1 },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
 
   return (
     <div className="cap-film-stage">
@@ -41,19 +20,20 @@ function CapabilityVideoPreview({ cap }: { cap: CreativeCapabilityItem }) {
         className={`cap-film-poster ${ready ? "is-hidden" : ""}`}
       />
       {cap.videoSrc && (
-        <video
-          ref={videoRef}
+        <ManagedVideo
+          videoId={`cap-${cap.id}`}
+          src={cap.videoSrc}
+          webmSrc={cap.videoWebm}
           poster={cap.videoPoster || cap.primaryImage}
+          autoPlayWhenVisible
           muted
           loop
           playsInline
           preload="none"
           onPlaying={() => setReady(true)}
+          onPause={() => setReady(false)}
           className="cap-film-video"
-        >
-          {cap.videoWebm && <source src={cap.videoWebm} type="video/webm" />}
-          <source src={cap.videoSrc} type="video/mp4" />
-        </video>
+        />
       )}
       <span className="cap-media-chip">Motion · Sound Design</span>
     </div>
@@ -250,6 +230,44 @@ export function CreativeCapabilities({ showOverviewLink = true }: { showOverview
           {c4 && <CapabilityCardLink cap={c4} className="cap-card--carousel" />}
           {c5 && <CapabilityCardLink cap={c5} className="cap-card--film" />}
         </div>
+
+        <Link to="/work/from-product-image-to-video" className="ptv-home-strip">
+          <div className="ptv-home-strip-copy">
+            <span className="cap-num-label">{productToVideoShowcaseData.previewStrip.eyebrow}</span>
+            <p className="ptv-home-strip-title">
+              {productToVideoShowcaseData.previewStrip.headline}
+            </p>
+          </div>
+          <div className="ptv-home-strip-frames" aria-hidden="true">
+            <div className="ptv-mini-step">
+              <OptimizedImage
+                src={productToVideoShowcaseData.previewStrip.sourceThumb}
+                alt={productToVideoShowcaseData.previewStrip.sourceAlt}
+                sizes="100px"
+              />
+              <span>01 Packshot</span>
+            </div>
+            <span className="ptv-mini-arrow">→</span>
+            <div className="ptv-mini-step is-wide">
+              <OptimizedImage
+                src={productToVideoShowcaseData.previewStrip.storyboardThumb}
+                alt={productToVideoShowcaseData.previewStrip.storyboardAlt}
+                sizes="150px"
+              />
+              <span>02 Storyboard</span>
+            </div>
+            <span className="ptv-mini-arrow">→</span>
+            <div className="ptv-mini-step">
+              <OptimizedImage
+                src={productToVideoShowcaseData.previewStrip.videoPosterThumb}
+                alt={productToVideoShowcaseData.previewStrip.videoPosterAlt}
+                sizes="100px"
+              />
+              <span>03 Film ▶</span>
+            </div>
+          </div>
+          <span className="cap-explore-cta">Explore workflow →</span>
+        </Link>
       </div>
     </section>
   );

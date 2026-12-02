@@ -602,4 +602,32 @@ export const MEDIA_MANIFEST: Record<string, MediaVariantMeta> = {
     avif: false,
     a480: false,
   },
+  "/assets/studio/product-to-video/01-pastel-product-source.webp": {
+    w: 896,
+    h: 1200,
+    w480: true,
+    avif: true,
+    a480: true,
+  },
+  "/assets/studio/product-to-video/02-pastel-storyboard-sheet.webp": {
+    w: 1264,
+    h: 848,
+    w480: true,
+    avif: true,
+    a480: true,
+  },
+  "/assets/studio/product-to-video/01-jewelry-product-source.webp": {
+    w: 896,
+    h: 1200,
+    w480: true,
+    avif: true,
+    a480: true,
+  },
+  "/assets/studio/product-to-video/02-jewelry-storyboard-sheet.webp": {
+    w: 1264,
+    h: 848,
+    w480: true,
+    avif: true,
+    a480: true,
+  },
 };

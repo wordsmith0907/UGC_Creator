@@ -29,6 +29,7 @@ import { Route as WorkIndexRouteImport } from './routes/work/index'
 import { Route as WorkProjectIdRouteImport } from './routes/work/$projectId'
 import { Route as WorkConsistentVirtualModelsRouteImport } from './routes/work/consistent-virtual-models'
 import { Route as WorkFromBriefToFinalFilmRouteImport } from './routes/work/from-brief-to-final-film'
+import { Route as WorkFromProductImageToVideoRouteImport } from './routes/work/from-product-image-to-video'
 import { Route as WorkInsideTheCreativeProcessRouteImport } from './routes/work/inside-the-creative-process'
 import { Route as WorkOneProductMultipleConceptsRouteImport } from './routes/work/one-product-multiple-concepts'
 
@@ -139,6 +140,12 @@ const WorkFromBriefToFinalFilmRoute =
     path: '/work/from-brief-to-final-film',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WorkFromProductImageToVideoRoute =
+  WorkFromProductImageToVideoRouteImport.update({
+    id: '/work/from-product-image-to-video',
+    path: '/work/from-product-image-to-video',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WorkInsideTheCreativeProcessRoute =
   WorkInsideTheCreativeProcessRouteImport.update({
     id: '/work/inside-the-creative-process',
@@ -171,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/work/$projectId': typeof WorkProjectIdRoute
   '/work/consistent-virtual-models': typeof WorkConsistentVirtualModelsRoute
   '/work/from-brief-to-final-film': typeof WorkFromBriefToFinalFilmRoute
+  '/work/from-product-image-to-video': typeof WorkFromProductImageToVideoRoute
   '/work/inside-the-creative-process': typeof WorkInsideTheCreativeProcessRoute
   '/work/one-product-multiple-concepts': typeof WorkOneProductMultipleConceptsRoute
   '/services/': typeof ServicesIndexRoute
@@ -195,6 +203,7 @@ export interface FileRoutesByTo {
   '/work/$projectId': typeof WorkProjectIdRoute
   '/work/consistent-virtual-models': typeof WorkConsistentVirtualModelsRoute
   '/work/from-brief-to-final-film': typeof WorkFromBriefToFinalFilmRoute
+  '/work/from-product-image-to-video': typeof WorkFromProductImageToVideoRoute
   '/work/inside-the-creative-process': typeof WorkInsideTheCreativeProcessRoute
   '/work/one-product-multiple-concepts': typeof WorkOneProductMultipleConceptsRoute
   '/services': typeof ServicesIndexRoute
@@ -220,6 +229,7 @@ export interface FileRoutesById {
   '/work/$projectId': typeof WorkProjectIdRoute
   '/work/consistent-virtual-models': typeof WorkConsistentVirtualModelsRoute
   '/work/from-brief-to-final-film': typeof WorkFromBriefToFinalFilmRoute
+  '/work/from-product-image-to-video': typeof WorkFromProductImageToVideoRoute
   '/work/inside-the-creative-process': typeof WorkInsideTheCreativeProcessRoute
   '/work/one-product-multiple-concepts': typeof WorkOneProductMultipleConceptsRoute
   '/services/': typeof ServicesIndexRoute
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/work/$projectId'
     | '/work/consistent-virtual-models'
     | '/work/from-brief-to-final-film'
+    | '/work/from-product-image-to-video'
     | '/work/inside-the-creative-process'
     | '/work/one-product-multiple-concepts'
     | '/services/'
@@ -270,6 +281,7 @@ export interface FileRouteTypes {
     | '/work/$projectId'
     | '/work/consistent-virtual-models'
     | '/work/from-brief-to-final-film'
+    | '/work/from-product-image-to-video'
     | '/work/inside-the-creative-process'
     | '/work/one-product-multiple-concepts'
     | '/services'
@@ -294,6 +306,7 @@ export interface FileRouteTypes {
     | '/work/$projectId'
     | '/work/consistent-virtual-models'
     | '/work/from-brief-to-final-film'
+    | '/work/from-product-image-to-video'
     | '/work/inside-the-creative-process'
     | '/work/one-product-multiple-concepts'
     | '/services/'
@@ -319,6 +332,7 @@ export interface RootRouteChildren {
   WorkProjectIdRoute: typeof WorkProjectIdRoute
   WorkConsistentVirtualModelsRoute: typeof WorkConsistentVirtualModelsRoute
   WorkFromBriefToFinalFilmRoute: typeof WorkFromBriefToFinalFilmRoute
+  WorkFromProductImageToVideoRoute: typeof WorkFromProductImageToVideoRoute
   WorkInsideTheCreativeProcessRoute: typeof WorkInsideTheCreativeProcessRoute
   WorkOneProductMultipleConceptsRoute: typeof WorkOneProductMultipleConceptsRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -467,6 +481,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkFromBriefToFinalFilmRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/from-product-image-to-video': {
+      id: '/work/from-product-image-to-video'
+      path: '/work/from-product-image-to-video'
+      fullPath: '/work/from-product-image-to-video'
+      preLoaderRoute: typeof WorkFromProductImageToVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/inside-the-creative-process': {
       id: '/work/inside-the-creative-process'
       path: '/work/inside-the-creative-process'
@@ -503,6 +524,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkProjectIdRoute: WorkProjectIdRoute,
   WorkConsistentVirtualModelsRoute: WorkConsistentVirtualModelsRoute,
   WorkFromBriefToFinalFilmRoute: WorkFromBriefToFinalFilmRoute,
+  WorkFromProductImageToVideoRoute: WorkFromProductImageToVideoRoute,
   WorkInsideTheCreativeProcessRoute: WorkInsideTheCreativeProcessRoute,
   WorkOneProductMultipleConceptsRoute: WorkOneProductMultipleConceptsRoute,
   ServicesIndexRoute: ServicesIndexRoute,

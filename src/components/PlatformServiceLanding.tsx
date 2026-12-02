@@ -7,6 +7,7 @@ import { StudioLayout } from "./StudioLayout";
 import { PortfolioCard } from "./PortfolioCard";
 import { ProjectLightbox } from "./ProjectLightbox";
 import { OptimizedImage } from "./StudioMedia";
+import { ManagedVideo } from "./ManagedVideo";
 
 interface PlatformServiceLandingProps {
   config: PlatformLandingConfig;
@@ -160,10 +161,12 @@ export function PlatformServiceLanding({ config }: PlatformServiceLandingProps) 
                 className={`pl-media-frame ${config.heroMedia.kind === "video" ? "is-vertical-video" : ""}`}
               >
                 {config.heroMedia.kind === "video" && config.heroMedia.video ? (
-                  <video
+                  <ManagedVideo
+                    videoId={`platform-hero-${config.slug}`}
                     src={config.heroMedia.video}
                     poster={config.heroMedia.poster || config.heroMedia.image}
                     controls
+                    muted={false}
                     playsInline
                     preload="auto"
                     className="pl-hero-video"

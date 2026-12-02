@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import type { StudioProject } from "../data/projects";
+import { videoPlaybackController } from "../lib/video-playback-controller";
 import { OptimizedImage } from "./StudioMedia";
+import { ManagedVideo } from "./ManagedVideo";
 
 interface PortfolioCardProps {
   project: StudioProject;
@@ -29,6 +31,7 @@ export function PortfolioCard({
       const vid = videoRef.current;
       if (!vid) return;
       vid.currentTime = 0;
+      videoPlaybackController.notifyManualPlay(`portfolio-card-${project.id}`);
       vid.play().catch(() => {
         setIsPlaying(false);
       });
@@ -39,6 +42,7 @@ export function PortfolioCard({
     if (videoRef.current) {
       videoRef.current.pause();
     }
+    videoPlaybackController.notifyPaused(`portfolio-card-${project.id}`);
     setIsPlaying(false);
   };
 
@@ -62,8 +66,9 @@ export function PortfolioCard({
       />
 
       {previewSource && hasRequestedVideo && (
-        <video
+        <ManagedVideo
           ref={videoRef}
+          videoId={`portfolio-card-${project.id}`}
           src={previewSource}
           poster={project.poster || project.image}
           muted

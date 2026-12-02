@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import type { StudioProject } from "../data/projects";
+import { videoPlaybackController } from "../lib/video-playback-controller";
 import { OptimizedImage } from "./StudioMedia";
+import { ManagedVideo } from "./ManagedVideo";
 
 interface ProjectLightboxProps {
   project: StudioProject | null;
@@ -35,6 +37,13 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
 
   const slides = project?.slides;
   const hasSlides = Boolean(slides && slides.length > 0);
+
+  useEffect(() => {
+    videoPlaybackController.setModalOpen(Boolean(project));
+    return () => {
+      videoPlaybackController.setModalOpen(false);
+    };
+  }, [project]);
 
   useEffect(() => {
     if (!project) return;
@@ -106,11 +115,14 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
         <div className="lightbox-media-column">
           <div className="lightbox-media-wrap">
             {currentVideoSrc && selectedVariationIdx === -1 && !hasSlides && !videoError ? (
-              <video
+              <ManagedVideo
                 key={currentVideoSrc}
+                videoId={`lightbox-${project.id}-${activeVideoIdx}`}
                 src={currentVideoSrc}
                 poster={currentVideoPoster}
-                autoPlay
+                isModalMedia
+                autoPlayOnMount
+                muted={false}
                 controls
                 playsInline
                 onError={() => setVideoError(true)}

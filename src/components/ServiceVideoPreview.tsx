@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { videoPlaybackController } from "../lib/video-playback-controller";
 import { OptimizedImage } from "./StudioMedia";
+import { ManagedVideo } from "./ManagedVideo";
 
 export interface ServiceVideoPreviewItem {
   id: string;
@@ -103,9 +105,11 @@ export function ServiceVideoPreview({
     services.forEach((svc) => {
       const vid = videoRefs.current[svc.id];
       if (!vid) return;
+      const vidId = `svc-hover-${svc.id}`;
 
       if (svc.id === activeServiceId && !prefersReducedMotion) {
         vid.currentTime = 0;
+        videoPlaybackController.notifyManualPlay(vidId);
         const playPromise = vid.play();
         if (playPromise !== undefined) {
           playPromise.catch(() => {
@@ -114,6 +118,7 @@ export function ServiceVideoPreview({
         }
       } else {
         vid.pause();
+        videoPlaybackController.notifyPaused(vidId);
         vid.currentTime = 0;
       }
     });
@@ -152,10 +157,11 @@ export function ServiceVideoPreview({
                   className="service-preview-media"
                 />
               ) : (
-                <video
+                <ManagedVideo
                   ref={(el) => {
                     videoRefs.current[svc.id] = el;
                   }}
+                  videoId={`svc-hover-${svc.id}`}
                   src={svc.video}
                   poster={svc.poster}
                   muted

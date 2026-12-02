@@ -4,6 +4,7 @@ import { getProjectById, studioProjects } from "../../data/projects";
 import { StudioLayout } from "../../components/StudioLayout";
 import { PortfolioCard } from "../../components/PortfolioCard";
 import { OptimizedImage } from "../../components/StudioMedia";
+import { ManagedVideo } from "../../components/ManagedVideo";
 
 export const Route = createFileRoute("/work/$projectId")({
   head: ({ params }) => {
@@ -110,11 +111,13 @@ function ProjectDetailPage() {
                 className={`project-detail-stage ${project.mediaFit === "contain" ? "is-contain" : ""}`}
               >
                 {currentVideo && !hasSlides ? (
-                  <video
+                  <ManagedVideo
                     key={currentVideo}
+                    videoId={`project-detail-${project.id}-${activeVideoIdx}`}
                     src={currentVideo}
                     poster={currentPoster}
                     controls
+                    muted={false}
                     playsInline
                     preload="metadata"
                     className="project-detail-video"

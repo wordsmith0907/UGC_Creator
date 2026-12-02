@@ -2,6 +2,7 @@ import { useState, type KeyboardEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { creativeWorkflowNodes } from "../data/studio-config";
 import { OptimizedImage } from "./StudioMedia";
+import { ManagedVideo } from "./ManagedVideo";
 
 export function InteractiveProcessCanvas() {
   const [activeNodeIdx, setActiveNodeIdx] = useState<number>(0);
@@ -104,11 +105,13 @@ export function InteractiveProcessCanvas() {
           <div className="wf-inspector-media">
             {activeNode.mediaType === "video" && activeNode.video ? (
               <div className="wf-inspector-video-wrap">
-                <video
+                <ManagedVideo
                   key={activeNode.video}
+                  videoId={`process-canvas-${activeNode.id}`}
                   src={activeNode.video}
                   poster={activeNode.image}
                   controls
+                  muted={false}
                   playsInline
                   preload="metadata"
                   className="wf-inspector-video"

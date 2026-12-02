@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { filmCaseStudyData } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { OptimizedImage } from "../../components/StudioMedia";
+import { ManagedVideo } from "../../components/ManagedVideo";
 
 export const Route = createFileRoute("/work/from-brief-to-final-film")({
   head: () => ({
@@ -215,10 +216,12 @@ function BriefToFinalFilmPage() {
             </div>
 
             <div className="film-final-player-wrap">
-              <video
+              <ManagedVideo
+                videoId="from-brief-final-film"
                 src={videoSrc}
                 poster={videoPoster}
                 controls
+                muted={false}
                 playsInline
                 preload="metadata"
                 className="film-final-video"

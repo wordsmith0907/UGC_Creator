@@ -539,6 +539,17 @@ export const signatureExperiencesConfig = [
     alt: "Close-up frame lighting the Elysore mandala candle wick in sunlit interior",
     ctaLabel: "Watch Film Case Study",
   },
+  {
+    id: "exp-product-to-video",
+    number: "05",
+    title: "Product Image to Storyboard to Video",
+    summary:
+      "How one product reference image is planned across a multi-frame creative storyboard and directed into a finished vertical ad or UGC spot.",
+    to: "/work/from-product-image-to-video" as const,
+    image: "/assets/studio/product-to-video/02-jewelry-storyboard-sheet.webp",
+    alt: "5-panel creative storyboard directing an 18k gold bracelet stack from cuff packshot to wrist try-on",
+    ctaLabel: "Explore 3-Stage Showcase",
+  },
 ] as const;
 
 export const processStages = [
@@ -1051,4 +1062,299 @@ export const virtualCharacterEcosystemData = {
       alt: "Vertical 9:16 creator presenter frame of Aanya speaking warmly toward camera with SOLÈNE serum bottle",
     },
   ] satisfies VirtualCharacterFrame[],
+};
+
+// =============================================================================
+// PRODUCT IMAGE -> STORYBOARD -> FINISHED VIDEO CASE STUDIES
+// =============================================================================
+export interface StoryboardBeatNote {
+  shot: string;
+  timing: string;
+  title: string;
+  direction: string;
+}
+
+export interface ProductToVideoCaseStudy {
+  id: string;
+  code: string;
+  categoryTag: string;
+  title: string;
+  subtitle: string;
+  disclosure: string;
+  briefSummary: string;
+  stage01: {
+    label: string;
+    heading: string;
+    caption: string;
+    image: string;
+    alt: string;
+    aspect: string;
+  };
+  stage02: {
+    label: string;
+    heading: string;
+    caption: string;
+    sheetImage: string;
+    sheetAlt: string;
+    beats: StoryboardBeatNote[];
+  };
+  stage03: {
+    label: string;
+    heading: string;
+    caption: string;
+    videoSrc: string;
+    poster: string;
+    specs: string;
+    relatedProjectId: string;
+  };
+}
+
+export const productToVideoShowcaseData = {
+  eyebrow: "SIGNATURE WORKFLOW · CONCEPT TO CUT",
+  title: "From Product Image to Storyboard to Video",
+  subtitle:
+    "How Designmela Studio transforms a single product packshot into structured visual direction—mapping lighting cues, hand interactions, camera moves, and pacing across a dedicated storyboard before cutting the final campaign reel.",
+  previewStrip: {
+    eyebrow: "PRODUCT IMAGE → STORYBOARD → FINAL VIDEO",
+    headline: "See how one studio packshot becomes a planned, playable campaign film.",
+    sourceThumb: "/assets/studio/product-to-video/01-pastel-product-source.webp",
+    sourceAlt: "Frosted IDEO skincare duo packshot on warm stone",
+    storyboardThumb: "/assets/studio/product-to-video/02-pastel-storyboard-sheet.webp",
+    storyboardAlt: "Six-panel creative storyboard sheet on warm ivory paper",
+    videoPosterThumb: "/assets/studio/video-posters/ugc-04.webp",
+    videoPosterAlt: "Finished vertical skincare launch ad frame",
+  },
+  caseStudies: [
+    {
+      id: "pastel-launch-teaser",
+      code: "EXAMPLE A · BEAUTY & SKINCARE",
+      categoryTag: "Pastel Launch Teaser",
+      title: "Frosted Skincare Duo Launch Ad",
+      subtitle:
+        "Cool botanical freshness translated from a clean 3:4 studio packshot into a sensory 15-second vertical product commercial.",
+      disclosure: "DESIGNMELA STUDIO CONCEPT · LOCKED BOTTLE SILHOUETTE & LABEL",
+      briefSummary:
+        "Starting from one static tabletop photograph of the frosted IDEO Glow Serum & Essence Mist duo, the storyboard locks ice textures, close-up application rhythm, and a calm daylight ending frame so motion feels cohesive rather than disconnected.",
+      stage01: {
+        label: "01 · ORIGINAL PRODUCT IMAGE",
+        heading: "Clean Studio Reference Packshot",
+        caption:
+          "Single sunlit travertine tabletop shot establishing bottle geometry, frosted peach-and-mint glass finishes, pump & dropper hardware, and minimalist IDEO label typography.",
+        image: "/assets/studio/product-to-video/01-pastel-product-source.webp",
+        alt: "Original 3:4 studio packshot of IDEO Glow Serum and Essence Mist frosted glass bottles on travertine",
+        aspect: "3 / 4",
+      },
+      stage02: {
+        label: "02 · CREATIVE STORYBOARD",
+        heading: "6-Beat Motion & Texture Blueprint",
+        caption:
+          "Tactile shot sequence mapping chilled ice immersion, macro serum glow, emulsion pump texture, and the final tabletop lock before a single frame of video renders.",
+        sheetImage: "/assets/studio/product-to-video/02-pastel-storyboard-sheet.webp",
+        sheetAlt:
+          "Six-panel creative storyboard planning frosted IDEO skincare launch ad shots from ice bowl reveal to hero tabletop packshot",
+        beats: [
+          {
+            shot: "01",
+            timing: "00:00–02:5s",
+            title: "Chilled Ice Reveal",
+            direction:
+              "Close-up of both frosted IDEO bottles nestled inside crystal ice cubes under soft morning rim light.",
+          },
+          {
+            shot: "02",
+            timing: "02:5–05:5s",
+            title: "Macro Dropper Glow",
+            direction:
+              "Glass pipette dispensing a clear serum droplet beside dewy natural skin texture.",
+          },
+          {
+            shot: "03",
+            timing: "05:5–08:5s",
+            title: "Texture Pump Emulsion",
+            direction:
+              "Clean palm application showcasing lightweight silky cream consistency from the mist bottle.",
+          },
+          {
+            shot: "04",
+            timing: "08:5–11:5s",
+            title: "Daylight Vanity Moment",
+            direction:
+              "Warm lifestyle transition as talent applies serum along the cheekbone in soft bedroom light.",
+          },
+          {
+            shot: "05",
+            timing: "11:5–13:5s",
+            title: "Shadowed Marble Rise",
+            direction:
+              "Low-angle architectural hero shot with sunlit shadows sweeping across travertine.",
+          },
+          {
+            shot: "06",
+            timing: "13:5–15:0s",
+            title: "End-Card Packshot Lock",
+            direction:
+              "Clean two-bottle hero lock matching the original studio proportions for clear CTA recall.",
+          },
+        ],
+      },
+      stage03: {
+        label: "03 · FINISHED VIDEO",
+        heading: "Playable 9:16 Launch Film",
+        caption:
+          "The completed vertical launch reel holding bottle proportions, label clarity, and airy pastel palette across transitions.",
+        videoSrc: "/assets/studio/ugc-videos/skincare-serum-duo.mp4",
+        poster: "/assets/studio/video-posters/ugc-04.webp",
+        specs: "9:16 Vertical Commercial · MP4 · Click to play with native audio",
+        relatedProjectId: "pastel-serum-duo",
+      },
+    },
+    {
+      id: "scroll-stopping-jewelry-drop",
+      code: "EXAMPLE B · FINE JEWELRY",
+      categoryTag: "Scroll-Stopping Jewelry Drop",
+      title: "18k Gold & Diamond Bracelet Stack",
+      subtitle:
+        "Precision metallic reflections and multi-piece clasp accuracy carried from a static velvet-pillow macro into a luxury wrist-stack drop spot.",
+      disclosure: "DESIGNMELA STUDIO PRODUCTION · 3-PIECE STACK CONTINUITY",
+      briefSummary:
+        "Fine jewelry ads fail the moment links warp or diamonds lose fire. This three-stage build locks the exact paperclip chain, oval bar diamond tennis bracelet, and smooth oval gold cuff before animating wrist try-ons and specular highlights.",
+      stage01: {
+        label: "01 · ORIGINAL PRODUCT IMAGE",
+        heading: "Hero Velvet Cushion Packshot",
+        caption:
+          "Macro 3:4 studio photograph locking the 3-piece yellow gold paperclip bracelet, bezel diamond tennis strand with center oval clasp, and sculpted high-polish bangle.",
+        image: "/assets/studio/product-to-video/01-jewelry-product-source.webp",
+        alt: "Original 3:4 macro photograph of 3-piece 18k yellow gold and diamond bracelet stack on cream velvet pillow",
+        aspect: "3 / 4",
+      },
+      stage02: {
+        label: "02 · CREATIVE STORYBOARD",
+        heading: "5-Shot Luxury Specular Sequence",
+        caption:
+          "Planned macro reveal progression moving from velvet presentation to clasp detail, controlled glint highlights, and worn wrist stack balance.",
+        sheetImage: "/assets/studio/product-to-video/02-jewelry-storyboard-sheet.webp",
+        sheetAlt:
+          "Five-panel creative storyboard sheet showing 18k gold bracelet stack progression from velvet reveal to clasped wrist showcase",
+        beats: [
+          {
+            shot: "01",
+            timing: "00:00–03:0s",
+            title: "Top-Down Cushion Reveal",
+            direction:
+              "Overhead daylight reveal as hands lift the cream velvet pillow with all three bracelets aligned.",
+          },
+          {
+            shot: "02",
+            timing: "03:0–06:5s",
+            title: "Clasp Lock Macro",
+            direction:
+              "Close-up fastening the oval gold bar clasp of the diamond tennis bracelet beside the smooth cuff.",
+          },
+          {
+            shot: "03",
+            timing: "06:5–09:5s",
+            title: "Specular Glint Catch",
+            direction:
+              "Diagonal sunlight grazing bevelled gold links and diamond prongs without warping metal geometry.",
+          },
+          {
+            shot: "04",
+            timing: "09:5–12:5s",
+            title: "Architectural Wrist Stack",
+            direction:
+              "Balanced side-profile profile showing all three pieces stacked cleanly against crisp daylight interior.",
+          },
+          {
+            shot: "05",
+            timing: "12:5–15:0s",
+            title: "Final Hero Bracelet Lock",
+            direction:
+              "Editorial mid-shot holding natural skin texture and luxury stack presence for the final drop callout.",
+          },
+        ],
+      },
+      stage03: {
+        label: "03 · FINISHED VIDEO",
+        heading: "Playable 9:16 Luxury Drop Spot",
+        caption:
+          "Finished vertical jewelry drop spot preserving specular gold reflections, clasp geometry, and smooth wrist try-on motion.",
+        videoSrc: "/assets/studio/ugc-videos/jewelry-bracelet-stack.mp4",
+        poster: "/assets/studio/product-to-video/03-jewelry-video-poster.webp",
+        specs: "9:16 Vertical Commercial · MP4 · Click to play with native audio",
+        relatedProjectId: "jewelry-bracelet-stack",
+      },
+    },
+  ] satisfies ProductToVideoCaseStudy[],
+  ugcSection: {
+    eyebrow: "WORKFLOW DIRECTION · CREATOR-FREE SCALING",
+    title: "UGC Without Traditional Creator Logistics",
+    description:
+      "Inspired by modern direct-to-consumer production workflows: convert existing product packshots and approved scripts into platform-native TikTok & Reels variations without waiting weeks for shipping boxes, talent scheduling, or reshoots.",
+    steps: [
+      {
+        step: "01",
+        label: "Lock Product Reference",
+        note: "Ingest clean front/side packaging assets so silhouette and typography stay faithful.",
+      },
+      {
+        step: "02",
+        label: "Direct Persona & Setting",
+        note: "Match real brand audiences across vanity morning light, studio bathrooms, or terrace cafés.",
+      },
+      {
+        step: "03",
+        label: "Storyboard Hook Pacing",
+        note: "Map 3-second scroll-stoppers, texture proofs, and CTA end-cards cleanly before rendering.",
+      },
+      {
+        step: "04",
+        label: "Ship Vertical Variations",
+        note: "Deliver 9:16 paid-social edits tested across hooks, environments, and product angles.",
+      },
+    ],
+    formats: [
+      {
+        id: "ugc-haircare",
+        tag: "HAIR RITUAL · CLIENT CAMPAIGN",
+        title: "Scalp Oil Routine Hook",
+        provenance: "Creator Format Demo · 9:16 Vertical",
+        videoSrc: "/assets/studio/ugc-videos/haircare-hair-oil.mp4",
+        poster: "/assets/studio/product-to-video/ugc-haircare-poster.webp",
+      },
+      {
+        id: "ugc-demo",
+        tag: "TEXTURE PROOF · STUDIO CONCEPT",
+        title: "Close-Up Serum Demo",
+        provenance: "Studio Skincare Spot · 9:16 Vertical",
+        videoSrc: "/assets/studio/ugc-videos/product-demo-serum.mp4",
+        poster: "/assets/studio/product-to-video/ugc-demo-poster.webp",
+      },
+      {
+        id: "ugc-fragrance",
+        tag: "FRAGRANCE MIST · CLIENT WORK",
+        title: "Evening Sillage Story",
+        provenance: "Fine Fragrance Reel · 9:16 Vertical",
+        videoSrc: "/assets/studio/ugc-videos/fragrance-perfume.mp4",
+        poster: "/assets/studio/product-to-video/ugc-fragrance-poster.webp",
+      },
+      {
+        id: "ugc-apparel",
+        tag: "FIT CHECK · APPAREL REEL",
+        title: "Daylight Silhouette Check",
+        provenance: "Fashion Social Ad · 9:16 Vertical",
+        videoSrc: "/assets/studio/ugc-videos/fashion-apparel-ugc.mp4",
+        poster: "/assets/studio/product-to-video/ugc-apparel-poster.webp",
+      },
+    ],
+    virtualPresenterCard: {
+      badge: "SYNTHETIC VIRTUAL CREATOR CONCEPT · AANYA",
+      title: "Need Consistent Recurring Talent Without Booking Schedules?",
+      summary:
+        "Pair any product launch with a dedicated brand ambassador like Aanya—maintaining identical facial geometry across static campaigns, storyboards, and conversational creator framing.",
+      image: "/assets/studio/virtual-models/05-aanya-ugc-frame.webp",
+      alt: "Synthetic virtual creator Aanya presenting SOLÈNE Serum in vertical 9:16 sunlit framing",
+      ctaLabel: "Inspect Virtual Character Ecosystem",
+      to: "/work/consistent-virtual-models" as const,
+    },
+  },
 };

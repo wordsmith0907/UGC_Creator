@@ -3,6 +3,7 @@ import { studioServices } from "../../data/projects";
 import { signatureExperiencesConfig } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { OptimizedImage } from "../../components/StudioMedia";
+import { ManagedVideo } from "../../components/ManagedVideo";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
@@ -74,10 +75,12 @@ function ServicesOverviewPage() {
 
               <div className="svc-overview-media">
                 {svc.media.video ? (
-                  <video
+                  <ManagedVideo
+                    videoId={`services-overview-${svc.id}`}
                     src={svc.media.video}
                     poster={svc.media.poster || svc.media.image}
                     controls
+                    muted={false}
                     playsInline
                     preload="none"
                     className="svc-overview-video"

@@ -74,9 +74,14 @@ function ProcessPage() {
             </p>
             <h2 className="page-cta-heading">Have a product packshot or launch brief ready?</h2>
           </div>
-          <Link to="/contact" className="btn-studio-primary">
-            Start a Project <span aria-hidden="true">→</span>
-          </Link>
+          <div className="hero-cta-group" style={{ marginBottom: 0 }}>
+            <Link to="/work/from-product-image-to-video" className="btn-studio-secondary">
+              Product Image → Storyboard → Video
+            </Link>
+            <Link to="/contact" className="btn-studio-primary">
+              Start a Project <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
     </StudioLayout>
