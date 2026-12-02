@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useRef, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { brandConfig, navigationLinks } from "../data/studio-config";
+import { brandConfig, navigationLinks, serviceNavDepartments } from "../data/studio-config";
 import { OptimizedImage } from "./StudioMedia";
 
 interface StudioLayoutProps {
@@ -12,10 +12,32 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
   const { pathname } = useLocation();
   const [isScrolled, setIsScrolled] = useState(!transparentHeroNav);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesMenuOpen, setServicesMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const servicesDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    setServicesMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!servicesMenuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (servicesDropdownRef.current && !servicesDropdownRef.current.contains(e.target as Node)) {
+        setServicesMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setServicesMenuOpen(false);
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [servicesMenuOpen]);
 
   useEffect(() => {
     if (!transparentHeroNav) {
@@ -68,6 +90,89 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
         <nav className="site-nav-links" aria-label="Primary Navigation">
           {navigationLinks.map((item) => {
             const isActive = isNavItemActive(item.to);
+            if (item.to === "/services") {
+              return (
+                <div
+                  key={item.to}
+                  ref={servicesDropdownRef}
+                  className={`site-nav-dropdown-wrap ${servicesMenuOpen ? "is-open" : ""}`}
+                >
+                  <div className="site-nav-dropdown-trigger-group">
+                    <Link
+                      to="/services"
+                      className={isActive ? "is-active" : undefined}
+                      aria-current={isActive ? "page" : undefined}
+                    >
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      className="site-nav-dropdown-chevron"
+                      aria-label="Toggle Services menu"
+                      aria-expanded={servicesMenuOpen}
+                      aria-haspopup="menu"
+                      onClick={() => setServicesMenuOpen((prev) => !prev)}
+                    >
+                      <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+                        <path
+                          d="M1 1L5 5L9 1"
+                          stroke="currentColor"
+                          strokeWidth="1.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div
+                    className={`site-nav-mega-dropdown ${servicesMenuOpen ? "is-visible" : ""}`}
+                    role="menu"
+                    aria-label="Services by department"
+                  >
+                    <div className="site-nav-mega-grid">
+                      {serviceNavDepartments.map((dept) => (
+                        <div key={dept.id} className="site-nav-dept-col">
+                          <Link
+                            to={dept.to as "/services"}
+                            className="site-nav-dept-heading"
+                            onClick={() => setServicesMenuOpen(false)}
+                          >
+                            {dept.label} →
+                          </Link>
+                          <div className="site-nav-dept-links">
+                            {dept.links.map((sub) =>
+                              sub.searchCategory ? (
+                                <Link
+                                  key={sub.label}
+                                  to="/work"
+                                  search={{ category: sub.searchCategory }}
+                                  className="site-nav-dept-item"
+                                  role="menuitem"
+                                  onClick={() => setServicesMenuOpen(false)}
+                                >
+                                  {sub.label}
+                                </Link>
+                              ) : (
+                                <Link
+                                  key={sub.label}
+                                  to={sub.to as "/services"}
+                                  className="site-nav-dept-item"
+                                  role="menuitem"
+                                  onClick={() => setServicesMenuOpen(false)}
+                                >
+                                  {sub.label}
+                                </Link>
+                              ),
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            }
             return (
               <Link
                 key={item.to}
@@ -113,6 +218,69 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
           <div className="mobile-drawer-links">
             {navigationLinks.map((item) => {
               const isActive = isNavItemActive(item.to);
+              if (item.to === "/services") {
+                return (
+                  <div key={item.to} className="mobile-drawer-services-block">
+                    <div className="mobile-drawer-service-row">
+                      <Link
+                        to="/services"
+                        className={isActive ? "is-active" : undefined}
+                        tabIndex={mobileMenuOpen ? 0 : -1}
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        className="mobile-drawer-expand-btn"
+                        aria-expanded={mobileServicesOpen}
+                        aria-label="Expand service categories"
+                        tabIndex={mobileMenuOpen ? 0 : -1}
+                        onClick={() => setMobileServicesOpen((prev) => !prev)}
+                      >
+                        {mobileServicesOpen ? "−" : "+"}
+                      </button>
+                    </div>
+                    {mobileServicesOpen && (
+                      <div className="mobile-drawer-subgroups">
+                        {serviceNavDepartments.map((dept) => (
+                          <div key={dept.id} className="mobile-drawer-subgroup">
+                            <Link
+                              to={dept.to as "/services"}
+                              className="mobile-drawer-dept-label"
+                              onClick={() => setMobileMenuOpen(false)}
+                            >
+                              {dept.label}
+                            </Link>
+                            {dept.links.map((sub) =>
+                              sub.searchCategory ? (
+                                <Link
+                                  key={sub.label}
+                                  to="/work"
+                                  search={{ category: sub.searchCategory }}
+                                  className="mobile-drawer-sublink"
+                                  onClick={() => setMobileMenuOpen(false)}
+                                >
+                                  {sub.label}
+                                </Link>
+                              ) : (
+                                <Link
+                                  key={sub.label}
+                                  to={sub.to as "/services"}
+                                  className="mobile-drawer-sublink"
+                                  onClick={() => setMobileMenuOpen(false)}
+                                >
+                                  {sub.label}
+                                </Link>
+                              ),
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
               return (
                 <Link
                   key={item.to}
@@ -170,16 +338,16 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
           </div>
 
           <div className="footer-nav-col">
-            <p className="footer-col-title">EXPERIENCES</p>
-            <nav className="footer-nav-links" aria-label="Signature Experiences">
-              <Link to="/work/consistent-virtual-models">Consistent Virtual Models</Link>
-              <Link to="/work/one-product-multiple-concepts">One Product, Multiple Concepts</Link>
-              <Link to="/work/inside-the-creative-process">Inside the Creative Process</Link>
-              <Link to="/work/from-brief-to-final-film">From Brief to Final Film</Link>
-              <Link to="/services/visual-production">AI Visual Production</Link>
-              <Link to="/services/video-production">AI Video Production</Link>
-              <Link to="/services/social-content">Social Media &amp; Content</Link>
+            <p className="footer-col-title">SERVICES &amp; FORMATS</p>
+            <nav className="footer-nav-links" aria-label="Services and Formats">
+              <Link to="/services/tiktok-ai-ugc">TikTok AI UGC</Link>
+              <Link to="/services/instagram-reels-ugc">Instagram Reels</Link>
+              <Link to="/services/ai-product-video-ads">AI Product Video Ads</Link>
+              <Link to="/services/virtual-influencer-content">Virtual Influencer Content</Link>
+              <Link to="/services/ai-product-photography">AI Product Photography</Link>
               <Link to="/services/carousel-design">Carousel Design</Link>
+              <Link to="/work/consistent-virtual-models">Virtual Model Ecosystem</Link>
+              <Link to="/work/one-product-multiple-concepts">One Product, Multiple Concepts</Link>
             </nav>
           </div>
 

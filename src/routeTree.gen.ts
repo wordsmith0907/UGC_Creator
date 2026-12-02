@@ -16,9 +16,14 @@ import { Route as CreativeCapabilitiesRouteImport } from './routes/creative-capa
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
+import { Route as ServicesAiProductPhotographyRouteImport } from './routes/services/ai-product-photography'
+import { Route as ServicesAiProductVideoAdsRouteImport } from './routes/services/ai-product-video-ads'
 import { Route as ServicesCarouselDesignRouteImport } from './routes/services/carousel-design'
+import { Route as ServicesInstagramReelsUgcRouteImport } from './routes/services/instagram-reels-ugc'
 import { Route as ServicesSocialContentRouteImport } from './routes/services/social-content'
+import { Route as ServicesTiktokAiUgcRouteImport } from './routes/services/tiktok-ai-ugc'
 import { Route as ServicesVideoProductionRouteImport } from './routes/services/video-production'
+import { Route as ServicesVirtualInfluencerContentRouteImport } from './routes/services/virtual-influencer-content'
 import { Route as ServicesVisualProductionRouteImport } from './routes/services/visual-production'
 import { Route as WorkIndexRouteImport } from './routes/work/index'
 import { Route as WorkProjectIdRouteImport } from './routes/work/$projectId'
@@ -62,14 +67,37 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
   path: '/services/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesAiProductPhotographyRoute =
+  ServicesAiProductPhotographyRouteImport.update({
+    id: '/services/ai-product-photography',
+    path: '/services/ai-product-photography',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesAiProductVideoAdsRoute =
+  ServicesAiProductVideoAdsRouteImport.update({
+    id: '/services/ai-product-video-ads',
+    path: '/services/ai-product-video-ads',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesCarouselDesignRoute = ServicesCarouselDesignRouteImport.update({
   id: '/services/carousel-design',
   path: '/services/carousel-design',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesInstagramReelsUgcRoute =
+  ServicesInstagramReelsUgcRouteImport.update({
+    id: '/services/instagram-reels-ugc',
+    path: '/services/instagram-reels-ugc',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesSocialContentRoute = ServicesSocialContentRouteImport.update({
   id: '/services/social-content',
   path: '/services/social-content',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesTiktokAiUgcRoute = ServicesTiktokAiUgcRouteImport.update({
+  id: '/services/tiktok-ai-ugc',
+  path: '/services/tiktok-ai-ugc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesVideoProductionRoute = ServicesVideoProductionRouteImport.update({
@@ -77,6 +105,12 @@ const ServicesVideoProductionRoute = ServicesVideoProductionRouteImport.update({
   path: '/services/video-production',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesVirtualInfluencerContentRoute =
+  ServicesVirtualInfluencerContentRouteImport.update({
+    id: '/services/virtual-influencer-content',
+    path: '/services/virtual-influencer-content',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesVisualProductionRoute =
   ServicesVisualProductionRouteImport.update({
     id: '/services/visual-production',
@@ -125,9 +159,14 @@ export interface FileRoutesByFullPath {
   '/creative-capabilities': typeof CreativeCapabilitiesRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/services/ai-product-photography': typeof ServicesAiProductPhotographyRoute
+  '/services/ai-product-video-ads': typeof ServicesAiProductVideoAdsRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
+  '/services/instagram-reels-ugc': typeof ServicesInstagramReelsUgcRoute
   '/services/social-content': typeof ServicesSocialContentRoute
+  '/services/tiktok-ai-ugc': typeof ServicesTiktokAiUgcRoute
   '/services/video-production': typeof ServicesVideoProductionRoute
+  '/services/virtual-influencer-content': typeof ServicesVirtualInfluencerContentRoute
   '/services/visual-production': typeof ServicesVisualProductionRoute
   '/work/$projectId': typeof WorkProjectIdRoute
   '/work/consistent-virtual-models': typeof WorkConsistentVirtualModelsRoute
@@ -144,9 +183,14 @@ export interface FileRoutesByTo {
   '/creative-capabilities': typeof CreativeCapabilitiesRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/services/ai-product-photography': typeof ServicesAiProductPhotographyRoute
+  '/services/ai-product-video-ads': typeof ServicesAiProductVideoAdsRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
+  '/services/instagram-reels-ugc': typeof ServicesInstagramReelsUgcRoute
   '/services/social-content': typeof ServicesSocialContentRoute
+  '/services/tiktok-ai-ugc': typeof ServicesTiktokAiUgcRoute
   '/services/video-production': typeof ServicesVideoProductionRoute
+  '/services/virtual-influencer-content': typeof ServicesVirtualInfluencerContentRoute
   '/services/visual-production': typeof ServicesVisualProductionRoute
   '/work/$projectId': typeof WorkProjectIdRoute
   '/work/consistent-virtual-models': typeof WorkConsistentVirtualModelsRoute
@@ -164,9 +208,14 @@ export interface FileRoutesById {
   '/creative-capabilities': typeof CreativeCapabilitiesRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/services/ai-product-photography': typeof ServicesAiProductPhotographyRoute
+  '/services/ai-product-video-ads': typeof ServicesAiProductVideoAdsRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
+  '/services/instagram-reels-ugc': typeof ServicesInstagramReelsUgcRoute
   '/services/social-content': typeof ServicesSocialContentRoute
+  '/services/tiktok-ai-ugc': typeof ServicesTiktokAiUgcRoute
   '/services/video-production': typeof ServicesVideoProductionRoute
+  '/services/virtual-influencer-content': typeof ServicesVirtualInfluencerContentRoute
   '/services/visual-production': typeof ServicesVisualProductionRoute
   '/work/$projectId': typeof WorkProjectIdRoute
   '/work/consistent-virtual-models': typeof WorkConsistentVirtualModelsRoute
@@ -185,9 +234,14 @@ export interface FileRouteTypes {
     | '/creative-capabilities'
     | '/privacy'
     | '/process'
+    | '/services/ai-product-photography'
+    | '/services/ai-product-video-ads'
     | '/services/carousel-design'
+    | '/services/instagram-reels-ugc'
     | '/services/social-content'
+    | '/services/tiktok-ai-ugc'
     | '/services/video-production'
+    | '/services/virtual-influencer-content'
     | '/services/visual-production'
     | '/work/$projectId'
     | '/work/consistent-virtual-models'
@@ -204,9 +258,14 @@ export interface FileRouteTypes {
     | '/creative-capabilities'
     | '/privacy'
     | '/process'
+    | '/services/ai-product-photography'
+    | '/services/ai-product-video-ads'
     | '/services/carousel-design'
+    | '/services/instagram-reels-ugc'
     | '/services/social-content'
+    | '/services/tiktok-ai-ugc'
     | '/services/video-production'
+    | '/services/virtual-influencer-content'
     | '/services/visual-production'
     | '/work/$projectId'
     | '/work/consistent-virtual-models'
@@ -223,9 +282,14 @@ export interface FileRouteTypes {
     | '/creative-capabilities'
     | '/privacy'
     | '/process'
+    | '/services/ai-product-photography'
+    | '/services/ai-product-video-ads'
     | '/services/carousel-design'
+    | '/services/instagram-reels-ugc'
     | '/services/social-content'
+    | '/services/tiktok-ai-ugc'
     | '/services/video-production'
+    | '/services/virtual-influencer-content'
     | '/services/visual-production'
     | '/work/$projectId'
     | '/work/consistent-virtual-models'
@@ -243,9 +307,14 @@ export interface RootRouteChildren {
   CreativeCapabilitiesRoute: typeof CreativeCapabilitiesRoute
   PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
+  ServicesAiProductPhotographyRoute: typeof ServicesAiProductPhotographyRoute
+  ServicesAiProductVideoAdsRoute: typeof ServicesAiProductVideoAdsRoute
   ServicesCarouselDesignRoute: typeof ServicesCarouselDesignRoute
+  ServicesInstagramReelsUgcRoute: typeof ServicesInstagramReelsUgcRoute
   ServicesSocialContentRoute: typeof ServicesSocialContentRoute
+  ServicesTiktokAiUgcRoute: typeof ServicesTiktokAiUgcRoute
   ServicesVideoProductionRoute: typeof ServicesVideoProductionRoute
+  ServicesVirtualInfluencerContentRoute: typeof ServicesVirtualInfluencerContentRoute
   ServicesVisualProductionRoute: typeof ServicesVisualProductionRoute
   WorkProjectIdRoute: typeof WorkProjectIdRoute
   WorkConsistentVirtualModelsRoute: typeof WorkConsistentVirtualModelsRoute
@@ -307,11 +376,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/ai-product-photography': {
+      id: '/services/ai-product-photography'
+      path: '/services/ai-product-photography'
+      fullPath: '/services/ai-product-photography'
+      preLoaderRoute: typeof ServicesAiProductPhotographyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/ai-product-video-ads': {
+      id: '/services/ai-product-video-ads'
+      path: '/services/ai-product-video-ads'
+      fullPath: '/services/ai-product-video-ads'
+      preLoaderRoute: typeof ServicesAiProductVideoAdsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/carousel-design': {
       id: '/services/carousel-design'
       path: '/services/carousel-design'
       fullPath: '/services/carousel-design'
       preLoaderRoute: typeof ServicesCarouselDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/instagram-reels-ugc': {
+      id: '/services/instagram-reels-ugc'
+      path: '/services/instagram-reels-ugc'
+      fullPath: '/services/instagram-reels-ugc'
+      preLoaderRoute: typeof ServicesInstagramReelsUgcRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/social-content': {
@@ -321,11 +411,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSocialContentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/tiktok-ai-ugc': {
+      id: '/services/tiktok-ai-ugc'
+      path: '/services/tiktok-ai-ugc'
+      fullPath: '/services/tiktok-ai-ugc'
+      preLoaderRoute: typeof ServicesTiktokAiUgcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/video-production': {
       id: '/services/video-production'
       path: '/services/video-production'
       fullPath: '/services/video-production'
       preLoaderRoute: typeof ServicesVideoProductionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/virtual-influencer-content': {
+      id: '/services/virtual-influencer-content'
+      path: '/services/virtual-influencer-content'
+      fullPath: '/services/virtual-influencer-content'
+      preLoaderRoute: typeof ServicesVirtualInfluencerContentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/visual-production': {
@@ -387,9 +491,14 @@ const rootRouteChildren: RootRouteChildren = {
   CreativeCapabilitiesRoute: CreativeCapabilitiesRoute,
   PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
+  ServicesAiProductPhotographyRoute: ServicesAiProductPhotographyRoute,
+  ServicesAiProductVideoAdsRoute: ServicesAiProductVideoAdsRoute,
   ServicesCarouselDesignRoute: ServicesCarouselDesignRoute,
+  ServicesInstagramReelsUgcRoute: ServicesInstagramReelsUgcRoute,
   ServicesSocialContentRoute: ServicesSocialContentRoute,
+  ServicesTiktokAiUgcRoute: ServicesTiktokAiUgcRoute,
   ServicesVideoProductionRoute: ServicesVideoProductionRoute,
+  ServicesVirtualInfluencerContentRoute: ServicesVirtualInfluencerContentRoute,
   ServicesVisualProductionRoute: ServicesVisualProductionRoute,
   WorkProjectIdRoute: WorkProjectIdRoute,
   WorkConsistentVirtualModelsRoute: WorkConsistentVirtualModelsRoute,

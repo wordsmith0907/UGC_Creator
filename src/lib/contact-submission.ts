@@ -23,10 +23,12 @@ export interface ContactFormData {
   name: string;
   email: string;
   brand: string;
+  country: string;
   service: string;
   message: string;
   website?: string;
   budget?: string;
+  preferredMethod?: string;
   timeline?: string;
   referenceLinks?: string;
 }
@@ -35,6 +37,7 @@ export interface FormErrors {
   name?: string;
   email?: string;
   brand?: string;
+  country?: string;
   service?: string;
   message?: string;
 }
@@ -75,9 +78,14 @@ export function validateContactForm(data: ContactFormData): FormErrors {
 
   const trimmedBrand = data.brand.trim();
   if (!trimmedBrand) {
-    errors.brand = "Please enter your brand or company name.";
+    errors.brand = "Please enter your business or brand name.";
   } else if (trimmedBrand.length > 120) {
     errors.brand = "Brand or company name must be under 120 characters.";
+  }
+
+  const trimmedCountry = data.country.trim();
+  if (!trimmedCountry) {
+    errors.country = "Please select or enter your country.";
   }
 
   const trimmedService = data.service.trim();
@@ -158,10 +166,12 @@ export async function submitContactForm(data: ContactFormData): Promise<Submissi
         name: data.name.trim(),
         email: data.email.trim(),
         brand: data.brand.trim(),
+        country: data.country.trim(),
         service: data.service.trim(),
         message: data.message.trim(),
         website: data.website?.trim() || "",
         budget: data.budget?.trim() || "",
+        preferredMethod: data.preferredMethod?.trim() || "Email",
         timeline: data.timeline?.trim() || "",
         referenceLinks: data.referenceLinks?.trim() || "",
         to: brandConfig.contactEmail,

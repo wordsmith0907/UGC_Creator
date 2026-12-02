@@ -30,9 +30,11 @@ export const Route = createFileRoute("/")({
           "Designmela Studio creates AI-powered product visuals, engaging videos and distinctive social media content for modern brands.",
       },
       { property: "og:image", content: brandConfig.ogImagePlaceholder },
+      { property: "og:url", content: `${brandConfig.studioDomain}/` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${brandConfig.studioDomain}/` }],
   }),
   component: HomePage,
 });

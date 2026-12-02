@@ -22,10 +22,12 @@ const initialFormState: ContactFormData = {
   name: "",
   email: "",
   brand: "",
+  country: "",
   service: "",
   message: "",
   website: "",
   budget: "",
+  preferredMethod: "Email",
   timeline: "",
   referenceLinks: "",
 };
@@ -492,12 +494,12 @@ export function EditorialContact({
                 )}
               </div>
 
-              {/* Brand / Company * */}
+              {/* Business / Brand * */}
               <div
                 className={`enquiry-field ${errors.brand ? "has-error" : ""}`}
                 style={{ "--field-i": 2 } as React.CSSProperties}
               >
-                <label htmlFor="contact-brand">BRAND / COMPANY *</label>
+                <label htmlFor="contact-brand">BUSINESS / BRAND NAME *</label>
                 <input
                   id="contact-brand"
                   name="brand"
@@ -521,10 +523,44 @@ export function EditorialContact({
                 )}
               </div>
 
+              {/* Country * (does not assume visitor is in India) */}
+              <div
+                className={`enquiry-field ${errors.country ? "has-error" : ""}`}
+                style={{ "--field-i": 3 } as React.CSSProperties}
+              >
+                <label htmlFor="contact-country">COUNTRY / MARKET *</label>
+                <select
+                  id="contact-country"
+                  name="country"
+                  required
+                  disabled={state === "submitting" || isClosing}
+                  value={formData.country}
+                  onChange={(e) => {
+                    setFormData((p) => ({ ...p, country: e.target.value }));
+                    clearFieldError("country");
+                  }}
+                  tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                  aria-invalid={errors.country ? "true" : undefined}
+                  aria-describedby={errors.country ? "error-country" : undefined}
+                >
+                  <option value="">Select your country</option>
+                  {contactConfig.countryOptions.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+                {errors.country && (
+                  <span className="enquiry-error" id="error-country">
+                    {errors.country}
+                  </span>
+                )}
+              </div>
+
               {/* Service Required * */}
               <div
                 className={`enquiry-field ${errors.service ? "has-error" : ""}`}
-                style={{ "--field-i": 3 } as React.CSSProperties}
+                style={{ "--field-i": 4 } as React.CSSProperties}
               >
                 <label htmlFor="contact-service">SERVICE REQUIRED *</label>
                 <select
@@ -553,6 +589,60 @@ export function EditorialContact({
                     {errors.service}
                   </span>
                 )}
+              </div>
+
+              {/* Preferred Communication Method */}
+              <div className="enquiry-field" style={{ "--field-i": 4 } as React.CSSProperties}>
+                <label htmlFor="contact-comm">PREFERRED COMMUNICATION</label>
+                <select
+                  id="contact-comm"
+                  name="preferredMethod"
+                  disabled={state === "submitting" || isClosing}
+                  value={formData.preferredMethod || "Email"}
+                  onChange={(e) => setFormData((p) => ({ ...p, preferredMethod: e.target.value }))}
+                  tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                >
+                  {contactConfig.communicationOptions.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Website or social profile */}
+              <div className="enquiry-field" style={{ "--field-i": 5 } as React.CSSProperties}>
+                <label htmlFor="contact-website">WEBSITE OR SOCIAL PROFILE</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  disabled={state === "submitting" || isClosing}
+                  placeholder="https://brand.com or @handle"
+                  value={formData.website}
+                  onChange={(e) => setFormData((p) => ({ ...p, website: e.target.value }))}
+                  tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                />
+              </div>
+
+              {/* Approximate budget (optional international ranges + custom quote) */}
+              <div className="enquiry-field" style={{ "--field-i": 5 } as React.CSSProperties}>
+                <label htmlFor="contact-budget">APPROXIMATE BUDGET</label>
+                <select
+                  id="contact-budget"
+                  name="budget"
+                  disabled={state === "submitting" || isClosing}
+                  value={formData.budget}
+                  onChange={(e) => setFormData((p) => ({ ...p, budget: e.target.value }))}
+                  tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                >
+                  <option value="">Discuss budget via brief</option>
+                  {contactConfig.budgetOptions.map((b) => (
+                    <option key={b} value={b}>
+                      {b}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               {/* Project Description * */}
@@ -598,53 +688,23 @@ export function EditorialContact({
                 >
                   <span>
                     {showOptional
-                      ? "Hide optional brief details"
-                      : "+ Add website, budget, timeline or reference links (optional)"}
+                      ? "Hide optional timeline & reference links"
+                      : "+ Add target timeline or moodboard links (optional)"}
                   </span>
                 </button>
               </div>
 
               {showOptional && (
                 <>
-                  {/* Website / Social link */}
-                  <div className="enquiry-field" style={{ "--field-i": 6 } as React.CSSProperties}>
-                    <label htmlFor="contact-website">WEBSITE / SOCIAL LINK</label>
-                    <input
-                      id="contact-website"
-                      name="website"
-                      type="url"
-                      disabled={state === "submitting" || isClosing}
-                      placeholder="https://yourbrand.com or @handle"
-                      value={formData.website}
-                      onChange={(e) => setFormData((p) => ({ ...p, website: e.target.value }))}
-                      tabIndex={isFormVisible && !isClosing ? 0 : -1}
-                    />
-                  </div>
-
-                  {/* Estimated budget */}
-                  <div className="enquiry-field" style={{ "--field-i": 6 } as React.CSSProperties}>
-                    <label htmlFor="contact-budget">ESTIMATED BUDGET</label>
-                    <input
-                      id="contact-budget"
-                      name="budget"
-                      type="text"
-                      disabled={state === "submitting" || isClosing}
-                      placeholder="Optional budget range"
-                      value={formData.budget}
-                      onChange={(e) => setFormData((p) => ({ ...p, budget: e.target.value }))}
-                      tabIndex={isFormVisible && !isClosing ? 0 : -1}
-                    />
-                  </div>
-
                   {/* Project timeline */}
                   <div className="enquiry-field" style={{ "--field-i": 7 } as React.CSSProperties}>
-                    <label htmlFor="contact-timeline">PROJECT TIMELINE</label>
+                    <label htmlFor="contact-timeline">TARGET TIMELINE</label>
                     <input
                       id="contact-timeline"
                       name="timeline"
                       type="text"
                       disabled={state === "submitting" || isClosing}
-                      placeholder="e.g., 2–3 weeks, launch date"
+                      placeholder="e.g., launch window or flexible"
                       value={formData.timeline}
                       onChange={(e) =>
                         setFormData((p) => ({
@@ -678,7 +738,7 @@ export function EditorialContact({
                 </>
               )}
 
-              {/* Submit button & note */}
+              {/* Submit button & international pricing clarity */}
               <div className="enquiry-submit-row" style={{ "--field-i": 8 } as React.CSSProperties}>
                 <button
                   type="submit"
@@ -689,7 +749,8 @@ export function EditorialContact({
                   {state === "submitting" ? "SENDING BRIEF..." : "START A PROJECT"}
                 </button>
                 <p className="enquiry-footer-note">
-                  We reply personally with thoughtful next steps for your brand.
+                  India-based creative production working globally. Custom international project
+                  quotes are scoped personally via email or WhatsApp (+91 9599320907).
                 </p>
               </div>
             </form>

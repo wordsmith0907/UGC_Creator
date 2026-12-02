@@ -1,19 +1,29 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useRef, type PointerEvent } from "react";
+import { useState, useRef, useEffect, type PointerEvent } from "react";
 import { socialAndCarouselProjects } from "../../data/projects";
+import { brandConfig } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { OptimizedImage } from "../../components/StudioMedia";
 
 export const Route = createFileRoute("/services/carousel-design")({
   head: () => ({
     meta: [
-      { title: "Carousel Design Service | Designmela Studio" },
+      { title: "Carousel Design Services for Social Brands | Designmela Studio" },
       {
         name: "description",
         content:
-          "Strategic multi-slide carousel design for modern brands—built around strong opening hooks, cohesive typography, custom AI imagery and purposeful closing slides.",
+          "Bespoke multi-slide carousel design services crafted in India for international brands—built around clear opening hooks, custom AI visual art direction, and cohesive slide storytelling.",
       },
+      { property: "og:title", content: "Carousel Design Services | Designmela Studio" },
+      {
+        property: "og:description",
+        content:
+          "Strategic 5-to-7 slide visual storytelling decks built to hold attention from opening cover hook through closing call to action.",
+      },
+      { property: "og:url", content: `${brandConfig.studioDomain}/services/carousel-design` },
+      { property: "og:image", content: brandConfig.ogImagePlaceholder },
     ],
+    links: [{ rel: "canonical", href: `${brandConfig.studioDomain}/services/carousel-design` }],
   }),
   component: CarouselDesignPage,
 });
@@ -60,6 +70,30 @@ const carouselProcessSteps = [
 ] as const;
 
 function CarouselDesignPage() {
+  useEffect(() => {
+    const scriptId = "studio-service-jsonld";
+    let el = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (!el) {
+      el = document.createElement("script");
+      el.id = scriptId;
+      el.type = "application/ld+json";
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Carousel Design Services",
+      serviceType: "Social Media Carousel Design",
+      url: `${brandConfig.studioDomain}/services/carousel-design`,
+      provider: {
+        "@type": "ProfessionalService",
+        name: brandConfig.fullName,
+        address: { "@type": "PostalAddress", addressCountry: "IN" },
+      },
+    });
+    return () => document.getElementById(scriptId)?.remove();
+  }, []);
+
   const carouselProjects = socialAndCarouselProjects.filter((p) => p.contentKind === "carousel");
   const [selectedDeckIdx, setSelectedDeckIdx] = useState(0);
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);

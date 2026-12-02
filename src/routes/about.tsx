@@ -1,18 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { aboutConfig, comingSoonConfig } from "../data/studio-config";
+import { aboutConfig, brandConfig, comingSoonConfig } from "../data/studio-config";
 import { StudioLayout } from "../components/StudioLayout";
 import { OptimizedImage } from "../components/StudioMedia";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About | Designmela Studio" },
+      { title: "About | Designmela Studio — India-Based AI Creative Production" },
       {
         name: "description",
         content:
-          "Technology creates possibilities. Creative direction makes the difference. Meet Designmela Studio.",
+          "India-based creative production studio working with brands worldwide. Learn how Designmela Studio pairs creative direction with AI visuals, video ads and virtual models.",
       },
+      { property: "og:title", content: "About | Designmela Studio" },
+      { property: "og:url", content: `${brandConfig.studioDomain}/about` },
     ],
+    links: [{ rel: "canonical", href: `${brandConfig.studioDomain}/about` }],
   }),
   component: AboutPage,
 });
@@ -28,8 +31,8 @@ function AboutPage() {
           </p>
           <h1 className="page-hero-title">{aboutConfig.heading}</h1>
           <p className="page-hero-lead">
-            An AI-powered creative production studio built on thoughtful visual direction,
-            disciplined brand consistency and purposeful execution.
+            {aboutConfig.internationalPositioning} Built on thoughtful visual direction, disciplined
+            brand consistency and purposeful AI-assisted creative execution.
           </p>
         </div>
       </main>

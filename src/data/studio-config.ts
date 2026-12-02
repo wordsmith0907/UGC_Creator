@@ -40,6 +40,55 @@ export const navigationLinks = [
   { label: "About", to: "/about" as const },
 ] as const;
 
+export interface ServiceNavDepartment {
+  id: string;
+  label: string;
+  to: string;
+  links: { label: string; to: string; searchCategory?: string }[];
+}
+
+export const serviceNavDepartments: ServiceNavDepartment[] = [
+  {
+    id: "visual-production",
+    label: "Visual Production",
+    to: "/services/visual-production",
+    links: [
+      { label: "AI Product Photography", to: "/services/ai-product-photography" },
+      { label: "Consistent Virtual Models", to: "/work/consistent-virtual-models" },
+      {
+        label: "Concept-Driven Advertising",
+        to: "/work",
+        searchCategory: "Campaign Concepts",
+      },
+    ],
+  },
+  {
+    id: "video-production",
+    label: "Video Production",
+    to: "/services/video-production",
+    links: [
+      { label: "TikTok AI UGC", to: "/services/tiktok-ai-ugc" },
+      { label: "Instagram Reels", to: "/services/instagram-reels-ugc" },
+      { label: "AI Product Video Ads", to: "/services/ai-product-video-ads" },
+      { label: "Virtual Influencer Content", to: "/services/virtual-influencer-content" },
+    ],
+  },
+  {
+    id: "social-content",
+    label: "Social Media & Content",
+    to: "/services/social-content",
+    links: [
+      {
+        label: "Social Media Posts",
+        to: "/work",
+        searchCategory: "Social Content",
+      },
+      { label: "Carousel Design", to: "/services/carousel-design" },
+      { label: "Campaign Content", to: "/services/social-content" },
+    ],
+  },
+];
+
 export type RingPanel =
   { type: "image"; src: string } | { type: "video"; src: string; poster?: string };
 
@@ -353,12 +402,13 @@ export const comingSoonConfig = {
 };
 
 export const aboutConfig = {
-  eyebrow: "BEHIND THE CREATION",
+  eyebrow: "BEHIND THE CREATION · INDIA-BASED GLOBAL STUDIO",
   heading: "Technology creates possibilities. Creative direction makes the difference.",
+  internationalPositioning: "India-based creative production. Working with brands worldwide.",
   paragraphs: [
-    "At Designmela Studio, we combine creative thinking, visual design and AI-powered production to help brands explore new ways of presenting their products.",
-    "From product imagery and creator-style videos to social media content, our approach focuses on thoughtful concepts, visual consistency and purposeful execution.",
-    "We believe the technology matters, but the creative thinking behind every result matters even more.",
+    "At Designmela Studio, we combine creative thinking, visual design and AI-powered production from our studio base in India to help modern brands across the US, UK, Canada, Australia, UAE and globally present their products distinctively.",
+    "From AI product imagery, virtual character systems and creator-style vertical videos to specialised carousel storytelling, our focus remains thoughtful creative direction, visual consistency and purposeful execution—never generic automation.",
+    "Whether you are scoping a single launch campaign or recurring creative deliverables, international briefs and custom project quotes are discussed directly during the enquiry process.",
   ],
   ctaLabel: "Explore Our Work",
   ctaHref: "/work",
@@ -397,23 +447,48 @@ export const aboutConfig = {
 };
 
 export const contactConfig = {
-  collapsedEyebrow: "PROJECT ENQUIRY",
+  collapsedEyebrow: "PROJECT ENQUIRY · GLOBAL REMOTE COLLABORATION",
   collapsedHeading: "Have something in mind?",
   collapsedSubtext:
-    "Tell us about your brand, product or creative idea. Let's explore what we can create together.",
+    "India-based creative production. Working with brands worldwide across visual campaigns, AI UGC video and social storytelling.",
   ctaLabel: "START A PROJECT",
-  expandedEyebrow: "START A PROJECT",
+  expandedEyebrow: "START A PROJECT · WORLDWIDE ENQUIRIES",
   expandedHeading: "Let's shape your next visual story.",
   expandedSubtext:
-    "Share a few details about your brand, product and creative direction—or connect with us directly on WhatsApp, phone, or email.",
+    "India-based creative production, collaborating remotely with brands across the US, UK, Canada, Australia, UAE and beyond. Custom international project quotes are tailored per brief via email or WhatsApp (+91 9599320907).",
   serviceOptions: [
+    "TikTok AI UGC Videos",
+    "Instagram Reels UGC",
+    "AI Product Video Ads",
+    "Virtual Influencer Content",
+    "AI Product Photography",
+    "Carousel Design",
+    "One Product, Multiple Concepts",
     "AI Visual Production",
     "AI Video Production",
     "Social Media & Content",
-    "Carousel Design",
-    "One Product, Multiple Concepts",
     "Something Else",
   ] as const,
+  countryOptions: [
+    "United States",
+    "United Kingdom",
+    "Canada",
+    "Australia",
+    "United Arab Emirates",
+    "India",
+    "Singapore",
+    "Germany / Europe",
+    "Other",
+  ] as const,
+  budgetOptions: [
+    "Exploring / Not sure yet",
+    "Under $500 (Single Sprint / Test Concept)",
+    "$500 – $1,500 (Focused Campaign Pack)",
+    "$1,500 – $3,500 (Multi-Format Production)",
+    "$3,500+ (Ongoing Creative Ecosystem)",
+    "Discuss Custom International Quote",
+  ] as const,
+  communicationOptions: ["Email", "WhatsApp (+91 9599320907)", "Intro Video Call"] as const,
 };
 
 // =============================================================================

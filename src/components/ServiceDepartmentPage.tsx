@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, useCallback } from "react";
 import type { StudioServiceGroup, StudioProject } from "../data/projects";
+import { serviceNavDepartments } from "../data/studio-config";
 import { StudioLayout } from "./StudioLayout";
 import { PortfolioCard } from "./PortfolioCard";
 import { ProjectLightbox } from "./ProjectLightbox";
@@ -84,6 +85,40 @@ export function ServiceDepartmentPage({
                 <li key={del}>{del}</li>
               ))}
             </ul>
+
+            {(() => {
+              const deptNav = serviceNavDepartments.find((d) => d.to === service.to);
+              if (!deptNav) return null;
+              return (
+                <div className="svc-dept-format-links">
+                  <h2 className="svc-detail-subheading" style={{ marginTop: "32px" }}>
+                    Specialised Service Pages
+                  </h2>
+                  <div className="svc-format-pills">
+                    {deptNav.links.map((sub) =>
+                      sub.searchCategory ? (
+                        <Link
+                          key={sub.label}
+                          to="/work"
+                          search={{ category: sub.searchCategory }}
+                          className="svc-format-pill-link"
+                        >
+                          {sub.label} →
+                        </Link>
+                      ) : (
+                        <Link
+                          key={sub.label}
+                          to={sub.to as "/services"}
+                          className="svc-format-pill-link"
+                        >
+                          {sub.label} →
+                        </Link>
+                      ),
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
 
             {service.note && <p className="svc-scope-note-light">{service.note}</p>}
           </div>
