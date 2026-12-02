@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
+import { Route as ServicesCarouselDesignRouteImport } from './routes/services/carousel-design'
 import { Route as ServicesSocialContentRouteImport } from './routes/services/social-content'
 import { Route as ServicesVideoProductionRouteImport } from './routes/services/video-production'
 import { Route as ServicesVisualProductionRouteImport } from './routes/services/visual-production'
@@ -52,6 +53,11 @@ const ProcessRoute = ProcessRouteImport.update({
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesCarouselDesignRoute = ServicesCarouselDesignRouteImport.update({
+  id: '/services/carousel-design',
+  path: '/services/carousel-design',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesSocialContentRoute = ServicesSocialContentRouteImport.update({
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/services/carousel-design': typeof ServicesCarouselDesignRoute
   '/services/social-content': typeof ServicesSocialContentRoute
   '/services/video-production': typeof ServicesVideoProductionRoute
   '/services/visual-production': typeof ServicesVisualProductionRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/services/carousel-design': typeof ServicesCarouselDesignRoute
   '/services/social-content': typeof ServicesSocialContentRoute
   '/services/video-production': typeof ServicesVideoProductionRoute
   '/services/visual-production': typeof ServicesVisualProductionRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/services/carousel-design': typeof ServicesCarouselDesignRoute
   '/services/social-content': typeof ServicesSocialContentRoute
   '/services/video-production': typeof ServicesVideoProductionRoute
   '/services/visual-production': typeof ServicesVisualProductionRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/privacy'
     | '/process'
+    | '/services/carousel-design'
     | '/services/social-content'
     | '/services/video-production'
     | '/services/visual-production'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/privacy'
     | '/process'
+    | '/services/carousel-design'
     | '/services/social-content'
     | '/services/video-production'
     | '/services/visual-production'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/privacy'
     | '/process'
+    | '/services/carousel-design'
     | '/services/social-content'
     | '/services/video-production'
     | '/services/visual-production'
@@ -205,6 +217,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
+  ServicesCarouselDesignRoute: typeof ServicesCarouselDesignRoute
   ServicesSocialContentRoute: typeof ServicesSocialContentRoute
   ServicesVideoProductionRoute: typeof ServicesVideoProductionRoute
   ServicesVisualProductionRoute: typeof ServicesVisualProductionRoute
@@ -258,6 +271,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services/'
       preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/carousel-design': {
+      id: '/services/carousel-design'
+      path: '/services/carousel-design'
+      fullPath: '/services/carousel-design'
+      preLoaderRoute: typeof ServicesCarouselDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/social-content': {
@@ -325,6 +345,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
+  ServicesCarouselDesignRoute: ServicesCarouselDesignRoute,
   ServicesSocialContentRoute: ServicesSocialContentRoute,
   ServicesVideoProductionRoute: ServicesVideoProductionRoute,
   ServicesVisualProductionRoute: ServicesVisualProductionRoute,

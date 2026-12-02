@@ -19,9 +19,7 @@ export const Route = createFileRoute("/services/social-content")({
 function SocialContentServicePage() {
   const service = studioServices[2]!;
   const otherServices = studioServices.filter((s) => s.id !== service.id);
-  const relatedProjects = studioProjects
-    .filter((p) => p.category === "Carousels" || p.category === "Social Media Posts")
-    .slice(0, 6);
+  const relatedProjects = studioProjects.filter((p) => p.category === "Social Content").slice(0, 6);
 
   return (
     <ServiceDepartmentPage

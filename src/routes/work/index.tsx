@@ -2,11 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState, useCallback, useRef, useEffect } from "react";
 import {
   PORTFOLIO_CATEGORIES,
-  VIDEO_SUBCATEGORIES,
+  CREATOR_NICHES,
   curatedAllProjects,
   studioProjects,
   type PortfolioCategoryFilter,
-  type VideoSubcategory,
+  type CreatorNiche,
   type StudioProject,
 } from "../../data/projects";
 import { signatureExperiencesConfig } from "../../data/studio-config";
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/work/")({
       {
         name: "description",
         content:
-          "Curated creative portfolio spanning AI Product Photography, AI Video Production & UGC, One Product Multiple Concepts, Carousels, Social Posts, and Packaging.",
+          "Curated studio portfolio across Product Worlds, Creator Content, Product Films, Campaign Concepts, Social Content and Brand Identity.",
       },
     ],
   }),
@@ -42,8 +42,7 @@ function WorkPortfolioPage() {
 
   const [activeCategory, setActiveCategory] =
     useState<PortfolioCategoryFilter>(resolvedInitialCategory);
-  const [activeVideoSubcategory, setActiveVideoSubcategory] =
-    useState<VideoSubcategory>("All Videos");
+  const [activeCreatorNiche, setActiveCreatorNiche] = useState<CreatorNiche>("All");
   const [activeProject, setActiveProject] = useState<StudioProject | null>(null);
 
   const workGridRef = useRef<HTMLDivElement>(null);
@@ -57,13 +56,13 @@ function WorkPortfolioPage() {
     if (activeCategory === "All") {
       return curatedAllProjects;
     }
-    if (activeCategory === "AI Video Production / UGC") {
-      const videos = studioProjects.filter((p) => p.category === "AI Video Production / UGC");
-      if (activeVideoSubcategory === "All Videos") return videos;
-      return videos.filter((p) => p.videoSubcategory === activeVideoSubcategory);
+    if (activeCategory === "Creator Content") {
+      const reels = studioProjects.filter((p) => p.category === "Creator Content");
+      if (activeCreatorNiche === "All") return reels;
+      return reels.filter((p) => p.creatorNiche === activeCreatorNiche);
     }
     return studioProjects.filter((p) => p.category === activeCategory);
-  }, [activeCategory, activeVideoSubcategory]);
+  }, [activeCategory, activeCreatorNiche]);
 
   useEffect(() => {
     const grid = workGridRef.current;
@@ -153,13 +152,12 @@ function WorkPortfolioPage() {
             <span className="studio-eyebrow-dot" aria-hidden="true" />
             CURATED PORTFOLIO
           </p>
-          <h1 className="page-hero-title">Work &amp; Creative Studies</h1>
+          <h1 className="page-hero-title">Work &amp; Creative Collections</h1>
           <p className="page-hero-lead">
-            A curated body of photography, vertical commercial films, social decks, packaging design
-            and identity systems shaped by deliberate creative direction.
+            Commissioned client work alongside original Designmela Studio concept pieces across
+            product photography, advertising metaphors, UGC video, product films and social decks.
           </p>
 
-          {/* Compact quick links into the 3 interactive flagship experiences */}
           <div className="work-exp-strip">
             {signatureExperiencesConfig.map((exp) => (
               <Link key={exp.id} to={exp.to} className="work-exp-chip">
@@ -175,10 +173,10 @@ function WorkPortfolioPage() {
       <section className="sc-section sc-section--page" aria-labelledby="work-archive-heading">
         <div className="sc-container">
           <h2 id="work-archive-heading" className="sr-only">
-            Filterable Portfolio Grid
+            Filterable Portfolio Collections
           </h2>
 
-          <div className="sc-filters" role="tablist" aria-label="Filter projects by discipline">
+          <div className="sc-filters" role="tablist" aria-label="Primary creative collections">
             {PORTFOLIO_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
               return (
@@ -197,16 +195,16 @@ function WorkPortfolioPage() {
             })}
           </div>
 
-          {activeCategory === "AI Video Production / UGC" && (
-            <div className="sc-subfilters" aria-label="Filter video projects by category">
-              {VIDEO_SUBCATEGORIES.map((sub) => (
+          {activeCategory === "Creator Content" && (
+            <div className="sc-subfilters" aria-label="Secondary industry filter">
+              {CREATOR_NICHES.map((niche) => (
                 <button
-                  key={sub}
+                  key={niche}
                   type="button"
-                  className={`sc-subfilter-btn ${activeVideoSubcategory === sub ? "is-active" : ""}`}
-                  onClick={() => setActiveVideoSubcategory(sub)}
+                  className={`sc-subfilter-btn ${activeCreatorNiche === niche ? "is-active" : ""}`}
+                  onClick={() => setActiveCreatorNiche(niche)}
                 >
-                  {sub}
+                  {niche}
                 </button>
               ))}
             </div>
@@ -219,6 +217,7 @@ function WorkPortfolioPage() {
                 project={project}
                 onOpen={openLightbox}
                 showCaseStudyLink
+                compactMeta
               />
             ))}
           </div>
@@ -232,7 +231,9 @@ function WorkPortfolioPage() {
               <span className="studio-eyebrow-dot" aria-hidden="true" />
               COMMISSION A PROJECT
             </p>
-            <h2 className="page-cta-heading">Want a visual system tailored to your product?</h2>
+            <h2 className="page-cta-heading">
+              Want a creative system tailored around your product?
+            </h2>
           </div>
           <Link to="/contact" className="btn-studio-primary">
             Start a Project <span aria-hidden="true">→</span>

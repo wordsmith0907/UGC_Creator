@@ -6,9 +6,15 @@ interface PortfolioCardProps {
   project: StudioProject;
   onOpen?: (p: StudioProject) => void;
   showCaseStudyLink?: boolean;
+  compactMeta?: boolean;
 }
 
-export function PortfolioCard({ project, onOpen, showCaseStudyLink = false }: PortfolioCardProps) {
+export function PortfolioCard({
+  project,
+  onOpen,
+  showCaseStudyLink = false,
+  compactMeta = false,
+}: PortfolioCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasRequestedVideo, setHasRequestedVideo] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -36,27 +42,21 @@ export function PortfolioCard({ project, onOpen, showCaseStudyLink = false }: Po
   };
 
   const badgeLabel = project.videoVariations?.length
-    ? `${project.videoVariations.length} Spots · Brand Reel`
-    : project.video
-      ? project.adFormat || "UGC Video"
-      : project.slides?.length
-        ? `${project.slides.length} Slides · Carousel`
-        : project.contentKind === "brand-identity"
-          ? "Brand Identity"
-          : project.contentKind === "social-post"
-            ? "Social Post"
-            : project.contentKind === "opc"
-              ? "6 Concepts"
-              : project.variations?.length
-                ? `${project.variations.length} Visuals · Series`
-                : "Product Shoot";
+    ? `${project.videoVariations.length} Spots · Film`
+    : project.slides?.length
+      ? `${project.slides.length} Slides · Carousel`
+      : project.video
+        ? project.adFormat || "Video"
+        : project.variations?.length
+          ? `${project.variations.length} Views`
+          : project.category;
 
   const mediaContent = (
     <>
       <img
         src={project.poster || project.image}
         alt={`${project.title} — ${project.productIndustry}`}
-        loading="eager"
+        loading="lazy"
         decoding="async"
         draggable={false}
         className={`sc-card-poster ${isPlaying ? "is-hidden" : ""}`}
@@ -127,20 +127,16 @@ export function PortfolioCard({ project, onOpen, showCaseStudyLink = false }: Po
         <div className="sc-card-meta">
           <span className="sc-card-num-tag">{project.number}</span>
           <span className="sc-card-category">{badgeLabel}</span>
-          <span className="sc-card-dot" aria-hidden="true">
-            ·
-          </span>
-          <span className="sc-card-industry">{project.productIndustry}</span>
         </div>
         <h3 className="sc-card-title">{project.title}</h3>
-        <p className="sc-card-concept">{project.concept}</p>
+        {!compactMeta && <p className="sc-card-concept">{project.concept}</p>}
         {showCaseStudyLink && (
           <Link
             to="/work/$projectId"
             params={{ projectId: project.id }}
             className="sc-card-detail-link"
           >
-            View Case Study <span aria-hidden="true">→</span>
+            Case Study <span aria-hidden="true">→</span>
           </Link>
         )}
       </div>

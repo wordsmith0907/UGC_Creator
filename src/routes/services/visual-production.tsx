@@ -20,12 +20,7 @@ function VisualProductionServicePage() {
   const service = studioServices[0]!;
   const otherServices = studioServices.filter((s) => s.id !== service.id);
   const relatedProjects = studioProjects
-    .filter(
-      (p) =>
-        p.category === "AI Product Photography" ||
-        p.category === "Packaging & Product Design" ||
-        p.category === "One Product, Multiple Concepts",
-    )
+    .filter((p) => p.category === "Product Worlds" || p.category === "Campaign Concepts")
     .slice(0, 6);
 
   return (

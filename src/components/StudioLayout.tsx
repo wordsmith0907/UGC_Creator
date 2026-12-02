@@ -175,6 +175,7 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
               <Link to="/services/visual-production">AI Visual Production</Link>
               <Link to="/services/video-production">AI Video Production</Link>
               <Link to="/services/social-content">Social Media &amp; Content</Link>
+              <Link to="/services/carousel-design">Carousel Design</Link>
             </nav>
           </div>
 

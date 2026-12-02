@@ -56,6 +56,11 @@ function ServicesOverviewPage() {
                   <Link to={svc.to} className="btn-studio-primary">
                     Explore {svc.title} <span aria-hidden="true">→</span>
                   </Link>
+                  {svc.id === "svc-social" && (
+                    <Link to="/services/carousel-design" className="sc-archive-link">
+                      Carousel Design →
+                    </Link>
+                  )}
                   <Link
                     to="/contact"
                     search={{ service: svc.enquiryValue }}

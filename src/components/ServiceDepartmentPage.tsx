@@ -53,6 +53,11 @@ export function ServiceDepartmentPage({
             >
               Enquire About {service.title} <span aria-hidden="true">→</span>
             </Link>
+            {service.id === "svc-social" && (
+              <Link to="/services/carousel-design" className="btn-studio-secondary">
+                Dedicated Carousel Design →
+              </Link>
+            )}
             <Link to="/work" className="btn-studio-secondary">
               Browse Portfolio
             </Link>

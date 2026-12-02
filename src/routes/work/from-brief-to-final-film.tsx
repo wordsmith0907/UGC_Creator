@@ -201,10 +201,10 @@ function BriefToFinalFilmPage() {
                 </Link>
                 <Link
                   to="/work"
-                  search={{ category: "AI Video Production / UGC" }}
+                  search={{ category: "Product Films" }}
                   className="home-process-all-link"
                 >
-                  Browse All Video Work →
+                  Browse Product Films →
                 </Link>
               </div>
             </div>

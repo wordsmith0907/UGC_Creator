@@ -43,6 +43,125 @@ export const navigationLinks = [
 export type RingPanel =
   { type: "image"; src: string } | { type: "video"; src: string; poster?: string };
 
+export interface HeroShowcaseCard {
+  id: string;
+  group: 1 | 2;
+  kind: "video" | "image" | "rotating-image";
+  shape: "portrait-tall" | "portrait" | "square" | "landscape";
+  label: string;
+  title: string;
+  to: string;
+  src: string;
+  poster?: string;
+  rotatingImages?: { src: string; alt: string }[];
+  alt: string;
+}
+
+export const heroShowcaseGroups: { group1: HeroShowcaseCard[]; group2: HeroShowcaseCard[] } = {
+  // Group 1 — 4 cards: 3 video cards + 1 static product advertising image card (3:1 video-to-image ratio)
+  group1: [
+    {
+      id: "hero-g1-film",
+      group: 1,
+      kind: "video",
+      shape: "portrait-tall",
+      label: "Product Film",
+      title: "Elysore Mandala Candle",
+      to: "/work/from-brief-to-final-film",
+      src: "/assets/studio/client-videos/elysore-candle.mp4",
+      poster: "/assets/studio/video-posters/client-elysore.jpg",
+      alt: "Elysore artisanal mandala candle commercial film",
+    },
+    {
+      id: "hero-g1-ugc",
+      group: 1,
+      kind: "video",
+      shape: "portrait",
+      label: "Creator UGC",
+      title: "Skincare Sugar Scrub",
+      to: "/work/ugc-01",
+      src: "/assets/studio/ugc-videos/skincare-sugar-scrub.mp4",
+      poster: "/assets/studio/video-posters/ugc-01.jpg",
+      alt: "Creator-style skincare sugar scrub vertical product ad",
+    },
+    {
+      id: "hero-g1-ad",
+      group: 1,
+      kind: "image",
+      shape: "landscape",
+      label: "Campaign Concept",
+      title: "Solstice Liquid Motion",
+      to: "/work/adv-01",
+      src: "/assets/studio/product-advertising/01-solstice-liquid-splash.jpg",
+      alt: "Solstice Botanical Tonic emerald glass bottle suspended in sparkling liquid splash wave",
+    },
+    {
+      id: "hero-g1-editorial-motion",
+      group: 1,
+      kind: "video",
+      shape: "square",
+      label: "Editorial Motion",
+      title: "Luminous Surface Study",
+      to: "/work/pf-01",
+      src: "/ringview/1.mp4",
+      poster: "/ringview/1-poster.jpg",
+      alt: "Minimalist iridescent bubble beauty motion study",
+    },
+  ],
+  // Group 2 — 3 cards: 2 video cards + 1 subtle rotating image card (2:1 video-to-image ratio)
+  group2: [
+    {
+      id: "hero-g2-rotating",
+      group: 2,
+      kind: "rotating-image",
+      shape: "portrait",
+      label: "Multi-Concept",
+      title: "SOLÈNE Directions",
+      to: "/work/one-product-multiple-concepts",
+      src: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.jpg",
+      rotatingImages: [
+        {
+          src: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.jpg",
+          alt: "SOLÈNE Serum in wet travertine luxury setting",
+        },
+        {
+          src: "/assets/studio/product-advertising/02-solene-botanical-scale.jpg",
+          alt: "SOLÈNE Serum scaled monumentally inside dewy botanical leaves",
+        },
+        {
+          src: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.jpg",
+          alt: "SOLÈNE Serum poised on translucent amber resin prism",
+        },
+      ],
+      alt: "SOLÈNE Botanical Serum rotating across luxury, exaggerated scale and conceptual sets",
+    },
+    {
+      id: "hero-g2-gifting",
+      group: 2,
+      kind: "video",
+      shape: "landscape",
+      label: "Commercial Reel",
+      title: "Dawnsil Giftware",
+      to: "/work/cv-01",
+      src: "/assets/studio/client-videos/dawnsil-01.mp4",
+      poster: "/assets/studio/video-posters/client-dawnsil-01.jpg",
+      alt: "Dawnsil corporate metallic cup gift set vertical commercial",
+    },
+    {
+      id: "hero-g2-sunlight",
+      group: 2,
+      kind: "video",
+      shape: "portrait-tall",
+      label: "Beauty Film",
+      title: "Golden-Hour Direction",
+      to: "/work/pf-02",
+      src: "/ringview/3.mp4",
+      poster: "/ringview/3-poster.jpg",
+      alt: "Warm golden-hour editorial portrait film",
+    },
+  ],
+};
+
 export const heroConfig: {
   eyebrow: string;
   headline: string;
@@ -289,6 +408,7 @@ export const contactConfig = {
     "AI Visual Production",
     "AI Video Production",
     "Social Media & Content",
+    "Carousel Design",
     "One Product, Multiple Concepts",
     "Something Else",
   ] as const,
@@ -315,7 +435,7 @@ export const signatureExperiencesConfig = [
     title: "Inside the Creative Process",
     summary:
       "Interactive seven-node production canvas tracing a brief through moodboard, storyboard, scene lighting, motion and final delivery.",
-    to: "/work/inside-the-creative-process" as const,
+    to: "/process" as const,
     image: "/assets/studio/workflow/process-moodboard.jpg",
     alt: "Overhead creative direction moodboard with travertine, slate, amber glass and olive sprig",
     ctaLabel: "Inspect Interactive Canvas",

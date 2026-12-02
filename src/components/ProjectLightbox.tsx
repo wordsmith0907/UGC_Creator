@@ -153,7 +153,7 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
         <div className="lightbox-details">
           <div className="lightbox-meta-row">
             <span className="lightbox-category-badge">{project.category}</span>
-            <span className="lightbox-industry">{project.productIndustry}</span>
+            <span className="lightbox-industry">{project.classification}</span>
           </div>
           <h3 className="lightbox-title">{project.title}</h3>
           <p className="lightbox-concept">{project.concept}</p>

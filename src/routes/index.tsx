@@ -1,28 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, useCallback, type PointerEvent } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { homepageFeaturedProjects, studioServices, type StudioProject } from "../data/projects";
-import {
-  brandConfig,
-  heroConfig,
-  signatureExperiencesConfig,
-  processStages,
-} from "../data/studio-config";
+import { brandConfig, heroConfig, processStages } from "../data/studio-config";
 import { StudioLayout } from "../components/StudioLayout";
+import { HeroShowcase } from "../components/HeroShowcase";
 import { PortfolioCard } from "../components/PortfolioCard";
+import { OneProductConcepts } from "../components/OneProductConcepts";
 import { ProjectLightbox } from "../components/ProjectLightbox";
 import { EditorialContact } from "../components/EditorialContact";
-
-// =============================================================================
-// RING CAROUSEL CONSTANTS (Hero — Preserved Geometry & Physics per AGENTS.md)
-// =============================================================================
-const panelWidth = 360;
-const panelGap = 10;
-const panelCount = 16;
-const radius = (panelCount * (panelWidth + panelGap)) / (2 * Math.PI);
-const autoRotateDegreesPerSecond = 12;
-const dragSensitivity = 0.25;
-const inertiaFrictionPerFrame = 0.94;
-const inertiaStopVelocity = 0.05;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,51 +38,9 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  // Ring carousel refs (Hero — preserved geometry & inertia)
-  const ringRef = useRef<HTMLDivElement>(null);
-  const rotation = useRef(0);
-  const velocity = useRef(0);
-  const dragging = useRef(false);
-  const lastPointer = useRef({ x: 0, time: 0 });
-
   const [activeProject, setActiveProject] = useState<StudioProject | null>(null);
   const workGridRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
-
-  // Ring carousel animation loop (preserved)
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let previous = 0;
-
-    const animate = (now: number) => {
-      if (previous === 0) previous = now;
-      const dt = Math.min(now - previous, 64);
-      previous = now;
-
-      if (!motion.matches) {
-        if (!dragging.current) {
-          rotation.current += (autoRotateDegreesPerSecond * dt) / 1000;
-          if (Math.abs(velocity.current) >= inertiaStopVelocity) {
-            const frames = dt / 16;
-            const decay = Math.pow(inertiaFrictionPerFrame, frames);
-            rotation.current += (velocity.current * (1 - decay)) / (1 - inertiaFrictionPerFrame);
-            velocity.current *= decay;
-          } else {
-            velocity.current = 0;
-          }
-        }
-        if (ringRef.current) {
-          ringRef.current.style.transform = `rotateY(${rotation.current}deg)`;
-        }
-      }
-
-      frame = requestAnimationFrame(animate);
-    };
-
-    frame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frame);
-  }, []);
 
   // Subtle custom VIEW cursor over Selected Work cards
   useEffect(() => {
@@ -194,33 +137,6 @@ function HomePage() {
     return () => observer.disconnect();
   }, []);
 
-  const onPointerDown = (event: PointerEvent<HTMLElement>) => {
-    event.currentTarget.setPointerCapture(event.pointerId);
-    dragging.current = true;
-    velocity.current = 0;
-    lastPointer.current = { x: event.clientX, time: performance.now() };
-  };
-
-  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
-    if (!dragging.current) return;
-    const now = performance.now();
-    const delta = -(event.clientX - lastPointer.current.x) * dragSensitivity;
-    const dt = Math.max(now - lastPointer.current.time, 1);
-    rotation.current += delta;
-    if (Math.abs(delta) > 0) velocity.current = (delta / dt) * 16;
-    if (ringRef.current) {
-      ringRef.current.style.transform = `rotateY(${rotation.current}deg)`;
-    }
-    lastPointer.current = { x: event.clientX, time: now };
-  };
-
-  const onPointerEnd = () => {
-    if (performance.now() - lastPointer.current.time > 80) {
-      velocity.current = 0;
-    }
-    dragging.current = false;
-  };
-
   const openLightbox = useCallback((project: StudioProject) => {
     setActiveProject(project);
     document.body.style.overflow = "hidden";
@@ -234,9 +150,9 @@ function HomePage() {
   return (
     <StudioLayout transparentHeroNav>
       {/* ================================================================== */}
-      {/* 1. HERO + PRESERVED 3D RINGVIEW SHOWCASE                           */}
+      {/* 1. HERO + MULTI-CARD VIDEO/IMAGE SHOWCASE (3:1 & 2:1 GROUPS)      */}
       {/* ================================================================== */}
-      <main id="home" className="hero-experience">
+      <main id="home" className="hero-editorial-wrap">
         <div className="hero-copy-block">
           <p className="hero-eyebrow">
             <span className="studio-eyebrow-dot" aria-hidden="true" />
@@ -255,51 +171,7 @@ function HomePage() {
           </div>
         </div>
 
-        {/* Preserved 3D RingView Showcase displaying studio visuals */}
-        <div
-          className="ringview"
-          aria-label="Interactive showcase of Designmela Studio production visuals"
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
-          onLostPointerCapture={onPointerEnd}
-        >
-          <div className="ringview-ring" ref={ringRef}>
-            {Array.from({ length: panelCount }, (_, index) => {
-              const panel =
-                heroConfig.ringPanels[index % heroConfig.ringPanels.length] ??
-                heroConfig.ringPanels[0];
-              if (!panel) return null;
-              return (
-                <div
-                  className={`ringview-panel ringview-panel-${index % heroConfig.ringPanels.length}`}
-                  style={{
-                    transform: `rotateY(${index * 22.5}deg) translateZ(-${radius}px)`,
-                  }}
-                  key={index}
-                  aria-hidden="true"
-                >
-                  {panel.type === "video" ? (
-                    <video
-                      src={panel.src}
-                      poster={panel.poster}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                    />
-                  ) : (
-                    <img src={panel.src} alt="" draggable={false} />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <p className="hero-ring-caption">Selected visual studies · Drag ring to explore</p>
+        <HeroShowcase />
       </main>
 
       {/* ================================================================== */}
@@ -318,8 +190,8 @@ function HomePage() {
               </h2>
             </div>
             <p className="sc-description">
-              Four focused commissions and concepts spanning product imagery, packaging, apparel
-              direction and vertical motion.
+              A focused selection across conceptual visuals, apparel direction, vertical motion and
+              packaging design.
             </p>
           </div>
 
@@ -330,13 +202,14 @@ function HomePage() {
                 project={project}
                 onOpen={openLightbox}
                 showCaseStudyLink
+                compactMeta
               />
             ))}
           </div>
 
           <div className="sc-archive-bar">
             <span>
-              Inspect photography, vertical films, carousels and packaging in the full archive.
+              Explore photography, creator reels, product films and social decks in our archive.
             </span>
             <Link to="/work" className="sc-archive-link">
               View All Work →
@@ -346,45 +219,13 @@ function HomePage() {
       </section>
 
       {/* ================================================================== */}
-      {/* 3. SIGNATURE CREATIVE EXPERIENCES PREVIEW                          */}
+      {/* 3. ONE PRODUCT, MULTIPLE CONCEPTS FEATURE                          */}
       {/* ================================================================== */}
-      <section className="home-exp-section" aria-labelledby="home-exp-heading">
-        <div className="studio-container">
-          <div className="sc-header-row reveal-on-scroll">
-            <div className="sc-header-copy">
-              <p className="studio-eyebrow">
-                <span className="studio-eyebrow-dot" aria-hidden="true" />
-                INTERACTIVE STUDIES
-              </p>
-              <h2 className="sc-heading" id="home-exp-heading">
-                Inside How We Build Campaigns
-              </h2>
-            </div>
-            <p className="sc-description">
-              Three interactive demonstrations showing creative variation, node-based workflow and
-              short-form film direction.
-            </p>
-          </div>
-
-          <div className="home-exp-grid">
-            {signatureExperiencesConfig.map((exp) => (
-              <Link key={exp.id} to={exp.to} className="home-exp-card reveal-on-scroll">
-                <div className="home-exp-media">
-                  <img src={exp.image} alt={exp.alt} loading="lazy" draggable={false} />
-                </div>
-                <div className="home-exp-body">
-                  <span className="home-exp-num">EXPERIENCE {exp.number}</span>
-                  <h3 className="home-exp-title">{exp.title}</h3>
-                  <p className="home-exp-summary">{exp.summary}</p>
-                  <span className="home-exp-link">
-                    {exp.ctaLabel} <span aria-hidden="true">→</span>
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <OneProductConcepts
+        onExploreClick={() => {
+          window.location.href = "/work/one-product-multiple-concepts";
+        }}
+      />
 
       {/* ================================================================== */}
       {/* 4. THREE SERVICE DEPARTMENTS PREVIEW                               */}
@@ -418,11 +259,24 @@ function HomePage() {
               </Link>
             ))}
           </div>
+
+          <div className="home-specialty-strip">
+            <span>Looking for multi-slide social decks?</span>
+            <Link to="/services/carousel-design" className="sc-archive-link">
+              Explore Dedicated Carousel Design →
+            </Link>
+            <span className="home-strip-sep" aria-hidden="true">
+              ·
+            </span>
+            <Link to="/work/from-brief-to-final-film" className="sc-archive-link">
+              From Brief to Final Film →
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* ================================================================== */}
-      {/* 5. FOUR-STEP PROCESS PREVIEW                                       */}
+      {/* 5. SHORT CREATIVE PROCESS PREVIEW                                  */}
       {/* ================================================================== */}
       <section className="home-process-section" aria-labelledby="home-process-heading">
         <div className="studio-container">
@@ -430,14 +284,14 @@ function HomePage() {
             <div className="sc-header-copy">
               <p className="studio-eyebrow studio-eyebrow--light">
                 <span className="studio-eyebrow-dot" aria-hidden="true" />
-                STUDIO METHODOLOGY
+                CREATIVE WORKFLOW
               </p>
               <h2 className="sc-heading sc-heading--light" id="home-process-heading">
-                From Brief to Delivery
+                Inside the Creative Process
               </h2>
             </div>
             <Link to="/process" className="home-process-all-link">
-              Explore Full Process →
+              Explore Interactive Process →
             </Link>
           </div>
 

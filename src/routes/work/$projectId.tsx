@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { getProjectById, studioProjects } from "../../data/projects";
 import { StudioLayout } from "../../components/StudioLayout";
+import { PortfolioCard } from "../../components/PortfolioCard";
 
 export const Route = createFileRoute("/work/$projectId")({
   head: ({ params }) => {
@@ -48,8 +49,8 @@ function ProjectDetailPage() {
             </p>
             <h1 className="page-hero-title">We couldn&apos;t locate that project.</h1>
             <p className="page-hero-lead">
-              Return to the curated portfolio to browse photography, video, social and packaging
-              work.
+              Return to the curated portfolio to browse product worlds, campaign concepts, films and
+              social work.
             </p>
             <div className="hero-cta-group" style={{ justifyContent: "flex-start" }}>
               <Link to="/work" className="btn-studio-primary">
@@ -61,6 +62,10 @@ function ProjectDetailPage() {
       </StudioLayout>
     );
   }
+
+  const relatedProjects = studioProjects
+    .filter((p) => p.id !== project.id && p.category === project.category)
+    .slice(0, 3);
 
   const currentIdx = studioProjects.findIndex((p) => p.id === project.id);
   const nextProject = studioProjects[(currentIdx + 1) % studioProjects.length] ?? studioProjects[0];
@@ -91,7 +96,9 @@ function ProjectDetailPage() {
           <nav className="breadcrumb-nav" aria-label="Breadcrumb">
             <Link to="/work">Work</Link>
             <span aria-hidden="true">/</span>
-            <span>{project.category}</span>
+            <Link to="/work" search={{ category: project.category }}>
+              {project.category}
+            </Link>
             <span aria-hidden="true">/</span>
             <span className="is-current">{project.title}</span>
           </nav>
@@ -146,18 +153,34 @@ function ProjectDetailPage() {
             <div className="project-detail-info-col">
               <div className="lightbox-meta-row">
                 <span className="lightbox-category-badge">{project.category}</span>
-                <span className="lightbox-industry">{project.productIndustry}</span>
+                <span className="detail-class-badge">{project.classification}</span>
               </div>
 
               <h1 className="project-detail-title">{project.title}</h1>
               <p className="project-detail-concept">{project.concept}</p>
 
-              {project.executionNotes && (
-                <div className="lightbox-execution-note">
-                  <strong className="detail-note-heading">
-                    Creative Direction &amp; Execution:{" "}
-                  </strong>
-                  {project.executionNotes}
+              {(project.creativeObjective ||
+                project.creativeDirection ||
+                project.executionNotes) && (
+                <div className="detail-structured-blocks">
+                  {project.creativeObjective && (
+                    <div className="detail-spec-row">
+                      <span className="detail-spec-label">CREATIVE OBJECTIVE</span>
+                      <p>{project.creativeObjective}</p>
+                    </div>
+                  )}
+                  {project.creativeDirection && (
+                    <div className="detail-spec-row">
+                      <span className="detail-spec-label">CREATIVE DIRECTION</span>
+                      <p>{project.creativeDirection}</p>
+                    </div>
+                  )}
+                  {project.executionNotes && (
+                    <div className="detail-spec-row">
+                      <span className="detail-spec-label">VISUAL EXECUTION</span>
+                      <p>{project.executionNotes}</p>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -195,7 +218,7 @@ function ProjectDetailPage() {
               {project.variations && project.variations.length > 0 && (
                 <div className="lightbox-variations">
                   <p className="lightbox-variations-label">
-                    INCLUDED VISUALS ({project.variations.length})
+                    OUTPUT GALLERY ({project.variations.length})
                   </p>
                   <div className="lightbox-variations-strip">
                     {project.variations.map((v, idx) => (
@@ -252,6 +275,24 @@ function ProjectDetailPage() {
           </div>
         </div>
       </main>
+
+      {relatedProjects.length > 0 && (
+        <section className="sc-section" style={{ borderTop: "1px solid var(--studio-stone)" }}>
+          <div className="sc-container">
+            <div className="sc-header-row">
+              <h2 className="svc-detail-subheading">Related {project.category} Work</h2>
+              <Link to="/work" search={{ category: project.category }} className="sc-archive-link">
+                View All in {project.category} →
+              </Link>
+            </div>
+            <div className="sc-grid">
+              {relatedProjects.map((rel) => (
+                <PortfolioCard key={rel.id} project={rel} showCaseStudyLink compactMeta />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </StudioLayout>
   );
 }

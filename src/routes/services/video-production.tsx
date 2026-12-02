@@ -20,7 +20,7 @@ function VideoProductionServicePage() {
   const service = studioServices[1]!;
   const otherServices = studioServices.filter((s) => s.id !== service.id);
   const relatedProjects = studioProjects
-    .filter((p) => p.category === "AI Video Production / UGC")
+    .filter((p) => p.category === "Product Films" || p.category === "Creator Content")
     .slice(0, 6);
 
   return (
