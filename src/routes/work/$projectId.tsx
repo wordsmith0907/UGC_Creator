@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { getProjectById, studioProjects } from "../../data/projects";
+import { brandConfig } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { PortfolioCard } from "../../components/PortfolioCard";
 import { OptimizedImage } from "../../components/StudioMedia";
@@ -9,6 +10,7 @@ import { ManagedVideo } from "../../components/ManagedVideo";
 export const Route = createFileRoute("/work/$projectId")({
   head: ({ params }) => {
     const project = getProjectById(params.projectId);
+    const canonical = `${brandConfig.studioDomain}/work/${params.projectId}`;
     return {
       meta: [
         {
@@ -20,7 +22,9 @@ export const Route = createFileRoute("/work/$projectId")({
           name: "description",
           content: project?.concept ?? "Creative production case study by Designmela Studio.",
         },
+        { property: "og:url", content: canonical },
       ],
+      links: [{ rel: "canonical", href: canonical }],
     };
   },
   component: ProjectDetailPage,

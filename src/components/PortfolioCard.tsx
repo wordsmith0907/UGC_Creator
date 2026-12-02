@@ -131,6 +131,12 @@ export function PortfolioCard({
         <div className="sc-card-meta">
           <span className="sc-card-num-tag">{project.number}</span>
           <span className="sc-card-category">{badgeLabel}</span>
+          {project.source?.toLowerCase().includes("synthetic") ||
+          project.tags?.some((t) => /virtual model|ai talent/i.test(t)) ? (
+            <span className="sc-card-disclosure">Synthetic Performer</span>
+          ) : project.classification?.includes("Concept") ? (
+            <span className="sc-card-disclosure">Concept Project</span>
+          ) : null}
         </div>
         <h3 className="sc-card-title">{project.title}</h3>
         {!compactMeta && <p className="sc-card-concept">{project.concept}</p>}

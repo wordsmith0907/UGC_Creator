@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { brandConfig } from "../data/studio-config";
 import { StudioLayout } from "../components/StudioLayout";
 import { CreativeCapabilities } from "../components/CreativeCapabilities";
 
@@ -11,7 +12,10 @@ export const Route = createFileRoute("/creative-capabilities")({
         content:
           "Explore Designmela Studio's five signature creative capabilities: Consistent Virtual Characters, Concept-Driven Advertising, One Product Multiple Concepts, Creative Carousel Storytelling and AI-Powered Product Films.",
       },
+      { property: "og:title", content: "Creative Capabilities | Designmela Studio" },
+      { property: "og:url", content: `${brandConfig.studioDomain}/creative-capabilities` },
     ],
+    links: [{ rel: "canonical", href: `${brandConfig.studioDomain}/creative-capabilities` }],
   }),
   component: CreativeCapabilitiesPage,
 });

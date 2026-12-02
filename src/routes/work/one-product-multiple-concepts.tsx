@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { oneProductShowcase } from "../../data/studio-config";
+import { brandConfig, oneProductShowcase } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { OneProductConcepts } from "../../components/OneProductConcepts";
 import { OptimizedImage } from "../../components/StudioMedia";
@@ -14,6 +14,14 @@ export const Route = createFileRoute("/work/one-product-multiple-concepts")({
         content:
           "Interactive product consistency demonstration showing one SOLÈNE Botanical Serum packshot directed into six distinct luxury, editorial, lifestyle, seasonal and conceptual visuals.",
       },
+      { property: "og:title", content: "One Product, Multiple Concepts | Designmela Studio" },
+      {
+        property: "og:url",
+        content: `${brandConfig.studioDomain}/work/one-product-multiple-concepts`,
+      },
+    ],
+    links: [
+      { rel: "canonical", href: `${brandConfig.studioDomain}/work/one-product-multiple-concepts` },
     ],
   }),
   component: OneProductExperiencePage,

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { virtualCharacterEcosystemData } from "../../data/studio-config";
+import { brandConfig, virtualCharacterEcosystemData } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { OptimizedImage } from "../../components/StudioMedia";
 
@@ -13,6 +13,14 @@ export const Route = createFileRoute("/work/consistent-virtual-models")({
         content:
           "How Designmela Studio locks a synthetic virtual model identity across multi-angle turnarounds, wardrobe expressions, skincare campaigns, social lifestyle imagery and creator frames.",
       },
+      { property: "og:title", content: "Consistent Virtual Characters | Designmela Studio" },
+      {
+        property: "og:url",
+        content: `${brandConfig.studioDomain}/work/consistent-virtual-models`,
+      },
+    ],
+    links: [
+      { rel: "canonical", href: `${brandConfig.studioDomain}/work/consistent-virtual-models` },
     ],
   }),
   component: ConsistentVirtualModelsPage,

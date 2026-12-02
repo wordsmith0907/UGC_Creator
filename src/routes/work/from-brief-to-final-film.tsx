@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { filmCaseStudyData } from "../../data/studio-config";
+import { brandConfig, filmCaseStudyData } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { OptimizedImage } from "../../components/StudioMedia";
 import { ManagedVideo } from "../../components/ManagedVideo";
@@ -13,6 +13,14 @@ export const Route = createFileRoute("/work/from-brief-to-final-film")({
         content:
           "Short-form vertical advertising case study for Elysore Mandala Candle—from brief and generated moodboard through four storyboard beats to the playable final vertical commercial.",
       },
+      { property: "og:title", content: "From Brief to Final Film | Designmela Studio" },
+      {
+        property: "og:url",
+        content: `${brandConfig.studioDomain}/work/from-brief-to-final-film`,
+      },
+    ],
+    links: [
+      { rel: "canonical", href: `${brandConfig.studioDomain}/work/from-brief-to-final-film` },
     ],
   }),
   component: BriefToFinalFilmPage,

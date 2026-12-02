@@ -45,6 +45,47 @@ function HomePage() {
   const workGridRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
 
+  // Emit verified Organization + WebSite JSON-LD schema cleanly
+  useEffect(() => {
+    const scriptId = "studio-org-jsonld";
+    let el = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (!el) {
+      el = document.createElement("script");
+      el.id = scriptId;
+      el.type = "application/ld+json";
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          name: brandConfig.fullName,
+          url: brandConfig.studioDomain,
+          email: brandConfig.contactEmail,
+          sameAs: [brandConfig.social.instagramUrl, brandConfig.parentBrandUrl],
+          parentOrganization: {
+            "@type": "Organization",
+            name: brandConfig.parentBrandName,
+            url: brandConfig.parentBrandUrl,
+          },
+          address: {
+            "@type": "PostalAddress",
+            addressCountry: "IN",
+          },
+        },
+        {
+          "@type": "WebSite",
+          name: brandConfig.fullName,
+          url: brandConfig.studioDomain,
+        },
+      ],
+    });
+    return () => {
+      document.getElementById(scriptId)?.remove();
+    };
+  }, []);
+
   // Subtle custom VIEW cursor over Selected Work cards
   useEffect(() => {
     const grid = workGridRef.current;

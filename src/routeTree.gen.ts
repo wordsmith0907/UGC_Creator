@@ -11,10 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccessibilityRouteImport } from './routes/accessibility'
+import { Route as AiTransparencyRouteImport } from './routes/ai-transparency'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreativeCapabilitiesRouteImport } from './routes/creative-capabilities'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ProcessRouteImport } from './routes/process'
+import { Route as SecurityAndTrustRouteImport } from './routes/security-and-trust'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as ServicesAiProductPhotographyRouteImport } from './routes/services/ai-product-photography'
 import { Route as ServicesAiProductVideoAdsRouteImport } from './routes/services/ai-product-video-ads'
@@ -44,6 +49,16 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccessibilityRoute = AccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiTransparencyRoute = AiTransparencyRouteImport.update({
+  id: '/ai-transparency',
+  path: '/ai-transparency',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -59,9 +74,24 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProcessRoute = ProcessRouteImport.update({
   id: '/process',
   path: '/process',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecurityAndTrustRoute = SecurityAndTrustRouteImport.update({
+  id: '/security-and-trust',
+  path: '/security-and-trust',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -168,10 +198,15 @@ const WorkOneProductMultipleConceptsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/ai-transparency': typeof AiTransparencyRoute
   '/contact': typeof ContactRoute
   '/creative-capabilities': typeof CreativeCapabilitiesRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/process': typeof ProcessRoute
+  '/security-and-trust': typeof SecurityAndTrustRoute
+  '/terms': typeof TermsRoute
   '/services/ai-product-photography': typeof ServicesAiProductPhotographyRoute
   '/services/ai-product-video-ads': typeof ServicesAiProductVideoAdsRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
@@ -194,10 +229,15 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/ai-transparency': typeof AiTransparencyRoute
   '/contact': typeof ContactRoute
   '/creative-capabilities': typeof CreativeCapabilitiesRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/process': typeof ProcessRoute
+  '/security-and-trust': typeof SecurityAndTrustRoute
+  '/terms': typeof TermsRoute
   '/services/ai-product-photography': typeof ServicesAiProductPhotographyRoute
   '/services/ai-product-video-ads': typeof ServicesAiProductVideoAdsRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
@@ -221,10 +261,15 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/ai-transparency': typeof AiTransparencyRoute
   '/contact': typeof ContactRoute
   '/creative-capabilities': typeof CreativeCapabilitiesRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/process': typeof ProcessRoute
+  '/security-and-trust': typeof SecurityAndTrustRoute
+  '/terms': typeof TermsRoute
   '/services/ai-product-photography': typeof ServicesAiProductPhotographyRoute
   '/services/ai-product-video-ads': typeof ServicesAiProductVideoAdsRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
@@ -249,10 +294,15 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/accessibility'
+    | '/ai-transparency'
     | '/contact'
     | '/creative-capabilities'
     | '/privacy'
+    | '/privacy-policy'
     | '/process'
+    | '/security-and-trust'
+    | '/terms'
     | '/services/ai-product-photography'
     | '/services/ai-product-video-ads'
     | '/services/carousel-design'
@@ -275,10 +325,15 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/accessibility'
+    | '/ai-transparency'
     | '/contact'
     | '/creative-capabilities'
     | '/privacy'
+    | '/privacy-policy'
     | '/process'
+    | '/security-and-trust'
+    | '/terms'
     | '/services/ai-product-photography'
     | '/services/ai-product-video-ads'
     | '/services/carousel-design'
@@ -301,10 +356,15 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/accessibility'
+    | '/ai-transparency'
     | '/contact'
     | '/creative-capabilities'
     | '/privacy'
+    | '/privacy-policy'
     | '/process'
+    | '/security-and-trust'
+    | '/terms'
     | '/services/ai-product-photography'
     | '/services/ai-product-video-ads'
     | '/services/carousel-design'
@@ -328,10 +388,15 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AccessibilityRoute: typeof AccessibilityRoute
+  AiTransparencyRoute: typeof AiTransparencyRoute
   ContactRoute: typeof ContactRoute
   CreativeCapabilitiesRoute: typeof CreativeCapabilitiesRoute
   PrivacyRoute: typeof PrivacyRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProcessRoute: typeof ProcessRoute
+  SecurityAndTrustRoute: typeof SecurityAndTrustRoute
+  TermsRoute: typeof TermsRoute
   ServicesAiProductPhotographyRoute: typeof ServicesAiProductPhotographyRoute
   ServicesAiProductVideoAdsRoute: typeof ServicesAiProductVideoAdsRoute
   ServicesCarouselDesignRoute: typeof ServicesCarouselDesignRoute
@@ -368,6 +433,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/accessibility': {
+      id: '/accessibility'
+      path: '/accessibility'
+      fullPath: '/accessibility'
+      preLoaderRoute: typeof AccessibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-transparency': {
+      id: '/ai-transparency'
+      path: '/ai-transparency'
+      fullPath: '/ai-transparency'
+      preLoaderRoute: typeof AiTransparencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -389,11 +468,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/process': {
       id: '/process'
       path: '/process'
       fullPath: '/process'
       preLoaderRoute: typeof ProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security-and-trust': {
+      id: '/security-and-trust'
+      path: '/security-and-trust'
+      fullPath: '/security-and-trust'
+      preLoaderRoute: typeof SecurityAndTrustRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -528,10 +628,15 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AccessibilityRoute: AccessibilityRoute,
+  AiTransparencyRoute: AiTransparencyRoute,
   ContactRoute: ContactRoute,
   CreativeCapabilitiesRoute: CreativeCapabilitiesRoute,
   PrivacyRoute: PrivacyRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProcessRoute: ProcessRoute,
+  SecurityAndTrustRoute: SecurityAndTrustRoute,
+  TermsRoute: TermsRoute,
   ServicesAiProductPhotographyRoute: ServicesAiProductPhotographyRoute,
   ServicesAiProductVideoAdsRoute: ServicesAiProductVideoAdsRoute,
   ServicesCarouselDesignRoute: ServicesCarouselDesignRoute,

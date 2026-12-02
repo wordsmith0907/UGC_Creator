@@ -6,6 +6,7 @@ import {
   navigationLinks,
   serviceNavDepartments,
 } from "../data/studio-config";
+import { consentManager } from "../lib/consent-manager";
 import { OptimizedImage } from "./StudioMedia";
 
 interface StudioLayoutProps {
@@ -345,152 +346,91 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
       <div className="studio-main-content">{children}</div>
 
       <footer className="site-footer">
-        <div className="footer-inner">
+        <div className="footer-inner footer-inner--five">
           <div className="footer-brand-col">
             <Link to="/" className="footer-brand-link" aria-label="Designmela Studio Home">
               <OptimizedImage
                 src={brandConfig.logoLight}
                 alt={brandConfig.fullName}
                 sizes="220px"
+                priority
                 className="footer-brand-logo"
               />
             </Link>
             <p className="footer-tagline">{brandConfig.descriptor}</p>
-            <p className="footer-bio">{brandConfig.tagline}</p>
-          </div>
-
-          <div className="footer-nav-col">
-            <p className="footer-col-title">STUDIO</p>
-            <nav className="footer-nav-links" aria-label="Footer Navigation">
-              {navigationLinks.map((item) => (
-                <Link key={item.to} to={item.to}>
-                  {item.label}
-                </Link>
-              ))}
-              <Link to="/creative-capabilities">Creative Capabilities</Link>
-              <Link to="/contact">Contact</Link>
-            </nav>
-          </div>
-
-          <div className="footer-nav-col">
-            <p className="footer-col-title">SERVICES &amp; FORMATS</p>
-            <nav className="footer-nav-links" aria-label="Services and Formats">
-              <Link to="/services/tiktok-ai-ugc">TikTok AI UGC</Link>
-              <Link to="/services/instagram-reels-ugc">Instagram Reels</Link>
-              <Link to="/services/ai-product-video-ads">AI Product Video Ads</Link>
-              <Link to="/services/virtual-influencer-content">Virtual Influencer Content</Link>
-              <Link to="/services/ai-product-photography">AI Product Photography</Link>
-              <Link to="/services/carousel-design">Carousel Design</Link>
-              <Link to="/work/consistent-virtual-models">Virtual Model Ecosystem</Link>
-              <Link to="/work/one-product-multiple-concepts">One Product, Multiple Concepts</Link>
-            </nav>
-          </div>
-
-          <div className="footer-social-col">
-            <p className="footer-col-title">CONNECT</p>
-            <div className="footer-social-stack">
-              <a
-                href={brandConfig.social.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-link"
-              >
-                <svg
-                  className="footer-social-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
-                <span>{brandConfig.social.instagramHandle}</span>
+            <p className="footer-bio">
+              India-based creative production studio working with brands worldwide.
+            </p>
+            <div className="footer-direct-contacts">
+              <a href={`mailto:${brandConfig.contactEmail}`} className="footer-social-link">
+                <span>{brandConfig.contactEmail}</span>
               </a>
-
               <a
                 href={brandConfig.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-social-link"
               >
-                <svg
-                  className="footer-social-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                </svg>
-                <span>WhatsApp Studio</span>
+                <span>WhatsApp · {brandConfig.phoneDisplay}</span>
               </a>
-
-              <a href={brandConfig.phoneHref} className="footer-social-link">
-                <svg
-                  className="footer-social-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                <span>{brandConfig.phoneDisplay}</span>
-              </a>
-
-              <a href={`mailto:${brandConfig.contactEmail}`} className="footer-social-link">
-                <svg
-                  className="footer-social-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-                <span>{brandConfig.contactEmail}</span>
-              </a>
-
               <a
-                href={brandConfig.parentBrandUrl}
+                href={brandConfig.social.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-social-link"
               >
-                <svg
-                  className="footer-social-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M3.6 9h16.8" />
-                  <path d="M3.6 15h16.8" />
-                  <path d="M12 3a14 14 0 0 0 0 18" />
-                  <path d="M12 3a14 14 0 0 1 0 18" />
-                </svg>
-                <span>designmela.com</span>
+                <span>Instagram · {brandConfig.social.instagramHandle}</span>
               </a>
             </div>
+          </div>
+
+          <div className="footer-nav-col">
+            <p className="footer-col-title">01 — STUDIO</p>
+            <nav className="footer-nav-links" aria-label="Studio Links">
+              <Link to="/about">About</Link>
+              <Link to="/work">Work</Link>
+              <Link to="/process">Process</Link>
+              <Link to="/contact">Contact</Link>
+            </nav>
+          </div>
+
+          <div className="footer-nav-col">
+            <p className="footer-col-title">02 — SERVICES</p>
+            <nav className="footer-nav-links" aria-label="Services Links">
+              <Link to="/services/full-brand-launch">Full Brand Launch</Link>
+              <Link to="/services/visual-production">Visual Production</Link>
+              <Link to="/services/video-production">Video Production</Link>
+              <Link to="/services/social-content">Social Media &amp; Content</Link>
+              <Link to="/services/carousel-design">Carousel Design</Link>
+            </nav>
+          </div>
+
+          <div className="footer-nav-col">
+            <p className="footer-col-title">03 — EXPLORE</p>
+            <nav className="footer-nav-links" aria-label="Explore Formats">
+              <Link to="/creative-capabilities">Creative Capabilities</Link>
+              <Link to="/services/tiktok-ai-ugc">AI UGC</Link>
+              <Link to="/services/ai-product-video-ads">Product Video Ads</Link>
+              <Link to="/services/ai-product-photography">Product Photography</Link>
+            </nav>
+          </div>
+
+          <div className="footer-nav-col">
+            <p className="footer-col-title">04 — LEGAL &amp; TRUST</p>
+            <nav className="footer-nav-links" aria-label="Legal and Trust">
+              <Link to="/privacy-policy">Privacy Policy</Link>
+              <Link to="/terms">Terms of Service</Link>
+              <button
+                type="button"
+                className="footer-pref-trigger"
+                onClick={() => consentManager.openPreferencesModal()}
+              >
+                Cookie Preferences
+              </button>
+              <Link to="/security-and-trust">Security &amp; Trust</Link>
+              <Link to="/ai-transparency">AI Transparency</Link>
+              <Link to="/accessibility">Accessibility</Link>
+            </nav>
           </div>
         </div>
 
@@ -499,12 +439,6 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
             © {new Date().getFullYear()} {brandConfig.fullName}. All rights reserved.
           </p>
           <div className="footer-bottom-links">
-            <Link to="/privacy" className="footer-credit-link">
-              Privacy Policy
-            </Link>
-            <span className="footer-bottom-sep" aria-hidden="true">
-              ·
-            </span>
             <p className="footer-credit">
               <span className="footer-credit-label">A creative studio by </span>
               <a

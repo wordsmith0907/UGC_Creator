@@ -36,6 +36,9 @@ export interface ContactFormData {
   assetQuantity?: string;
   hasExistingPhotography?: string;
   targetPlatforms?: string[];
+  portfolioPermissionInterest?: boolean;
+  companyWebsiteConfirm?: string;
+  referenceFile?: File | null;
 }
 
 export interface FormErrors {
@@ -49,8 +52,8 @@ export interface FormErrors {
 
 export interface SubmissionResult {
   success: boolean;
-  error?: string;
-  unconfigured?: boolean;
+  error?: string | undefined;
+  unconfigured?: boolean | undefined;
 }
 
 // Client-side rate-limiting / duplicate prevention state
@@ -152,20 +155,43 @@ export async function submitContactForm(data: ContactFormData): Promise<Submissi
   }
 
   const env = (import.meta as unknown as { env?: Record<string, string> }).env || {};
-  const apiUrl = env["VITE_CONTACT_API_URL"];
+  const apiUrl = env["VITE_CONTACT_API_URL"] || "/api/enquiry";
   const isTestMode = env["VITE_CONTACT_TEST_MODE"] === "true" || env["MODE"] === "test";
 
   // Safe testing mode (for automated / local test without sending live email)
-  if (isTestMode && !apiUrl) {
+  if (isTestMode && !env["VITE_CONTACT_API_URL"]) {
     await new Promise((res) => setTimeout(res, 750));
     lastSubmissionTimestamp = now;
     lastSubmissionHash = submissionHash;
     return { success: true };
   }
 
-  // If a real backend endpoint is configured
-  if (apiUrl) {
-    try {
+  try {
+    let response: Response;
+    if (data.referenceFile) {
+      const fd = new FormData();
+      fd.set("name", data.name.trim());
+      fd.set("email", data.email.trim());
+      fd.set("brand", data.brand.trim());
+      fd.set("country", data.country.trim());
+      fd.set("service", data.service.trim());
+      fd.set("message", data.message.trim());
+      fd.set("website", data.website?.trim() || "");
+      fd.set("budget", data.budget?.trim() || "");
+      fd.set("preferredMethod", data.preferredMethod?.trim() || "Email");
+      fd.set("timeline", data.timeline?.trim() || "");
+      fd.set("referenceLinks", data.referenceLinks?.trim() || "");
+      fd.set("launchStage", data.launchStage?.trim() || "");
+      fd.set("neededAssets", data.neededAssets?.join(", ") || "");
+      fd.set("assetQuantity", data.assetQuantity?.trim() || "");
+      fd.set("hasExistingPhotography", data.hasExistingPhotography?.trim() || "");
+      fd.set("targetPlatforms", data.targetPlatforms?.join(", ") || "");
+      fd.set("portfolioPermissionInterest", data.portfolioPermissionInterest ? "Yes" : "No");
+      fd.set("companyWebsiteConfirm", data.companyWebsiteConfirm || "");
+      fd.set("referenceFile", data.referenceFile, data.referenceFile.name);
+
+      response = await fetch(apiUrl, { method: "POST", body: fd });
+    } else {
       const payload = {
         studio: brandConfig.fullName,
         name: data.name.trim(),
@@ -184,12 +210,14 @@ export async function submitContactForm(data: ContactFormData): Promise<Submissi
         assetQuantity: data.assetQuantity?.trim() || "",
         hasExistingPhotography: data.hasExistingPhotography?.trim() || "",
         targetPlatforms: data.targetPlatforms?.join(", ") || "",
+        portfolioPermissionInterest: data.portfolioPermissionInterest ? "Yes" : "No",
+        companyWebsiteConfirm: data.companyWebsiteConfirm || "",
         to: brandConfig.contactEmail,
         replyTo: data.email.trim(),
         submittedAt: new Date().toISOString(),
       };
 
-      const response = await fetch(apiUrl, {
+      response = await fetch(apiUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -197,31 +225,32 @@ export async function submitContactForm(data: ContactFormData): Promise<Submissi
         },
         body: JSON.stringify(payload),
       });
+    }
 
-      if (!response.ok) {
-        return {
-          success: false,
-          error:
-            "Your enquiry couldn't be confirmed. Please try again, or reach us directly via email.",
-        };
-      }
+    const resJson = (await response.json().catch(() => ({}))) as {
+      success?: boolean;
+      error?: string;
+      unconfigured?: boolean;
+    };
 
-      lastSubmissionTimestamp = now;
-      lastSubmissionHash = submissionHash;
-      return { success: true };
-    } catch {
+    if (!response.ok || !resJson.success) {
       return {
         success: false,
+        unconfigured: resJson.unconfigured,
         error:
-          "Your enquiry couldn't be confirmed. Please try again, or reach us directly via email.",
+          resJson.error ||
+          "Your enquiry couldn't be confirmed. Please try again, or reach us at hello@designmela.com.",
       };
     }
-  }
 
-  // Unconfigured state: Honest actionable notice
-  return {
-    success: false,
-    unconfigured: true,
-    error: `Contact backend is not configured yet (missing VITE_CONTACT_API_URL). Please connect an enquiry webhook or contact ${brandConfig.contactEmail}.`,
-  };
+    lastSubmissionTimestamp = now;
+    lastSubmissionHash = submissionHash;
+    return { success: true };
+  } catch {
+    return {
+      success: false,
+      error:
+        "Your enquiry couldn't be confirmed. Please try again, or email hello@designmela.com directly.",
+    };
+  }
 }

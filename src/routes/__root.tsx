@@ -10,22 +10,34 @@ import {
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { ConsentSystem } from "../components/ConsentSystem";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="font-serif text-7xl text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-medium text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <div className="error-shell">
+      <div className="error-shell-card">
+        <p className="studio-eyebrow" style={{ justifyContent: "center" }}>
+          <span className="studio-eyebrow-dot" aria-hidden="true" />
+          404 · PAGE NOT FOUND
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-primary-foreground transition-colors hover:opacity-90"
-          >
-            Return to Studio
+        <h1 className="error-shell-code">404</h1>
+        <h2 className="error-shell-title">This studio page couldn&apos;t be found.</h2>
+        <p className="error-shell-copy">
+          The page you requested may have moved or the address may contain a typo. Browse our
+          portfolio collections or start a project enquiry below.
+        </p>
+        <div className="error-shell-actions">
+          <Link to="/" className="btn-studio-primary">
+            Return to Home →
+          </Link>
+          <Link to="/services/full-brand-launch" className="btn-studio-secondary">
+            Full Brand Launch
+          </Link>
+          <Link to="/work" className="btn-studio-secondary">
+            View Work
+          </Link>
+          <Link to="/contact" className="btn-studio-secondary">
+            Contact Studio
           </Link>
         </div>
       </div>
@@ -38,29 +50,30 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-medium tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+    <div className="error-shell">
+      <div className="error-shell-card">
+        <p className="studio-eyebrow" style={{ justifyContent: "center" }}>
+          <span className="studio-eyebrow-dot" aria-hidden="true" />
+          TEMPORARY ISSUE
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <h1 className="error-shell-title">This page didn&apos;t load cleanly</h1>
+        <p className="error-shell-copy">
+          Something unexpected interrupted rendering on our side. Try reloading or return to the
+          studio homepage.
+        </p>
+        <div className="error-shell-actions">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-xs font-medium uppercase tracking-wider text-primary-foreground transition-opacity hover:opacity-90"
+            className="btn-studio-primary"
           >
-            Try again
+            Try Again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-full border border-border bg-background px-5 py-2 text-xs font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-secondary"
-          >
-            Go home
+          <a href="/" className="btn-studio-secondary">
+            Return Home
           </a>
         </div>
       </div>
@@ -145,6 +158,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <ConsentSystem />
     </QueryClientProvider>
   );
 }

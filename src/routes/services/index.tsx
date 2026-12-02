@@ -1,6 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { studioServices } from "../../data/projects";
-import { fullBrandLaunchData, signatureExperiencesConfig } from "../../data/studio-config";
+import {
+  brandConfig,
+  fullBrandLaunchData,
+  signatureExperiencesConfig,
+} from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { OptimizedImage } from "../../components/StudioMedia";
 import { ManagedVideo } from "../../components/ManagedVideo";
@@ -12,9 +16,12 @@ export const Route = createFileRoute("/services/")({
       {
         name: "description",
         content:
-          "Three specialised creative departments at Designmela Studio: AI Visual Production, AI Video Production, and Social Media & Content.",
+          "Three specialised creative departments alongside Full Brand Launch at Designmela Studio: AI Visual Production, AI Video Production, and Social Media & Content.",
       },
+      { property: "og:title", content: "Services | Designmela Studio" },
+      { property: "og:url", content: `${brandConfig.studioDomain}/services` },
     ],
+    links: [{ rel: "canonical", href: `${brandConfig.studioDomain}/services` }],
   }),
   component: ServicesOverviewPage,
 });

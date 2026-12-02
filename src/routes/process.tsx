@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { processStages } from "../data/studio-config";
+import { brandConfig, processStages } from "../data/studio-config";
 import { StudioLayout } from "../components/StudioLayout";
 import { InteractiveProcessCanvas } from "../components/InteractiveProcessCanvas";
 
@@ -12,7 +12,10 @@ export const Route = createFileRoute("/process")({
         content:
           "Interactive creative process canvas and four-stage methodology (Discover, Direct, Produce, Deliver) showing how Designmela Studio transforms a product brief into campaigns.",
       },
+      { property: "og:title", content: "Inside the Creative Process | Designmela Studio" },
+      { property: "og:url", content: `${brandConfig.studioDomain}/process` },
     ],
+    links: [{ rel: "canonical", href: `${brandConfig.studioDomain}/process` }],
   }),
   component: ProcessPage,
 });

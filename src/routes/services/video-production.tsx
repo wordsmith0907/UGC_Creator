@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { studioProjects, studioServices } from "../../data/projects";
+import { brandConfig } from "../../data/studio-config";
 import { ServiceDepartmentPage } from "../../components/ServiceDepartmentPage";
 
 export const Route = createFileRoute("/services/video-production")({
@@ -11,7 +12,10 @@ export const Route = createFileRoute("/services/video-production")({
         content:
           "Vertical AI UGC videos, creator-style product reels and brand showcase commercials engineered for modern social feeds.",
       },
+      { property: "og:title", content: "AI Video Production | Designmela Studio" },
+      { property: "og:url", content: `${brandConfig.studioDomain}/services/video-production` },
     ],
+    links: [{ rel: "canonical", href: `${brandConfig.studioDomain}/services/video-production` }],
   }),
   component: VideoProductionServicePage,
 });

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback, type FormEvent, type MouseEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { EyeFollowCTA } from "./EyeFollowCTA";
 import { brandConfig, contactConfig } from "../data/studio-config";
 import {
@@ -35,6 +36,9 @@ const initialFormState: ContactFormData = {
   assetQuantity: "",
   hasExistingPhotography: "",
   targetPlatforms: [],
+  portfolioPermissionInterest: false,
+  companyWebsiteConfirm: "",
+  referenceFile: null,
 };
 
 export function EditorialContact({
@@ -53,6 +57,7 @@ export function EditorialContact({
 
   const [confirmedFirstName, setConfirmedFirstName] = useState<string>("");
   const [errors, setErrors] = useState<FormErrors>({});
+  const [fileError, setFileError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -882,8 +887,123 @@ export function EditorialContact({
                       tabIndex={isFormVisible && !isClosing ? 0 : -1}
                     />
                   </div>
+
+                  {/* Optional Protected Packshot / Reference Upload */}
+                  <div
+                    className="enquiry-field enquiry-field--full"
+                    style={{ "--field-i": 7 } as React.CSSProperties}
+                  >
+                    <label htmlFor="contact-reference-file">
+                      OPTIONAL REFERENCE PACKSHOT OR BRIEF (JPG, PNG, WEBP OR PDF · MAX 5 MB)
+                    </label>
+                    <div className="enquiry-file-row">
+                      <input
+                        id="contact-reference-file"
+                        name="referenceFile"
+                        type="file"
+                        accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+                        disabled={state === "submitting" || isClosing}
+                        onChange={(e) => {
+                          const file = e.target.files?.[0] || null;
+                          setFileError(null);
+                          if (!file) {
+                            setFormData((p) => ({ ...p, referenceFile: null }));
+                            return;
+                          }
+                          if (file.size > 5 * 1024 * 1024) {
+                            setFileError("Selected file exceeds 5 MB limit.");
+                            e.target.value = "";
+                            return;
+                          }
+                          const allowed = [
+                            "image/jpeg",
+                            "image/png",
+                            "image/webp",
+                            "application/pdf",
+                          ];
+                          if (!allowed.includes(file.type)) {
+                            setFileError("Only JPG, PNG, WebP, and PDF files are accepted.");
+                            e.target.value = "";
+                            return;
+                          }
+                          setFormData((p) => ({ ...p, referenceFile: file }));
+                        }}
+                        tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                      />
+                      {formData.referenceFile && (
+                        <button
+                          type="button"
+                          className="enquiry-file-clear"
+                          onClick={() => {
+                            setFormData((p) => ({ ...p, referenceFile: null }));
+                            setFileError(null);
+                            const el = document.getElementById(
+                              "contact-reference-file",
+                            ) as HTMLInputElement | null;
+                            if (el) el.value = "";
+                          }}
+                          tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                        >
+                          Remove file
+                        </button>
+                      )}
+                    </div>
+                    {fileError && <span className="enquiry-error">{fileError}</span>}
+                    <span className="enquiry-file-hint">
+                      Validated by file signature and kept confidential—never saved in public web
+                      folders.
+                    </span>
+                  </div>
                 </>
               )}
+
+              {/* Anti-spam honeypot field — intentionally hidden from real visitors */}
+              <div className="enquiry-hp-field" aria-hidden="true">
+                <label htmlFor="contact-hp-confirm">Leave this field empty</label>
+                <input
+                  id="contact-hp-confirm"
+                  name="companyWebsiteConfirm"
+                  type="text"
+                  autoComplete="off"
+                  tabIndex={-1}
+                  value={formData.companyWebsiteConfirm || ""}
+                  onChange={(e) =>
+                    setFormData((p) => ({ ...p, companyWebsiteConfirm: e.target.value }))
+                  }
+                />
+              </div>
+
+              {/* Separate unticked optional portfolio permission & Privacy acknowledgement */}
+              <div
+                className="enquiry-field enquiry-field--full enquiry-privacy-block"
+                style={{ "--field-i": 8 } as React.CSSProperties}
+              >
+                <label className="enquiry-checkbox-row" htmlFor="contact-portfolio-permission">
+                  <input
+                    id="contact-portfolio-permission"
+                    type="checkbox"
+                    disabled={state === "submitting" || isClosing}
+                    checked={Boolean(formData.portfolioPermissionInterest)}
+                    onChange={(e) =>
+                      setFormData((p) => ({
+                        ...p,
+                        portfolioPermissionInterest: e.target.checked,
+                      }))
+                    }
+                    tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                  />
+                  <span>
+                    Optional: I am open to discussing future public portfolio showcase of completed
+                    work (never published without separate explicit written permission).
+                  </span>
+                </label>
+                <p className="enquiry-privacy-ack">
+                  By submitting this form, you acknowledge that your information will be handled as
+                  described in our <Link to="/privacy-policy">Privacy Policy</Link>. Project
+                  materials are kept strictly confidential under{" "}
+                  <Link to="/security-and-trust">Security &amp; Trust</Link>.
+                </p>
+              </div>
 
               {/* Submit button & international pricing clarity */}
               <div className="enquiry-submit-row" style={{ "--field-i": 8 } as React.CSSProperties}>

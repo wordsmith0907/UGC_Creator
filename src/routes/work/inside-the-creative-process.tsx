@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { brandConfig } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { InteractiveProcessCanvas } from "../../components/InteractiveProcessCanvas";
 
@@ -11,6 +12,14 @@ export const Route = createFileRoute("/work/inside-the-creative-process")({
         content:
           "Interactive seven-node production breakdown demonstrating how Designmela Studio turns a brief into moodboards, storyboards, scenes, motion and final campaign creatives.",
       },
+      { property: "og:title", content: "Inside the Creative Process | Designmela Studio" },
+      {
+        property: "og:url",
+        content: `${brandConfig.studioDomain}/work/inside-the-creative-process`,
+      },
+    ],
+    links: [
+      { rel: "canonical", href: `${brandConfig.studioDomain}/work/inside-the-creative-process` },
     ],
   }),
   component: InsideCreativeProcessPage,

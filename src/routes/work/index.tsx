@@ -9,7 +9,7 @@ import {
   type CreatorNiche,
   type StudioProject,
 } from "../../data/projects";
-import { signatureExperiencesConfig } from "../../data/studio-config";
+import { brandConfig, signatureExperiencesConfig } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { PortfolioCard } from "../../components/PortfolioCard";
 import { ProjectLightbox } from "../../components/ProjectLightbox";
@@ -25,7 +25,10 @@ export const Route = createFileRoute("/work/")({
         content:
           "Curated studio portfolio across Product Worlds, Creator Content, Product Films, Campaign Concepts, Social Content and Brand Identity.",
       },
+      { property: "og:title", content: "Work & Portfolio | Designmela Studio" },
+      { property: "og:url", content: `${brandConfig.studioDomain}/work` },
     ],
+    links: [{ rel: "canonical", href: `${brandConfig.studioDomain}/work` }],
   }),
   component: WorkPortfolioPage,
 });

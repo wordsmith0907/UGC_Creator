@@ -89,7 +89,23 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://studio.designmela.com/privacy</loc>
+    <loc>https://studio.designmela.com/privacy-policy</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://studio.designmela.com/terms</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://studio.designmela.com/security-and-trust</loc>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://studio.designmela.com/ai-transparency</loc>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://studio.designmela.com/accessibility</loc>
     <priority>0.4</priority>
   </url>
 </urlset>
