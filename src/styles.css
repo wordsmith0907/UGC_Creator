@@ -2,6 +2,10 @@
 @source "../src";
 @import "tw-animate-css";
 
+picture {
+  display: contents;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*

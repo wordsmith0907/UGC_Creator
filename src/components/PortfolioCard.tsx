@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import type { StudioProject } from "../data/projects";
+import { OptimizedImage } from "./StudioMedia";
 
 interface PortfolioCardProps {
   project: StudioProject;
@@ -53,12 +54,10 @@ export function PortfolioCard({
 
   const mediaContent = (
     <>
-      <img
+      <OptimizedImage
         src={project.poster || project.image}
         alt={`${project.title} — ${project.productIndustry}`}
-        loading="lazy"
-        decoding="async"
-        draggable={false}
+        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 420px"
         className={`sc-card-poster ${isPlaying ? "is-hidden" : ""}`}
       />
 
@@ -70,7 +69,7 @@ export function PortfolioCard({
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           onPlaying={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           onError={() => {

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useRef, type PointerEvent } from "react";
 import { socialAndCarouselProjects } from "../../data/projects";
 import { StudioLayout } from "../../components/StudioLayout";
+import { OptimizedImage } from "../../components/StudioMedia";
 
 export const Route = createFileRoute("/services/carousel-design")({
   head: () => ({
@@ -179,11 +180,12 @@ function CarouselDesignPage() {
                 aria-label={`${activeDeck.title} active slide view (swipe left or right)`}
               >
                 {activeSlide && (
-                  <img
+                  <OptimizedImage
                     src={activeSlide.image}
                     alt={activeSlide.alt}
+                    sizes="(max-width: 767px) 92vw, 560px"
+                    priority
                     className="cd-stage-img"
-                    draggable={false}
                   />
                 )}
               </div>
@@ -242,7 +244,7 @@ function CarouselDesignPage() {
                       onClick={() => setActiveSlideIdx(idx)}
                       aria-label={`Select slide ${s.slideNumber}`}
                     >
-                      <img src={s.image} alt={s.alt} draggable={false} />
+                      <OptimizedImage src={s.image} alt={s.alt} sizes="110px" />
                       <span>{s.slideNumber}</span>
                     </button>
                   ))}

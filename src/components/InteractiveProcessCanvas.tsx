@@ -1,6 +1,7 @@
 import { useState, type KeyboardEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { creativeWorkflowNodes } from "../data/studio-config";
+import { OptimizedImage } from "./StudioMedia";
 
 export function InteractiveProcessCanvas() {
   const [activeNodeIdx, setActiveNodeIdx] = useState<number>(0);
@@ -83,7 +84,7 @@ export function InteractiveProcessCanvas() {
                     <span className="wf-node-port" aria-hidden="true" />
                   </div>
                   <div className="wf-node-thumb">
-                    <img src={node.image} alt="" draggable={false} />
+                    <OptimizedImage src={node.image} alt="" sizes="140px" />
                   </div>
                   <span className="wf-node-title">{node.label}</span>
                   <span className="wf-node-role">{node.role}</span>
@@ -109,25 +110,34 @@ export function InteractiveProcessCanvas() {
                   poster={activeNode.image}
                   controls
                   playsInline
+                  preload="metadata"
                   className="wf-inspector-video"
                 />
               </div>
             ) : activeNode.mediaType === "comparison" && activeNode.secondaryImage ? (
               <div className="wf-inspector-pair">
                 <figure className="wf-pair-item">
-                  <img src={activeNode.image} alt={activeNode.headline} draggable={false} />
+                  <OptimizedImage
+                    src={activeNode.image}
+                    alt={activeNode.headline}
+                    sizes="(max-width: 767px) 45vw, 340px"
+                  />
                 </figure>
                 <figure className="wf-pair-item">
-                  <img
+                  <OptimizedImage
                     src={activeNode.secondaryImage}
                     alt={`${activeNode.label} secondary comparison`}
-                    draggable={false}
+                    sizes="(max-width: 767px) 45vw, 340px"
                   />
                 </figure>
               </div>
             ) : (
               <div className="wf-inspector-single">
-                <img src={activeNode.image} alt={activeNode.headline} draggable={false} />
+                <OptimizedImage
+                  src={activeNode.image}
+                  alt={activeNode.headline}
+                  sizes="(max-width: 767px) 92vw, 620px"
+                />
               </div>
             )}
             <p className="wf-inspector-caption">{activeNode.caption}</p>

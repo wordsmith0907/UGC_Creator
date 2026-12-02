@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import type { StudioProject } from "../data/projects";
+import { OptimizedImage } from "./StudioMedia";
 
 interface ProjectLightboxProps {
   project: StudioProject | null;
@@ -116,7 +117,13 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
                 className="lightbox-video"
               />
             ) : (
-              <img src={activeImage} alt={activeAlt} className="lightbox-img" />
+              <OptimizedImage
+                src={activeImage}
+                alt={activeAlt}
+                sizes="(max-width: 767px) 92vw, 680px"
+                priority
+                className="lightbox-img"
+              />
             )}
           </div>
 
@@ -189,7 +196,7 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
                     }}
                     aria-label={`Play ${vv.label}`}
                   >
-                    <img src={vv.poster} alt={vv.alt} />
+                    <OptimizedImage src={vv.poster} alt={vv.alt} sizes="110px" />
                     <span>{vv.label}</span>
                   </button>
                 ))}
@@ -219,7 +226,7 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
                     onClick={() => setActiveSlideIdx(idx)}
                     aria-label={`View slide ${s.slideNumber}: ${s.title}`}
                   >
-                    <img src={s.image} alt={s.alt} />
+                    <OptimizedImage src={s.image} alt={s.alt} sizes="110px" />
                     <span>Slide {s.slideNumber}</span>
                   </button>
                 ))}
@@ -238,7 +245,11 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
                     className={`lightbox-var-thumb ${selectedVariationIdx === -2 ? "is-active" : ""}`}
                     onClick={() => setSelectedVariationIdx(-2)}
                   >
-                    <img src={project.originalImage} alt="Original product input" />
+                    <OptimizedImage
+                      src={project.originalImage}
+                      alt="Original product input"
+                      sizes="110px"
+                    />
                     <span>00 Source</span>
                   </button>
                 )}
@@ -249,7 +260,7 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
                     className={`lightbox-var-thumb ${selectedVariationIdx === idx || (selectedVariationIdx === -1 && idx === 0) ? "is-active" : ""}`}
                     onClick={() => setSelectedVariationIdx(idx)}
                   >
-                    <img src={v.image} alt={v.alt} />
+                    <OptimizedImage src={v.image} alt={v.alt} sizes="110px" />
                     <span>{v.label}</span>
                   </button>
                 ))}

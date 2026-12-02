@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { aboutConfig, comingSoonConfig } from "../data/studio-config";
 import { StudioLayout } from "../components/StudioLayout";
+import { OptimizedImage } from "../components/StudioMedia";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -37,17 +38,18 @@ function AboutPage() {
         <div className="about-layout">
           <div className="about-images">
             <div className="about-img-primary">
-              <img
+              <OptimizedImage
                 src={aboutConfig.visuals.primary.image}
                 alt={aboutConfig.visuals.primary.alt}
-                draggable={false}
+                sizes="(max-width: 767px) 92vw, 480px"
+                priority
               />
             </div>
             <div className="about-img-secondary">
-              <img
+              <OptimizedImage
                 src={aboutConfig.visuals.secondary.image}
                 alt={aboutConfig.visuals.secondary.alt}
-                draggable={false}
+                sizes="(max-width: 767px) 70vw, 320px"
               />
             </div>
           </div>

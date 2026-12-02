@@ -4,6 +4,7 @@ import type { StudioServiceGroup, StudioProject } from "../data/projects";
 import { StudioLayout } from "./StudioLayout";
 import { PortfolioCard } from "./PortfolioCard";
 import { ProjectLightbox } from "./ProjectLightbox";
+import { OptimizedImage } from "./StudioMedia";
 
 interface ServiceDepartmentPageProps {
   service: StudioServiceGroup;
@@ -94,14 +95,16 @@ export function ServiceDepartmentPage({
                 poster={service.media.poster || service.media.image}
                 controls
                 playsInline
+                preload="metadata"
                 className="svc-detail-video"
               />
             ) : (
-              <img
+              <OptimizedImage
                 src={service.media.image}
                 alt={service.media.alt}
+                sizes="(max-width: 767px) 92vw, 560px"
+                priority
                 className="svc-detail-image"
-                draggable={false}
               />
             )}
             <figcaption className="svc-media-caption">{service.media.caption}</figcaption>

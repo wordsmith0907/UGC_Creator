@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { filmCaseStudyData } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
+import { OptimizedImage } from "../../components/StudioMedia";
 
 export const Route = createFileRoute("/work/from-brief-to-final-film")({
   head: () => ({
@@ -94,10 +95,10 @@ function BriefToFinalFilmPage() {
 
           <div className="film-direction-grid">
             <figure className="film-moodboard-figure">
-              <img
+              <OptimizedImage
                 src={moodboardImage}
                 alt="Warm linen flat-lay moodboard with beeswax, cinnamon sticks, dried orange slice, saffron-crimson textile, oak block and brass matchbox"
-                draggable={false}
+                sizes="(max-width: 767px) 92vw, 560px"
               />
               <figcaption className="svc-media-caption">
                 Generated Materiality Board — Raw beeswax, crimson/saffron pattern cues, oak grain
@@ -152,7 +153,11 @@ function BriefToFinalFilmPage() {
             {storyboardBeats.map((beat) => (
               <article key={beat.beat} className="film-beat-card">
                 <div className="film-beat-frame">
-                  <img src={beat.image} alt={beat.title} loading="lazy" draggable={false} />
+                  <OptimizedImage
+                    src={beat.image}
+                    alt={beat.title}
+                    sizes="(max-width: 767px) 92vw, 320px"
+                  />
                 </div>
                 <div className="film-beat-body">
                   <span className="film-beat-time">{beat.beat}</span>

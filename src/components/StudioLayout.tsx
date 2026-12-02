@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { brandConfig, navigationLinks } from "../data/studio-config";
+import { OptimizedImage } from "./StudioMedia";
 
 interface StudioLayoutProps {
   children: ReactNode;
@@ -55,11 +56,12 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
           aria-label="Designmela Studio Home"
           onClick={() => setMobileMenuOpen(false)}
         >
-          <img
+          <OptimizedImage
             src={brandConfig.logoDark}
             alt={brandConfig.fullName}
+            sizes="220px"
+            priority
             className="site-nav-logo"
-            draggable={false}
           />
         </Link>
 
@@ -143,11 +145,11 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
         <div className="footer-inner">
           <div className="footer-brand-col">
             <Link to="/" className="footer-brand-link" aria-label="Designmela Studio Home">
-              <img
+              <OptimizedImage
                 src={brandConfig.logoLight}
                 alt={brandConfig.fullName}
+                sizes="220px"
                 className="footer-brand-logo"
-                draggable={false}
               />
             </Link>
             <p className="footer-tagline">{brandConfig.descriptor}</p>

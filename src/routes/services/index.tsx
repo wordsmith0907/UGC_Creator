@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { studioServices } from "../../data/projects";
 import { signatureExperiencesConfig } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
+import { OptimizedImage } from "../../components/StudioMedia";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
@@ -78,10 +79,15 @@ function ServicesOverviewPage() {
                     poster={svc.media.poster || svc.media.image}
                     controls
                     playsInline
+                    preload="none"
                     className="svc-overview-video"
                   />
                 ) : (
-                  <img src={svc.media.image} alt={svc.media.alt} loading="lazy" draggable={false} />
+                  <OptimizedImage
+                    src={svc.media.image}
+                    alt={svc.media.alt}
+                    sizes="(max-width: 767px) 92vw, 520px"
+                  />
                 )}
               </div>
             </article>
@@ -108,7 +114,11 @@ function ServicesOverviewPage() {
             {signatureExperiencesConfig.map((exp) => (
               <Link key={exp.id} to={exp.to} className="home-exp-card">
                 <div className="home-exp-media">
-                  <img src={exp.image} alt={exp.alt} loading="lazy" draggable={false} />
+                  <OptimizedImage
+                    src={exp.image}
+                    alt={exp.alt}
+                    sizes="(max-width: 767px) 92vw, 380px"
+                  />
                 </div>
                 <div className="home-exp-body">
                   <span className="home-exp-num">EXPERIENCE {exp.number}</span>

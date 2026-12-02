@@ -1,5 +1,6 @@
 import { useState, useRef, type PointerEvent } from "react";
 import { oneProductShowcase } from "../data/studio-config";
+import { OptimizedImage } from "./StudioMedia";
 
 interface OneProductConceptsProps {
   onExploreClick?: () => void;
@@ -71,11 +72,10 @@ export function OneProductConcepts({ onExploreClick }: OneProductConceptsProps) 
           <div className="opc-controls-col">
             <div className="opc-origin-card">
               <div className="opc-origin-thumb">
-                <img
+                <OptimizedImage
                   src={originalProduct.image}
                   alt={originalProduct.alt}
-                  loading="lazy"
-                  draggable={false}
+                  sizes="96px"
                 />
               </div>
               <div className="opc-origin-meta">
@@ -125,12 +125,11 @@ export function OneProductConcepts({ onExploreClick }: OneProductConceptsProps) 
                 onLostPointerCapture={handlePointerUp}
               >
                 {/* Transformed Concept Visual (Right side) */}
-                <img
+                <OptimizedImage
                   src={activeConcept.image}
                   alt={activeConcept.alt}
+                  sizes="(max-width: 767px) 92vw, 640px"
                   className="opc-compare-img"
-                  loading="lazy"
-                  draggable={false}
                 />
 
                 {/* Original Source Packshot Layer (Left clip) */}
@@ -140,12 +139,11 @@ export function OneProductConcepts({ onExploreClick }: OneProductConceptsProps) 
                     clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
                   }}
                 >
-                  <img
+                  <OptimizedImage
                     src={originalProduct.image}
                     alt={originalProduct.alt}
+                    sizes="(max-width: 767px) 92vw, 640px"
                     className="opc-compare-img"
-                    loading="lazy"
-                    draggable={false}
                   />
                 </div>
 

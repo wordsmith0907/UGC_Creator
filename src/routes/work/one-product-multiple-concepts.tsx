@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { oneProductShowcase } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { OneProductConcepts } from "../../components/OneProductConcepts";
+import { OptimizedImage } from "../../components/StudioMedia";
 import { useState } from "react";
 
 export const Route = createFileRoute("/work/one-product-multiple-concepts")({
@@ -58,7 +59,12 @@ function OneProductExperiencePage() {
           <div className="exp-identity-grid">
             <div className="exp-identity-source">
               <div className="exp-identity-frame">
-                <img src={originalProduct.image} alt={originalProduct.alt} draggable={false} />
+                <OptimizedImage
+                  src={originalProduct.image}
+                  alt={originalProduct.alt}
+                  sizes="(max-width: 767px) 92vw, 420px"
+                  priority
+                />
               </div>
               <p className="exp-identity-caption">
                 <strong>00 · Source Lock:</strong> Single cyclorama packshot with fixed label
@@ -132,7 +138,11 @@ function OneProductExperiencePage() {
                   onClick={() => setSelectedId(concept.id)}
                 >
                   <div className="opc-matrix-media">
-                    <img src={concept.image} alt={concept.alt} loading="lazy" draggable={false} />
+                    <OptimizedImage
+                      src={concept.image}
+                      alt={concept.alt}
+                      sizes="(max-width: 767px) 92vw, 400px"
+                    />
                     <span className="opc-matrix-badge">{concept.number}</span>
                   </div>
                   <div className="opc-matrix-body">

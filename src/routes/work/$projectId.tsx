@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { getProjectById, studioProjects } from "../../data/projects";
 import { StudioLayout } from "../../components/StudioLayout";
 import { PortfolioCard } from "../../components/PortfolioCard";
+import { OptimizedImage } from "../../components/StudioMedia";
 
 export const Route = createFileRoute("/work/$projectId")({
   head: ({ params }) => {
@@ -115,10 +116,17 @@ function ProjectDetailPage() {
                     poster={currentPoster}
                     controls
                     playsInline
+                    preload="metadata"
                     className="project-detail-video"
                   />
                 ) : (
-                  <img src={displayImage} alt={displayAlt} className="project-detail-img" />
+                  <OptimizedImage
+                    src={displayImage}
+                    alt={displayAlt}
+                    sizes="(max-width: 767px) 92vw, 680px"
+                    priority
+                    className="project-detail-img"
+                  />
                 )}
               </div>
 
@@ -207,7 +215,7 @@ function ProjectDetailPage() {
                         className={`lightbox-var-thumb ${activeVideoIdx === idx ? "is-active" : ""}`}
                         onClick={() => setActiveVideoIdx(idx)}
                       >
-                        <img src={vv.poster} alt={vv.alt} />
+                        <OptimizedImage src={vv.poster} alt={vv.alt} sizes="110px" />
                         <span>{vv.label}</span>
                       </button>
                     ))}
@@ -228,7 +236,7 @@ function ProjectDetailPage() {
                         className={`lightbox-var-thumb ${selectedVariationIdx === idx ? "is-active" : ""}`}
                         onClick={() => setSelectedVariationIdx(idx)}
                       >
-                        <img src={v.image} alt={v.alt} />
+                        <OptimizedImage src={v.image} alt={v.alt} sizes="110px" />
                         <span>{v.label}</span>
                       </button>
                     ))}
@@ -247,7 +255,7 @@ function ProjectDetailPage() {
                         className={`lightbox-var-thumb ${activeSlideIdx === idx ? "is-active" : ""}`}
                         onClick={() => setActiveSlideIdx(idx)}
                       >
-                        <img src={s.image} alt={s.alt} />
+                        <OptimizedImage src={s.image} alt={s.alt} sizes="110px" />
                         <span>Slide {s.slideNumber}</span>
                       </button>
                     ))}

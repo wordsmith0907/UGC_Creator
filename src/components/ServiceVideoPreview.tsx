@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { OptimizedImage } from "./StudioMedia";
 
 export interface ServiceVideoPreviewItem {
   id: string;
@@ -144,12 +145,11 @@ export function ServiceVideoPreview({
               className={`service-video-preview-item ${isActive ? "is-active" : ""}`}
             >
               {prefersReducedMotion && svc.poster ? (
-                <img
+                <OptimizedImage
                   src={svc.poster}
                   alt=""
+                  sizes="320px"
                   className="service-preview-media"
-                  loading="lazy"
-                  draggable={false}
                 />
               ) : (
                 <video

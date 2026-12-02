@@ -26,9 +26,9 @@ export const brandConfig = {
     instagramHandle: "@designmela_com",
     isInstagramPlaceholder: false,
   },
-  ogImagePlaceholder: "/assets/studio/product-photography/01-orvea-fragrance.jpg",
-  logoDark: "/assets/studio/brand/designmela-studio-logo.png",
-  logoLight: "/assets/studio/brand/designmela-studio-logo-light.png",
+  ogImagePlaceholder: "/assets/studio/brand/og-cover.jpg",
+  logoDark: "/assets/studio/brand/designmela-studio-logo.webp",
+  logoLight: "/assets/studio/brand/designmela-studio-logo-light.webp",
   logoTreatment: "official-transparent-png" as const,
 };
 
@@ -53,6 +53,7 @@ export interface HeroShowcaseCard {
   to: string;
   src: string;
   poster?: string;
+  webmSrc?: string;
   rotatingImages?: { src: string; alt: string }[];
   alt: string;
 }
@@ -68,8 +69,8 @@ export const heroShowcaseGroups: { group1: HeroShowcaseCard[]; group2: HeroShowc
       label: "Product Film",
       title: "Elysore Mandala Candle",
       to: "/work/from-brief-to-final-film",
-      src: "/assets/studio/client-videos/elysore-candle.mp4",
-      poster: "/assets/studio/video-posters/client-elysore.jpg",
+      src: "/assets/studio/hero-loops/hero-elysore-candle.mp4",
+      poster: "/assets/studio/video-posters/client-elysore.webp",
       alt: "Elysore artisanal mandala candle commercial film",
     },
     {
@@ -80,8 +81,8 @@ export const heroShowcaseGroups: { group1: HeroShowcaseCard[]; group2: HeroShowc
       label: "Creator UGC",
       title: "Skincare Sugar Scrub",
       to: "/work/ugc-01",
-      src: "/assets/studio/ugc-videos/skincare-sugar-scrub.mp4",
-      poster: "/assets/studio/video-posters/ugc-01.jpg",
+      src: "/assets/studio/hero-loops/hero-sugar-scrub.mp4",
+      poster: "/assets/studio/video-posters/ugc-01.webp",
       alt: "Creator-style skincare sugar scrub vertical product ad",
     },
     {
@@ -92,7 +93,7 @@ export const heroShowcaseGroups: { group1: HeroShowcaseCard[]; group2: HeroShowc
       label: "Campaign Concept",
       title: "Solstice Liquid Motion",
       to: "/work/adv-01",
-      src: "/assets/studio/product-advertising/01-solstice-liquid-splash.jpg",
+      src: "/assets/studio/product-advertising/01-solstice-liquid-splash.webp",
       alt: "Solstice Botanical Tonic emerald glass bottle suspended in sparkling liquid splash wave",
     },
     {
@@ -103,8 +104,9 @@ export const heroShowcaseGroups: { group1: HeroShowcaseCard[]; group2: HeroShowc
       label: "Editorial Motion",
       title: "Luminous Surface Study",
       to: "/work/pf-01",
-      src: "/ringview/1.mp4",
-      poster: "/ringview/1-poster.jpg",
+      src: "/assets/studio/hero-loops/hero-luminous.mp4",
+      webmSrc: "/assets/studio/hero-loops/hero-luminous.webm",
+      poster: "/ringview/1-poster.webp",
       alt: "Minimalist iridescent bubble beauty motion study",
     },
   ],
@@ -118,18 +120,18 @@ export const heroShowcaseGroups: { group1: HeroShowcaseCard[]; group2: HeroShowc
       label: "Multi-Concept",
       title: "SOLÈNE Directions",
       to: "/work/one-product-multiple-concepts",
-      src: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.jpg",
+      src: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.webp",
       rotatingImages: [
         {
-          src: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.jpg",
+          src: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.webp",
           alt: "SOLÈNE Serum in wet travertine luxury setting",
         },
         {
-          src: "/assets/studio/product-advertising/02-solene-botanical-scale.jpg",
+          src: "/assets/studio/product-advertising/02-solene-botanical-scale.webp",
           alt: "SOLÈNE Serum scaled monumentally inside dewy botanical leaves",
         },
         {
-          src: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.jpg",
+          src: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.webp",
           alt: "SOLÈNE Serum poised on translucent amber resin prism",
         },
       ],
@@ -143,8 +145,8 @@ export const heroShowcaseGroups: { group1: HeroShowcaseCard[]; group2: HeroShowc
       label: "Commercial Reel",
       title: "Dawnsil Giftware",
       to: "/work/cv-01",
-      src: "/assets/studio/client-videos/dawnsil-01.mp4",
-      poster: "/assets/studio/video-posters/client-dawnsil-01.jpg",
+      src: "/assets/studio/hero-loops/hero-dawnsil.mp4",
+      poster: "/assets/studio/video-posters/client-dawnsil-01.webp",
       alt: "Dawnsil corporate metallic cup gift set vertical commercial",
     },
     {
@@ -155,8 +157,8 @@ export const heroShowcaseGroups: { group1: HeroShowcaseCard[]; group2: HeroShowc
       label: "Beauty Film",
       title: "Golden-Hour Direction",
       to: "/work/pf-02",
-      src: "/ringview/3.mp4",
-      poster: "/ringview/3-poster.jpg",
+      src: "/assets/studio/hero-loops/hero-solar.mp4",
+      poster: "/ringview/3-poster.webp",
       alt: "Warm golden-hour editorial portrait film",
     },
   ],
@@ -185,35 +187,35 @@ export const heroConfig: {
   ringPanels: [
     {
       type: "image",
-      src: "/assets/studio/product-photography/01-orvea-fragrance.jpg",
+      src: "/assets/studio/product-photography/01-orvea-fragrance.webp",
     },
     {
       type: "image",
-      src: "/assets/studio/product-photography/05-noma-cosmetics.jpg",
+      src: "/assets/studio/product-photography/05-noma-cosmetics.webp",
     },
     {
       type: "image",
-      src: "/assets/studio/social-posts/post-01-launch.jpg",
+      src: "/assets/studio/social-posts/post-01-launch.webp",
     },
     {
       type: "image",
-      src: "/assets/studio/product-photography/06-vespera-beverage.jpg",
+      src: "/assets/studio/product-photography/06-vespera-beverage.webp",
     },
     {
       type: "image",
-      src: "/assets/studio/carousels/carousel-01/slide-01.jpg",
+      src: "/assets/studio/carousels/carousel-01/slide-01.webp",
     },
     {
       type: "image",
-      src: "/assets/studio/product-photography/04-sculptural-gold-jewellery.jpg",
+      src: "/assets/studio/product-photography/04-sculptural-gold-jewellery.webp",
     },
     {
       type: "image",
-      src: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.jpg",
+      src: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.webp",
     },
     {
       type: "image",
-      src: "/assets/studio/product-photography/03-koto-matcha.jpg",
+      src: "/assets/studio/product-photography/03-koto-matcha.webp",
     },
   ],
 };
@@ -244,7 +246,7 @@ export const oneProductShowcase = {
     label: "00 — Original Product Input",
     title: "SOLÈNE Botanical Serum · 30 ml",
     note: "Single neutral cyclorama packshot — bottle silhouette, anodized matte collar, cream paper stock and typography kept identical across every environment.",
-    image: "/assets/studio/one-product-multiple-concepts/00-original-product.jpg",
+    image: "/assets/studio/one-product-multiple-concepts/00-original-product.webp",
     alt: "SOLÈNE Botanical Serum 30ml amber dropper bottle photographed on neutral off-white cyclorama background",
     isPlaceholder: false,
   },
@@ -257,7 +259,7 @@ export const oneProductShowcase = {
       useCase: "Flagship Hero & Launch Banner",
       directionNote:
         "Sculptural porous limestone washed with shallow water ripples and warm amber refraction to anchor flagship campaign presence.",
-      image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.jpg",
+      image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.webp",
       alt: "SOLÈNE Botanical Serum standing on wet travertine limestone in warm golden sunlight",
       isPlaceholder: false,
     },
@@ -269,7 +271,7 @@ export const oneProductShowcase = {
       useCase: "E-Commerce Lookbook & PDP",
       directionNote:
         "Architectural blocks paired with diagonal daylight slats and cast eucalyptus silhouettes for calm, structured storytelling.",
-      image: "/assets/studio/one-product-multiple-concepts/02-minimal-editorial.jpg",
+      image: "/assets/studio/one-product-multiple-concepts/02-minimal-editorial.webp",
       alt: "SOLÈNE Botanical Serum on minimalist sage slate and cream plaster architectural podiums",
       isPlaceholder: false,
     },
@@ -281,7 +283,7 @@ export const oneProductShowcase = {
       useCase: "Paid Social & Organic Discovery",
       directionNote:
         "Authentic morning bathroom ritual setting connecting texture, natural fabric, and daily skincare application.",
-      image: "/assets/studio/one-product-multiple-concepts/03-lifestyle-vanity.jpg",
+      image: "/assets/studio/one-product-multiple-concepts/03-lifestyle-vanity.webp",
       alt: "SOLÈNE Botanical Serum resting on an oak and marble morning vanity tray beside folded oatmeal linen",
       isPlaceholder: false,
     },
@@ -293,7 +295,7 @@ export const oneProductShowcase = {
       useCase: "Autumn / Festive Collection",
       directionNote:
         "Earthy spiced light and warm botanical branches transitioning the exact same SKU into a seasonal retail edit.",
-      image: "/assets/studio/one-product-multiple-concepts/04-autumn-harvest.jpg",
+      image: "/assets/studio/one-product-multiple-concepts/04-autumn-harvest.webp",
       alt: "SOLÈNE Botanical Serum styled on terracotta slab with dried olive branches and amber serum droplets",
       isPlaceholder: false,
     },
@@ -305,7 +307,7 @@ export const oneProductShowcase = {
       useCase: "High-Impact Ad Creative",
       directionNote:
         "Deep charcoal atmosphere with suspended liquid spheres showcasing clarity and formula potency without distracting props.",
-      image: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.jpg",
+      image: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.webp",
       alt: "SOLÈNE Botanical Serum balanced on translucent amber resin prism with suspended liquid droplets",
       isPlaceholder: false,
     },
@@ -317,7 +319,7 @@ export const oneProductShowcase = {
       useCase: "Social Promotion & Retail Posters",
       directionNote:
         "Fresh dappled light and crisp botanical framing highlighting plant-derived origin for retail and social promos.",
-      image: "/assets/studio/one-product-multiple-concepts/06-botanical-terrazzo.jpg",
+      image: "/assets/studio/one-product-multiple-concepts/06-botanical-terrazzo.webp",
       alt: "SOLÈNE Botanical Serum on cream terrazzo podium framed by dew-kissed sage botanical leaves",
       isPlaceholder: false,
     },
@@ -382,12 +384,12 @@ export const aboutConfig = {
   ],
   visuals: {
     primary: {
-      image: "/assets/studio/product-photography/01-orvea-fragrance.jpg",
+      image: "/assets/studio/product-photography/01-orvea-fragrance.webp",
       alt: "ORVÉA luxury fragrance flacon sculpted in natural sunlight on warm travertine",
       isPlaceholder: false,
     },
     secondary: {
-      image: "/assets/studio/one-product-multiple-concepts/02-minimal-editorial.jpg",
+      image: "/assets/studio/one-product-multiple-concepts/02-minimal-editorial.webp",
       alt: "SOLÈNE botanical serum architectural studio direction study",
       isPlaceholder: false,
     },
@@ -425,7 +427,7 @@ export const signatureExperiencesConfig = [
     summary:
       "How a single studio packshot expands into six cohesive campaign worlds without altering packaging, glass tone or label typography.",
     to: "/work/one-product-multiple-concepts" as const,
-    image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.jpg",
+    image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.webp",
     alt: "SOLÈNE Botanical Serum on sunlit wet travertine limestone",
     ctaLabel: "Explore Concept Variations",
   },
@@ -436,7 +438,7 @@ export const signatureExperiencesConfig = [
     summary:
       "Interactive seven-node production canvas tracing a brief through moodboard, storyboard, scene lighting, motion and final delivery.",
     to: "/process" as const,
-    image: "/assets/studio/workflow/process-moodboard.jpg",
+    image: "/assets/studio/workflow/process-moodboard.webp",
     alt: "Overhead creative direction moodboard with travertine, slate, amber glass and olive sprig",
     ctaLabel: "Inspect Interactive Canvas",
   },
@@ -447,7 +449,7 @@ export const signatureExperiencesConfig = [
     summary:
       "A complete short-form vertical ad breakdown from strategic brief and sequential storyboard beats to the finished playable film.",
     to: "/work/from-brief-to-final-film" as const,
-    image: "/assets/studio/workflow/elysore-beat-03.jpg",
+    image: "/assets/studio/workflow/elysore-beat-03.webp",
     alt: "Close-up frame lighting the Elysore mandala candle wick in sunlit interior",
     ctaLabel: "Watch Film Case Study",
   },
@@ -521,7 +523,7 @@ export const creativeWorkflowNodes: WorkflowNode[] = [
       "Establish visual consistency rules so the bottle never morphs across scenes",
     ],
     mediaType: "image",
-    image: "/assets/studio/one-product-multiple-concepts/00-original-product.jpg",
+    image: "/assets/studio/one-product-multiple-concepts/00-original-product.webp",
     caption:
       "01 Input Reference — Neutral cyclorama source photograph preserving label & geometry.",
   },
@@ -540,8 +542,8 @@ export const creativeWorkflowNodes: WorkflowNode[] = [
       "Separate flagship launch mood from daily routine and seasonal variations",
     ],
     mediaType: "comparison",
-    image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.jpg",
-    secondaryImage: "/assets/studio/one-product-multiple-concepts/02-minimal-editorial.jpg",
+    image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.webp",
+    secondaryImage: "/assets/studio/one-product-multiple-concepts/02-minimal-editorial.webp",
     caption: "02 Concept Pair — Flagship travertine direction vs. minimal architectural slate.",
   },
   {
@@ -559,7 +561,7 @@ export const creativeWorkflowNodes: WorkflowNode[] = [
       "Preserve negative space in top corners for editorial headline lockups",
     ],
     mediaType: "image",
-    image: "/assets/studio/workflow/process-moodboard.jpg",
+    image: "/assets/studio/workflow/process-moodboard.webp",
     caption:
       "03 Generated Moodboard — Surface swatches, amber glass refraction and directional slats.",
   },
@@ -578,7 +580,7 @@ export const creativeWorkflowNodes: WorkflowNode[] = [
       "Design seamless transitions suitable for static carousels or vertical motion",
     ],
     mediaType: "image",
-    image: "/assets/studio/workflow/process-storyboard.jpg",
+    image: "/assets/studio/workflow/process-storyboard.webp",
     caption:
       "04 Generated 2×2 Storyboard — Sunlit surface, hero reveal, pipette drop and lifestyle reach.",
   },
@@ -596,7 +598,7 @@ export const creativeWorkflowNodes: WorkflowNode[] = [
       "Inspect 100% crop clarity on label typography and glass edge seams",
     ],
     mediaType: "image",
-    image: "/assets/studio/workflow/process-bts-lighting.jpg",
+    image: "/assets/studio/workflow/process-bts-lighting.webp",
     caption:
       "05 Generated Scene Study — Diffuser placement and rim lighting geometry around amber glass.",
   },
@@ -614,7 +616,7 @@ export const creativeWorkflowNodes: WorkflowNode[] = [
       "Honest breakdown note: live video below illustrates finished studio vertical motion output",
     ],
     mediaType: "video",
-    image: "/assets/studio/video-posters/client-elysore.jpg",
+    image: "/assets/studio/video-posters/client-elysore.webp",
     video: "/assets/studio/client-videos/elysore-candle.mp4#t=0.1",
     caption:
       "06 Playable Motion Sample — Elysore vertical studio reel (click play to preview motion pacing).",
@@ -634,8 +636,8 @@ export const creativeWorkflowNodes: WorkflowNode[] = [
       "Organise deliverables for immediate brand campaign rollout",
     ],
     mediaType: "comparison",
-    image: "/assets/studio/social-posts/post-01-launch.jpg",
-    secondaryImage: "/assets/studio/carousels/carousel-01/slide-01.jpg",
+    image: "/assets/studio/social-posts/post-01-launch.webp",
+    secondaryImage: "/assets/studio/carousels/carousel-01/slide-01.webp",
     caption:
       "07 Final Output Suite — Coordinated social launch post & 6-slide editorial deck cover.",
   },
@@ -650,8 +652,8 @@ export const filmCaseStudyData = {
   classificationNote:
     "Completed vertical studio production featuring real playable footage alongside a structured creative direction breakdown.",
   videoSrc: "/assets/studio/client-videos/elysore-candle.mp4",
-  videoPoster: "/assets/studio/workflow/elysore-beat-01.jpg",
-  moodboardImage: "/assets/studio/workflow/elysore-moodboard.jpg",
+  videoPoster: "/assets/studio/workflow/elysore-beat-01.webp",
+  moodboardImage: "/assets/studio/workflow/elysore-moodboard.webp",
   brief: {
     product: "Hand-poured botanical soy wax candle housed in a reusable mandala-patterned tin.",
     audience:
@@ -682,7 +684,7 @@ export const filmCaseStudyData = {
       description:
         "Presenter holds the sealed mandala candle tin in natural window light—giving instant scale and human warmth before a word is spoken.",
       camera: "Medium Portrait · 50mm f/2.0 · Eye-level",
-      image: "/assets/studio/workflow/elysore-beat-01.jpg",
+      image: "/assets/studio/workflow/elysore-beat-01.webp",
     },
     {
       beat: "02 · Product Reveal (2.2s – 4.2s)",
@@ -690,7 +692,7 @@ export const filmCaseStudyData = {
       description:
         "Tight macro frame of two hands lifting the patterned lid to expose smooth cream wax and clean cotton wick centred inside.",
       camera: "Close-Up Detail · 85mm · 35° Tabletop Angle",
-      image: "/assets/studio/workflow/elysore-beat-02.jpg",
+      image: "/assets/studio/workflow/elysore-beat-02.webp",
     },
     {
       beat: "03 · Sensory Peak (4.2s – 6.8s)",
@@ -698,7 +700,7 @@ export const filmCaseStudyData = {
       description:
         "Slow, tactile ignition moment—wooden match touching the wick as golden flame blooms and catches the embossed tin rim.",
       camera: "Tight Macro · Soft Window Backlight",
-      image: "/assets/studio/workflow/elysore-beat-03.jpg",
+      image: "/assets/studio/workflow/elysore-beat-03.webp",
     },
     {
       beat: "04 · Closing Product Shot (6.8s – 10.0s)",
@@ -706,7 +708,7 @@ export const filmCaseStudyData = {
       description:
         "Settled hero composition showing the glowing flame centered in frame with lid resting casually beside it and subtle evening bokeh behind.",
       camera: "Static Hero Lock-Off · Shallow DOF",
-      image: "/assets/studio/workflow/elysore-beat-04.jpg",
+      image: "/assets/studio/workflow/elysore-beat-04.webp",
     },
   ],
   productionNote:
