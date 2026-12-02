@@ -30,6 +30,11 @@ const initialFormState: ContactFormData = {
   preferredMethod: "Email",
   timeline: "",
   referenceLinks: "",
+  launchStage: "",
+  neededAssets: [],
+  assetQuantity: "",
+  hasExistingPhotography: "",
+  targetPlatforms: [],
 };
 
 export function EditorialContact({
@@ -42,7 +47,9 @@ export function EditorialContact({
     ...initialFormState,
     service: preselectedService || "",
   });
-  const [showOptional, setShowOptional] = useState(false);
+  const [showOptional, setShowOptional] = useState(
+    () => preselectedService === "Full Brand Launch",
+  );
 
   const [confirmedFirstName, setConfirmedFirstName] = useState<string>("");
   const [errors, setErrors] = useState<FormErrors>({});
@@ -570,7 +577,9 @@ export function EditorialContact({
                   disabled={state === "submitting" || isClosing}
                   value={formData.service}
                   onChange={(e) => {
-                    setFormData((p) => ({ ...p, service: e.target.value }));
+                    const val = e.target.value;
+                    setFormData((p) => ({ ...p, service: val }));
+                    if (val === "Full Brand Launch") setShowOptional(true);
                     clearFieldError("service");
                   }}
                   tabIndex={isFormVisible && !isClosing ? 0 : -1}
@@ -688,14 +697,152 @@ export function EditorialContact({
                 >
                   <span>
                     {showOptional
-                      ? "Hide optional timeline & reference links"
-                      : "+ Add target timeline or moodboard links (optional)"}
+                      ? "Hide optional launch scope, timeline & reference details"
+                      : "+ Add launch stage, asset scope, timeline & references (optional)"}
                   </span>
                 </button>
               </div>
 
               {showOptional && (
                 <>
+                  {/* Product Launch Stage */}
+                  <div className="enquiry-field" style={{ "--field-i": 6 } as React.CSSProperties}>
+                    <label htmlFor="contact-launch-stage">LAUNCH STAGE (OPTIONAL)</label>
+                    <select
+                      id="contact-launch-stage"
+                      name="launchStage"
+                      disabled={state === "submitting" || isClosing}
+                      value={formData.launchStage || ""}
+                      onChange={(e) => setFormData((p) => ({ ...p, launchStage: e.target.value }))}
+                      tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                    >
+                      <option value="">Select launch readiness</option>
+                      {contactConfig.launchStageOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Existing Photography */}
+                  <div className="enquiry-field" style={{ "--field-i": 6 } as React.CSSProperties}>
+                    <label htmlFor="contact-existing-photos">
+                      EXISTING PRODUCT PHOTOGRAPHY (OPTIONAL)
+                    </label>
+                    <select
+                      id="contact-existing-photos"
+                      name="hasExistingPhotography"
+                      disabled={state === "submitting" || isClosing}
+                      value={formData.hasExistingPhotography || ""}
+                      onChange={(e) =>
+                        setFormData((p) => ({ ...p, hasExistingPhotography: e.target.value }))
+                      }
+                      tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                    >
+                      <option value="">Let us know what you have</option>
+                      {contactConfig.existingPhotographyOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Approximate Quantity */}
+                  <div className="enquiry-field" style={{ "--field-i": 6 } as React.CSSProperties}>
+                    <label htmlFor="contact-asset-qty">APPROXIMATE ASSET QUANTITY (OPTIONAL)</label>
+                    <select
+                      id="contact-asset-qty"
+                      name="assetQuantity"
+                      disabled={state === "submitting" || isClosing}
+                      value={formData.assetQuantity || ""}
+                      onChange={(e) =>
+                        setFormData((p) => ({ ...p, assetQuantity: e.target.value }))
+                      }
+                      tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                    >
+                      <option value="">Flexible / help me recommend</option>
+                      {contactConfig.assetQuantityOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Needed Creative Assets (Multi-select pills) */}
+                  <div
+                    className="enquiry-field enquiry-field--full"
+                    style={{ "--field-i": 6 } as React.CSSProperties}
+                  >
+                    <span className="enquiry-group-label">CREATIVE ASSETS NEEDED (OPTIONAL)</span>
+                    <div className="enquiry-pill-grid">
+                      {contactConfig.neededAssetsOptions.map((asset) => {
+                        const checked = (formData.neededAssets || []).includes(asset);
+                        return (
+                          <button
+                            key={asset}
+                            type="button"
+                            className={`enquiry-select-pill ${checked ? "is-checked" : ""}`}
+                            aria-pressed={checked}
+                            disabled={state === "submitting" || isClosing}
+                            onClick={() =>
+                              setFormData((p) => {
+                                const prev = p.neededAssets || [];
+                                return {
+                                  ...p,
+                                  neededAssets: prev.includes(asset)
+                                    ? prev.filter((item) => item !== asset)
+                                    : [...prev, asset],
+                                };
+                              })
+                            }
+                            tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                          >
+                            {asset}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Target Platforms (Multi-select pills) */}
+                  <div
+                    className="enquiry-field enquiry-field--full"
+                    style={{ "--field-i": 6 } as React.CSSProperties}
+                  >
+                    <span className="enquiry-group-label">TARGET PLATFORMS (OPTIONAL)</span>
+                    <div className="enquiry-pill-grid">
+                      {contactConfig.targetPlatformOptions.map((platform) => {
+                        const checked = (formData.targetPlatforms || []).includes(platform);
+                        return (
+                          <button
+                            key={platform}
+                            type="button"
+                            className={`enquiry-select-pill ${checked ? "is-checked" : ""}`}
+                            aria-pressed={checked}
+                            disabled={state === "submitting" || isClosing}
+                            onClick={() =>
+                              setFormData((p) => {
+                                const prev = p.targetPlatforms || [];
+                                return {
+                                  ...p,
+                                  targetPlatforms: prev.includes(platform)
+                                    ? prev.filter((item) => item !== platform)
+                                    : [...prev, platform],
+                                };
+                              })
+                            }
+                            tabIndex={isFormVisible && !isClosing ? 0 : -1}
+                          >
+                            {platform}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   {/* Project timeline */}
                   <div className="enquiry-field" style={{ "--field-i": 7 } as React.CSSProperties}>
                     <label htmlFor="contact-timeline">TARGET TIMELINE</label>

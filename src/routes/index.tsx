@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { homepageFeaturedProjects, studioServices, type StudioProject } from "../data/projects";
-import { brandConfig, heroConfig, processStages } from "../data/studio-config";
+import { brandConfig, fullBrandLaunchData, heroConfig, processStages } from "../data/studio-config";
 import { StudioLayout } from "../components/StudioLayout";
 import { HeroShowcase } from "../components/HeroShowcase";
 import { PortfolioCard } from "../components/PortfolioCard";
 import { CreativeCapabilities } from "../components/CreativeCapabilities";
 import { ProjectLightbox } from "../components/ProjectLightbox";
 import { EditorialContact } from "../components/EditorialContact";
+import { OptimizedImage } from "../components/StudioMedia";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -258,17 +259,35 @@ function HomePage() {
             ))}
           </div>
 
-          <div className="home-specialty-strip">
-            <span>Looking for multi-slide social decks?</span>
-            <Link to="/services/carousel-design" className="sc-archive-link">
-              Explore Dedicated Carousel Design →
-            </Link>
-            <span className="home-strip-sep" aria-hidden="true">
-              ·
-            </span>
-            <Link to="/work/from-brief-to-final-film" className="sc-archive-link">
-              From Brief to Final Film →
-            </Link>
+          <div className="fbl-home-preview">
+            <div className="fbl-home-preview-copy">
+              <span className="cap-num-label">{fullBrandLaunchData.homepagePreview.eyebrow}</span>
+              <h3 className="fbl-home-preview-title">
+                {fullBrandLaunchData.homepagePreview.title}
+              </h3>
+              <p className="fbl-home-preview-desc">{fullBrandLaunchData.homepagePreview.summary}</p>
+              <div className="fbl-home-preview-actions">
+                <Link to={fullBrandLaunchData.homepagePreview.to} className="btn-studio-primary">
+                  {fullBrandLaunchData.homepagePreview.ctaLabel} <span aria-hidden="true">→</span>
+                </Link>
+                <Link to="/services/carousel-design" className="sc-archive-link">
+                  Dedicated Carousel Design →
+                </Link>
+              </div>
+            </div>
+
+            <div className="fbl-home-preview-trio" aria-label="Coordinated SOLÈNE launch preview">
+              {fullBrandLaunchData.homepagePreview.frames.map((frame) => (
+                <figure key={frame.label} className="fbl-home-preview-frame">
+                  <OptimizedImage
+                    src={frame.image}
+                    alt={frame.alt}
+                    sizes="(max-width: 767px) 28vw, 130px"
+                  />
+                  <figcaption>{frame.label}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -19,6 +19,7 @@ import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as ServicesAiProductPhotographyRouteImport } from './routes/services/ai-product-photography'
 import { Route as ServicesAiProductVideoAdsRouteImport } from './routes/services/ai-product-video-ads'
 import { Route as ServicesCarouselDesignRouteImport } from './routes/services/carousel-design'
+import { Route as ServicesFullBrandLaunchRouteImport } from './routes/services/full-brand-launch'
 import { Route as ServicesInstagramReelsUgcRouteImport } from './routes/services/instagram-reels-ugc'
 import { Route as ServicesSocialContentRouteImport } from './routes/services/social-content'
 import { Route as ServicesTiktokAiUgcRouteImport } from './routes/services/tiktok-ai-ugc'
@@ -83,6 +84,11 @@ const ServicesAiProductVideoAdsRoute =
 const ServicesCarouselDesignRoute = ServicesCarouselDesignRouteImport.update({
   id: '/services/carousel-design',
   path: '/services/carousel-design',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesFullBrandLaunchRoute = ServicesFullBrandLaunchRouteImport.update({
+  id: '/services/full-brand-launch',
+  path: '/services/full-brand-launch',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesInstagramReelsUgcRoute =
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/services/ai-product-photography': typeof ServicesAiProductPhotographyRoute
   '/services/ai-product-video-ads': typeof ServicesAiProductVideoAdsRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
+  '/services/full-brand-launch': typeof ServicesFullBrandLaunchRoute
   '/services/instagram-reels-ugc': typeof ServicesInstagramReelsUgcRoute
   '/services/social-content': typeof ServicesSocialContentRoute
   '/services/tiktok-ai-ugc': typeof ServicesTiktokAiUgcRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/services/ai-product-photography': typeof ServicesAiProductPhotographyRoute
   '/services/ai-product-video-ads': typeof ServicesAiProductVideoAdsRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
+  '/services/full-brand-launch': typeof ServicesFullBrandLaunchRoute
   '/services/instagram-reels-ugc': typeof ServicesInstagramReelsUgcRoute
   '/services/social-content': typeof ServicesSocialContentRoute
   '/services/tiktok-ai-ugc': typeof ServicesTiktokAiUgcRoute
@@ -220,6 +228,7 @@ export interface FileRoutesById {
   '/services/ai-product-photography': typeof ServicesAiProductPhotographyRoute
   '/services/ai-product-video-ads': typeof ServicesAiProductVideoAdsRoute
   '/services/carousel-design': typeof ServicesCarouselDesignRoute
+  '/services/full-brand-launch': typeof ServicesFullBrandLaunchRoute
   '/services/instagram-reels-ugc': typeof ServicesInstagramReelsUgcRoute
   '/services/social-content': typeof ServicesSocialContentRoute
   '/services/tiktok-ai-ugc': typeof ServicesTiktokAiUgcRoute
@@ -247,6 +256,7 @@ export interface FileRouteTypes {
     | '/services/ai-product-photography'
     | '/services/ai-product-video-ads'
     | '/services/carousel-design'
+    | '/services/full-brand-launch'
     | '/services/instagram-reels-ugc'
     | '/services/social-content'
     | '/services/tiktok-ai-ugc'
@@ -272,6 +282,7 @@ export interface FileRouteTypes {
     | '/services/ai-product-photography'
     | '/services/ai-product-video-ads'
     | '/services/carousel-design'
+    | '/services/full-brand-launch'
     | '/services/instagram-reels-ugc'
     | '/services/social-content'
     | '/services/tiktok-ai-ugc'
@@ -297,6 +308,7 @@ export interface FileRouteTypes {
     | '/services/ai-product-photography'
     | '/services/ai-product-video-ads'
     | '/services/carousel-design'
+    | '/services/full-brand-launch'
     | '/services/instagram-reels-ugc'
     | '/services/social-content'
     | '/services/tiktok-ai-ugc'
@@ -323,6 +335,7 @@ export interface RootRouteChildren {
   ServicesAiProductPhotographyRoute: typeof ServicesAiProductPhotographyRoute
   ServicesAiProductVideoAdsRoute: typeof ServicesAiProductVideoAdsRoute
   ServicesCarouselDesignRoute: typeof ServicesCarouselDesignRoute
+  ServicesFullBrandLaunchRoute: typeof ServicesFullBrandLaunchRoute
   ServicesInstagramReelsUgcRoute: typeof ServicesInstagramReelsUgcRoute
   ServicesSocialContentRoute: typeof ServicesSocialContentRoute
   ServicesTiktokAiUgcRoute: typeof ServicesTiktokAiUgcRoute
@@ -409,6 +422,13 @@ declare module '@tanstack/react-router' {
       path: '/services/carousel-design'
       fullPath: '/services/carousel-design'
       preLoaderRoute: typeof ServicesCarouselDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/full-brand-launch': {
+      id: '/services/full-brand-launch'
+      path: '/services/full-brand-launch'
+      fullPath: '/services/full-brand-launch'
+      preLoaderRoute: typeof ServicesFullBrandLaunchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/instagram-reels-ugc': {
@@ -515,6 +535,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesAiProductPhotographyRoute: ServicesAiProductPhotographyRoute,
   ServicesAiProductVideoAdsRoute: ServicesAiProductVideoAdsRoute,
   ServicesCarouselDesignRoute: ServicesCarouselDesignRoute,
+  ServicesFullBrandLaunchRoute: ServicesFullBrandLaunchRoute,
   ServicesInstagramReelsUgcRoute: ServicesInstagramReelsUgcRoute,
   ServicesSocialContentRoute: ServicesSocialContentRoute,
   ServicesTiktokAiUgcRoute: ServicesTiktokAiUgcRoute,

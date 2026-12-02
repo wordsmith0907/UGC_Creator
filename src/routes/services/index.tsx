@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { studioServices } from "../../data/projects";
-import { signatureExperiencesConfig } from "../../data/studio-config";
+import { fullBrandLaunchData, signatureExperiencesConfig } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { OptimizedImage } from "../../components/StudioMedia";
 import { ManagedVideo } from "../../components/ManagedVideo";
@@ -26,13 +26,44 @@ function ServicesOverviewPage() {
         <div className="studio-container">
           <p className="studio-eyebrow">
             <span className="studio-eyebrow-dot" aria-hidden="true" />
-            STUDIO DISCIPLINES
+            STUDIO ARCHITECTURE · COMPLETE SOLUTION OR INDIVIDUAL SERVICES
           </p>
           <h1 className="page-hero-title">What We Create</h1>
           <p className="page-hero-lead">
-            Three focused creative departments pairing senior art direction with modern AI-powered
-            production to help brands launch faster without looking generic.
+            Commission one coordinated launch system through Full Brand Launch, or work with our
+            three specialised creative departments for individual deliverables.
           </p>
+
+          <div className="svc-flagship-callout">
+            <div className="svc-flagship-copy">
+              <span className="cap-num-label">{fullBrandLaunchData.homepagePreview.eyebrow}</span>
+              <h2 className="svc-flagship-title">Full Brand Launch Creative System</h2>
+              <p className="svc-flagship-desc">{fullBrandLaunchData.lead}</p>
+              <div
+                className="hero-cta-group"
+                style={{ justifyContent: "flex-start", marginBottom: 0 }}
+              >
+                <Link to="/services/full-brand-launch" className="btn-studio-primary">
+                  Explore Full Brand Launch <span aria-hidden="true">→</span>
+                </Link>
+                <Link
+                  to="/contact"
+                  search={{ service: "Full Brand Launch" }}
+                  className="btn-studio-secondary"
+                >
+                  Plan Your Brand Launch
+                </Link>
+              </div>
+            </div>
+            <div className="svc-flagship-trio">
+              {fullBrandLaunchData.homepagePreview.frames.map((frame) => (
+                <figure key={frame.label} className="svc-flagship-tile">
+                  <OptimizedImage src={frame.image} alt={frame.alt} sizes="140px" />
+                  <figcaption>{frame.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
         </div>
       </main>
 

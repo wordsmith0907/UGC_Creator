@@ -31,6 +31,11 @@ export interface ContactFormData {
   preferredMethod?: string;
   timeline?: string;
   referenceLinks?: string;
+  launchStage?: string;
+  neededAssets?: string[];
+  assetQuantity?: string;
+  hasExistingPhotography?: string;
+  targetPlatforms?: string[];
 }
 
 export interface FormErrors {
@@ -174,6 +179,11 @@ export async function submitContactForm(data: ContactFormData): Promise<Submissi
         preferredMethod: data.preferredMethod?.trim() || "Email",
         timeline: data.timeline?.trim() || "",
         referenceLinks: data.referenceLinks?.trim() || "",
+        launchStage: data.launchStage?.trim() || "",
+        neededAssets: data.neededAssets?.join(", ") || "",
+        assetQuantity: data.assetQuantity?.trim() || "",
+        hasExistingPhotography: data.hasExistingPhotography?.trim() || "",
+        targetPlatforms: data.targetPlatforms?.join(", ") || "",
         to: brandConfig.contactEmail,
         replyTo: data.email.trim(),
         submittedAt: new Date().toISOString(),

@@ -1,6 +1,11 @@
 import { useEffect, useState, useRef, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { brandConfig, navigationLinks, serviceNavDepartments } from "../data/studio-config";
+import {
+  brandConfig,
+  flagshipSolutionNav,
+  navigationLinks,
+  serviceNavDepartments,
+} from "../data/studio-config";
 import { OptimizedImage } from "./StudioMedia";
 
 interface StudioLayoutProps {
@@ -128,8 +133,29 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
                   <div
                     className={`site-nav-mega-dropdown ${servicesMenuOpen ? "is-visible" : ""}`}
                     role="menu"
-                    aria-label="Services by department"
+                    aria-label="Complete solutions and creative services"
                   >
+                    <div className="site-nav-flagship-band">
+                      <Link
+                        to={flagshipSolutionNav.to}
+                        className="site-nav-flagship-link"
+                        role="menuitem"
+                        onClick={() => setServicesMenuOpen(false)}
+                      >
+                        <div>
+                          <span className="site-nav-flagship-eyebrow">
+                            {flagshipSolutionNav.eyebrow}
+                          </span>
+                          <strong className="site-nav-flagship-title">
+                            {flagshipSolutionNav.label} →
+                          </strong>
+                          <p className="site-nav-flagship-summary">{flagshipSolutionNav.summary}</p>
+                        </div>
+                        <span className="site-nav-flagship-cta">View System</span>
+                      </Link>
+                    </div>
+
+                    <p className="site-nav-services-section-label">CREATIVE SERVICES</p>
                     <div className="site-nav-mega-grid">
                       {serviceNavDepartments.map((dept) => (
                         <div key={dept.id} className="site-nav-dept-col">
@@ -243,6 +269,15 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
                     </div>
                     {mobileServicesOpen && (
                       <div className="mobile-drawer-subgroups">
+                        <div className="mobile-drawer-subgroup">
+                          <Link
+                            to={flagshipSolutionNav.to}
+                            className="mobile-drawer-dept-label"
+                            onClick={() => setMobileMenuOpen(false)}
+                          >
+                            {flagshipSolutionNav.label} (Complete Launch)
+                          </Link>
+                        </div>
                         {serviceNavDepartments.map((dept) => (
                           <div key={dept.id} className="mobile-drawer-subgroup">
                             <Link

@@ -47,6 +47,14 @@ export interface ServiceNavDepartment {
   links: { label: string; to: string; searchCategory?: string }[];
 }
 
+export const flagshipSolutionNav = {
+  eyebrow: "COMPLETE CREATIVE SOLUTION",
+  label: "Full Brand Launch",
+  summary:
+    "Product photography, listings, creator-style video, carousels & ad creatives built from one SKU.",
+  to: "/services/full-brand-launch" as const,
+};
+
 export const serviceNavDepartments: ServiceNavDepartment[] = [
   {
     id: "visual-production",
@@ -68,7 +76,7 @@ export const serviceNavDepartments: ServiceNavDepartment[] = [
     to: "/services/video-production",
     links: [
       { label: "TikTok AI UGC", to: "/services/tiktok-ai-ugc" },
-      { label: "Instagram Reels", to: "/services/instagram-reels-ugc" },
+      { label: "Instagram Reels / UGC", to: "/services/instagram-reels-ugc" },
       { label: "AI Product Video Ads", to: "/services/ai-product-video-ads" },
       { label: "Virtual Influencer Content", to: "/services/virtual-influencer-content" },
     ],
@@ -84,7 +92,7 @@ export const serviceNavDepartments: ServiceNavDepartment[] = [
         searchCategory: "Social Content",
       },
       { label: "Carousel Design", to: "/services/carousel-design" },
-      { label: "Campaign Content", to: "/services/social-content" },
+      { label: "Launch Campaign Content", to: "/services/social-content" },
     ],
   },
 ];
@@ -457,6 +465,7 @@ export const contactConfig = {
   expandedSubtext:
     "India-based creative production, collaborating remotely with brands across the US, UK, Canada, Australia, UAE and beyond. Custom international project quotes are tailored per brief via email or WhatsApp (+91 9599320907).",
   serviceOptions: [
+    "Full Brand Launch",
     "TikTok AI UGC Videos",
     "Instagram Reels UGC",
     "AI Product Video Ads",
@@ -468,6 +477,37 @@ export const contactConfig = {
     "AI Video Production",
     "Social Media & Content",
     "Something Else",
+  ] as const,
+  launchStageOptions: [
+    "Pre-launch concept / new SKU",
+    "Launching soon (upcoming release)",
+    "Already launched — refreshing creative",
+  ] as const,
+  neededAssetsOptions: [
+    "Product Photography",
+    "E-Commerce Listing Images",
+    "AI UGC Videos",
+    "Product Films",
+    "Social Posts & Carousels",
+    "Advertising Creative Variations",
+  ] as const,
+  assetQuantityOptions: [
+    "Focused launch suite (~10–15 assets)",
+    "Complete multi-format launch (~20–35 assets)",
+    "Extended seasonal ecosystem (40+ assets)",
+    "Custom quantity — let's scope together",
+  ] as const,
+  existingPhotographyOptions: [
+    "Yes — clean product packshots ready",
+    "Partial / casual product photos only",
+    "Starting from packaging artwork or physical product description",
+  ] as const,
+  targetPlatformOptions: [
+    "TikTok",
+    "Instagram Reels & Feed",
+    "Paid Social (Meta)",
+    "E-Commerce Listings (Amazon / Shopify)",
+    "Retail & Campaign Lookbooks",
   ] as const,
   countryOptions: [
     "United States",
@@ -1356,5 +1396,421 @@ export const productToVideoShowcaseData = {
       ctaLabel: "Inspect Virtual Character Ecosystem",
       to: "/work/consistent-virtual-models" as const,
     },
+  },
+};
+
+// =============================================================================
+// FLAGSHIP FULL BRAND LAUNCH PAGE DATA (/services/full-brand-launch)
+// Fictional Demonstration Product: SOLÈNE Botanical Serum · 30 ml
+// Synthetic Presenter: Aanya (100% AI-Generated)
+// =============================================================================
+export const fullBrandLaunchData = {
+  eyebrow: "COMPLETE CREATIVE SOLUTION · NO WEB DEV OR AD BUYING BUNDLED",
+  title: "One Product. An Entire Creative Launch.",
+  lead: "From product photography and creator-style videos to social content and advertising creatives, Designmela Studio brings your product launch together through one coordinated creative production process.",
+  ctaPrimary: "Plan Your Brand Launch",
+  ctaSecondary: "Explore the Creative Work",
+  indiaGlobalNote:
+    "India-based creative production. Working with brands worldwide across skincare, wellness, beauty, beverage & lifestyle.",
+  heroCampaignBanner: {
+    brandLabel: "FICTIONAL DEMONSTRATION CAMPAIGN · SOLÈNE BOTANICAL SERUM (30 ML)",
+    disclosure:
+      "All visuals below are original Designmela Studio concept assets built from one bottle packshot.",
+    leadHero: {
+      badge: "HERO PHOTOGRAPHY",
+      image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.webp",
+      alt: "SOLÈNE Botanical Serum hero photograph on wet sunlit travertine plinth",
+    },
+    tiles: [
+      {
+        badge: "PRODUCT LISTING",
+        image: "/assets/studio/one-product-multiple-concepts/00-original-product.webp",
+        alt: "Clean off-white studio packshot listing image of SOLÈNE Botanical Serum 30ml bottle",
+      },
+      {
+        badge: "LIFESTYLE CAMPAIGN",
+        image: "/assets/studio/one-product-multiple-concepts/03-lifestyle-vanity.webp",
+        alt: "SOLÈNE Serum in morning oak and marble vanity lifestyle context",
+      },
+      {
+        badge: "CREATOR VIDEO FRAME",
+        image: "/assets/studio/virtual-models/05-aanya-ugc-frame.webp",
+        alt: "Synthetic presenter Aanya framed vertically in 9:16 creator setting holding SOLÈNE Serum",
+      },
+      {
+        badge: "SOCIAL LAUNCH POST",
+        image: "/assets/studio/social-posts/post-01-launch.webp",
+        alt: "SOLÈNE Quiet Luminosity Instagram launch creative on wet limestone",
+      },
+      {
+        badge: "PROMO CONCEPT AD",
+        image: "/assets/studio/product-advertising/02-solene-botanical-scale.webp",
+        alt: "SOLÈNE Botanical Serum in exaggerated botanical leaf scale campaign ad visual",
+      },
+    ],
+  },
+  homepagePreview: {
+    eyebrow: "COMPLETE CREATIVE SOLUTION",
+    title: "From One Product to a Complete Creative Launch",
+    summary:
+      "Need more than disconnected assets? Launch one cohesive brand world across product photography, creator video, social decks, and campaign visuals from one studio.",
+    ctaLabel: "Explore Full Brand Launch",
+    to: "/services/full-brand-launch" as const,
+    frames: [
+      {
+        label: "Photography",
+        image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.webp",
+        alt: "SOLÈNE hero campaign photography",
+      },
+      {
+        label: "Creator Video",
+        image: "/assets/studio/virtual-models/05-aanya-ugc-frame.webp",
+        alt: "SOLÈNE synthetic creator presenter framing",
+      },
+      {
+        label: "Social & Carousel",
+        image: "/assets/studio/carousels/carousel-02/slide-01.webp",
+        alt: "SOLÈNE social campaign carousel cover",
+      },
+    ],
+  },
+  stage01: {
+    number: "01",
+    label: "STAGE 01 · PRODUCT UNDERSTANDING & CREATIVE DIRECTION",
+    title: "Lock the Packaging Identity & Art Direction First",
+    description:
+      "Before generating campaign imagery or motion, we study the physical SKU, label hierarchy, audience context, and tactile materials so every deliverable looks unmistakably like the same product.",
+    disclosure:
+      "Fictional Launch Subject: SOLÈNE Botanical Serum 30 ml · Frosted Amber Glass & Anodized Collar",
+    referenceImage: {
+      label: "00 · ORIGINAL SKU INPUT",
+      title: "Verified Neutral Packshot",
+      image: "/assets/studio/one-product-multiple-concepts/00-original-product.webp",
+      alt: "Neutral studio reference image of SOLÈNE 30ml amber serum bottle",
+      note: "Exact bottle proportions, pump/dropper collar, serif typography and glass amber translucency locked across every downstream frame.",
+    },
+    moodboardImage: {
+      label: "01 · MOODBOARD & PALETTE",
+      title: "Materiality & Surface Direction",
+      image: "/assets/studio/workflow/process-moodboard.webp",
+      alt: "Flat-lay creative direction moodboard pairing amber glass with wet travertine, sage linen and olive foliage",
+      note: "Pairs porous limestone, raw botanicals, linen textures and warm sunlight cues.",
+    },
+    lightingImage: {
+      label: "02 · LIGHTING ARCHITECTURE",
+      title: "Directional Light & Caustic Discipline",
+      image: "/assets/studio/workflow/process-bts-lighting.webp",
+      alt: "Behind-the-scenes studio lighting setup with angled bounce card and scrim for glass bottle photography",
+      note: "Mapped rim-light and Venetian shadow ratios keep stills, carousels, and films visually unified.",
+    },
+    pillars: [
+      {
+        label: "Audience Lens",
+        value: "Design-conscious skincare buyers seeking calm editorial clarity.",
+      },
+      {
+        label: "Color System",
+        value: "Warm Ivory, Traveller Limestone, Deep Charcoal & Muted Botanical Green.",
+      },
+      {
+        label: "Concept Paths",
+        value: "6 distinct creative settings branched from 1 unchanged SKU.",
+      },
+    ],
+  },
+  stage02: {
+    number: "02",
+    label: "STAGE 02 · PRODUCT PHOTOGRAPHY & LISTING IMAGES",
+    title: "One Bottle Across Storefront, Editorial & Lifestyle Environments",
+    description:
+      "Replace one-off studio shoots with a coordinated still suite covering clean PDP listings, tactile detail frames, morning lifestyle context, and seasonal retail edits.",
+    items: [
+      {
+        role: "CLEAN E-COMMERCE LISTING",
+        title: "Neutral Cyclorama Packshot",
+        usage: "Primary Amazon / Shopify PDP thumbnail & distributor kit",
+        image: "/assets/studio/one-product-multiple-concepts/00-original-product.webp",
+        alt: "SOLÈNE Serum clean e-commerce listing image on neutral background",
+      },
+      {
+        role: "FLAGSHIP HERO IMAGE",
+        title: "Wet Travertine & Golden Caustics",
+        usage: "Press kit hero, launch header & flagship feature banner",
+        image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.webp",
+        alt: "SOLÈNE Serum main hero campaign photograph on sunlit wet limestone",
+      },
+      {
+        role: "MINIMAL DETAIL & FORM",
+        title: "Architectural Slate & Venetian Shadows",
+        usage: "Secondary listing gallery & clean lookbook spreads",
+        image: "/assets/studio/one-product-multiple-concepts/02-minimal-editorial.webp",
+        alt: "SOLÈNE Serum minimal editorial studio listing image on sage slate",
+      },
+      {
+        role: "LIFESTYLE PHOTOGRAPHY",
+        title: "Morning Oak Vanity Context",
+        usage: "Daily ritual storytelling across lookbooks & paid discovery",
+        image: "/assets/studio/one-product-multiple-concepts/03-lifestyle-vanity.webp",
+        alt: "SOLÈNE Serum lifestyle image on sunlit oak tray with oatmeal linen",
+      },
+      {
+        role: "SEASONAL CAMPAIGN",
+        title: "Autumn Harvest & Golden Drops",
+        usage: "Festive / cold-weather seasonal collection transition",
+        image: "/assets/studio/one-product-multiple-concepts/04-autumn-harvest.webp",
+        alt: "SOLÈNE Serum seasonal terracotta campaign image with olive sprig and serum droplets",
+      },
+      {
+        role: "INGREDIENT DETAIL FRAME",
+        title: "Dew-Kissed Botanical Terrazzo",
+        usage: "Formulation callout cards & retail point-of-sale visuals",
+        image: "/assets/studio/one-product-multiple-concepts/06-botanical-terrazzo.webp",
+        alt: "SOLÈNE Serum photographed on cream terrazzo surrounded by dewy botanical leaves",
+      },
+    ],
+  },
+  stage03: {
+    number: "03",
+    label: "STAGE 03 · PRODUCT VIDEOS & CREATOR UGC",
+    title: "Real Motion Formats Paired With Consistent Virtual Talent",
+    description:
+      "Extend static packshots into thumb-stopping vertical 9:16 videos across conversational creator hooks, close-up texture demos, and sensory commercial cuts—without shipping products to dozens of creators.",
+    creatorPresenter: {
+      badge: "SYNTHETIC CREATOR DIRECTION · AANYA (AI-GENERATED) + SOLÈNE",
+      title: "Consistent Virtual Talent Across UGC & Campaign Framing",
+      summary:
+        "Shown right: our virtual talent Aanya holding the exact SOLÈNE 30 ml dropper across both morning vanity campaign photography and vertical 9:16 creator presenter framing (static pipeline frames—playable videos shown below come from real studio production exports).",
+      frames: [
+        {
+          label: "CAMPAIGN TALENT STILL · 3:4",
+          image: "/assets/studio/virtual-models/03-aanya-skincare-campaign.webp",
+          alt: "Synthetic model Aanya holding SOLÈNE amber dropper serum in warm morning light",
+        },
+        {
+          label: "VERTICAL CREATOR FRAME · 9:16",
+          image: "/assets/studio/virtual-models/05-aanya-ugc-frame.webp",
+          alt: "Synthetic creator Aanya presenting SOLÈNE serum directly to camera in vertical 9:16 framing",
+        },
+      ],
+      linkTo: "/work/consistent-virtual-models" as const,
+      linkLabel: "Explore Virtual Character Ecosystem →",
+    },
+    playableVideos: [
+      {
+        id: "fbl-vid-demo",
+        tag: "PRODUCT DEMONSTRATION · 9:16",
+        format: "ASMR & Texture Serum Spot",
+        caption:
+          "Playable studio skincare spot demonstrating ice-chilled macro texture, dropper dispensing, and daylight vanity application.",
+        provenance: "Finished Studio MP4 · Real Video Asset",
+        videoSrc: "/assets/studio/ugc-videos/skincare-serum-duo.mp4",
+        poster: "/assets/studio/video-posters/ugc-04.webp",
+      },
+      {
+        id: "fbl-vid-creator",
+        tag: "VERTICAL REEL / CREATOR HOOK · 9:16",
+        format: "AI UGC & Hook Variation",
+        caption:
+          "Direct-to-camera product walkthrough pairing close-up label hold with fast vertical social pacing.",
+        provenance: "Finished Studio MP4 · Real Video Asset",
+        videoSrc: "/assets/studio/ugc-videos/product-demo-serum.mp4",
+        poster: "/assets/studio/product-to-video/ugc-demo-poster.webp",
+      },
+      {
+        id: "fbl-vid-film",
+        tag: "BRAND ATMOSPHERE FILM · CLIENT SAMPLE",
+        format: "Sensory Product Commercial",
+        caption:
+          "Warm sunlight, shadow movement, and tactile flame pacing commissioned for Elysore (real client film reference).",
+        provenance: "Finished Client MP4 · Elysore",
+        videoSrc: "/assets/studio/client-videos/elysore-candle.mp4",
+        poster: "/assets/studio/video-posters/client-elysore.webp",
+      },
+    ],
+    workflowLink: {
+      to: "/work/from-product-image-to-video" as const,
+      label: "Inspect Full Image → Storyboard → Video Breakdown →",
+    },
+  },
+  stage04: {
+    number: "04",
+    label: "STAGE 04 · SOCIAL MEDIA CONTENT",
+    title: "Feed Posts, Multi-Slide Carousels & Story-Ready Graphics",
+    description:
+      "Turn campaign photography into a cohesive library of launch posts, ingredient education graphics, and multi-slide Instagram carousels—delivered ready to publish without outsourcing your account management.",
+    carousel: {
+      badge: "COMPLETE 6-SLIDE CAROUSEL · SOLÈNE",
+      title: "Interactive Carousel Preview — One Product, Five Ways to Stand Out",
+      summary:
+        "Step through all six 4:5 slides demonstrating how the single SOLÈNE bottle expands into an educational brand launch narrative.",
+      slides: [
+        {
+          num: "01",
+          title: "Cover — The Source Packshot Input",
+          image: "/assets/studio/carousels/carousel-02/slide-01.webp",
+          alt: "SOLÈNE Carousel Slide 01 cover featuring neutral 30ml serum packshot",
+        },
+        {
+          num: "02",
+          title: "Direction 01 — Sculptural Stone & Golden Caustics",
+          image: "/assets/studio/carousels/carousel-02/slide-02.webp",
+          alt: "SOLÈNE Carousel Slide 02 wet travertine luxury direction",
+        },
+        {
+          num: "03",
+          title: "Direction 02 — Plaster Blocks & Venetian Shadows",
+          image: "/assets/studio/carousels/carousel-02/slide-03.webp",
+          alt: "SOLÈNE Carousel Slide 03 architectural minimal studio direction",
+        },
+        {
+          num: "04",
+          title: "Direction 03 — Sunlit Morning Vanity Ritual",
+          image: "/assets/studio/carousels/carousel-02/slide-04.webp",
+          alt: "SOLÈNE Carousel Slide 04 lifestyle vanity context",
+        },
+        {
+          num: "05",
+          title: "Directions 04 & 05 — Seasonal & Surreal Resin",
+          image: "/assets/studio/carousels/carousel-02/slide-05.webp",
+          alt: "SOLÈNE Carousel Slide 05 terracotta harvest and amber resin directions",
+        },
+        {
+          num: "06",
+          title: "Overview — Complete Campaign Matrix",
+          image: "/assets/studio/carousels/carousel-02/slide-06.webp",
+          alt: "SOLÈNE Carousel Slide 06 full campaign comparison grid",
+        },
+      ],
+    },
+    posts: [
+      {
+        tag: "LAUNCH ANNOUNCEMENT",
+        title: "Quiet Luminosity — Hero Feed Post",
+        image: "/assets/studio/social-posts/post-01-launch.webp",
+        alt: "SOLÈNE Quiet Luminosity Instagram launch feed post",
+      },
+      {
+        tag: "FEATURE & INGREDIENT SPLIT",
+        title: "Active Matrix Formulation Post",
+        image: "/assets/studio/social-posts/post-02-feature.webp",
+        alt: "SOLÈNE Active Matrix editorial ingredient split graphic",
+      },
+      {
+        tag: "EDUCATIONAL ROUTINE GRAPHIC",
+        title: "AM / PM Layering Guide",
+        image: "/assets/studio/social-posts/post-04-educational.webp",
+        alt: "SOLÈNE AM PM three-step layering skincare guide post",
+      },
+      {
+        tag: "PACKAGING & BRAND STORY",
+        title: "Why We Designed the Vessel",
+        image: "/assets/studio/social-posts/post-05-storytelling.webp",
+        alt: "SOLÈNE amber UV glass packaging craft story post",
+      },
+    ],
+  },
+  stage05: {
+    number: "05",
+    label: "STAGE 05 · ADVERTISING CREATIVE VARIATIONS",
+    title: "Distinct Visual Directions Built From the Same SKU",
+    description:
+      "Give internal marketing teams or partner buyers six sharp creative directions—ranging from restrained architectural luxury to surreal concept art—while keeping bottle identity unchanged.",
+    variations: [
+      {
+        direction: "LUXURY EDITORIAL",
+        hookFocus: "Caustic stone refraction for flagship authority",
+        image: "/assets/studio/one-product-multiple-concepts/01-luxury-travertine.webp",
+        alt: "SOLÈNE Luxury Editorial direction on wet travertine",
+      },
+      {
+        direction: "BOLD CONCEPTUAL SCALE",
+        hookFocus: "Exaggerated botanical veining & macro visual hook",
+        image: "/assets/studio/product-advertising/02-solene-botanical-scale.webp",
+        alt: "SOLÈNE Exaggerated Botanical Scale advertising key visual",
+      },
+      {
+        direction: "SURREAL RESIN ARCHITECTURE",
+        hookFocus: "Suspended serum droplets & high-contrast glow",
+        image: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.webp",
+        alt: "SOLÈNE Conceptual Resin Prism composition",
+      },
+      {
+        direction: "SEASONAL AUTUMN EDIT",
+        hookFocus: "Warm terracotta palette for seasonal campaigns",
+        image: "/assets/studio/social-posts/post-06-seasonal.webp",
+        alt: "SOLÈNE Autumn Edit seasonal campaign creative",
+      },
+      {
+        direction: "PAID SOCIAL TYPOGRAPHIC",
+        hookFocus: "Bold headline hierarchy engineered for thumb-stop",
+        image: "/assets/studio/social-posts/post-07-concept-ad.webp",
+        alt: "SOLÈNE Suspended Clarity paid social creative card",
+      },
+      {
+        direction: "CREATOR-LED ENDORSEMENT",
+        hookFocus: "Human warmth pairing virtual talent with product",
+        image: "/assets/studio/virtual-models/03-aanya-skincare-campaign.webp",
+        alt: "SOLÈNE creator-led campaign still featuring synthetic talent Aanya",
+      },
+    ],
+  },
+  stage06: {
+    number: "06",
+    label: "STAGE 06 · THE COMPLETE CREATIVE COLLECTION",
+    title: "Everything Shipped as One Unified Launch System",
+    description:
+      "When product photography, listing imagery, creator video, carousels, and concept ads share one creative spine, every touchpoint reinforces the brand.",
+    pillars: [
+      {
+        index: "01",
+        discipline: "Product Listings",
+        deliverables: "Neutral e-commerce packshots, detail crops & minimal PDP frames.",
+        image: "/assets/studio/one-product-multiple-concepts/00-original-product.webp",
+        alt: "SOLÈNE clean e-commerce product listing image",
+        deptTo: "/services/ai-product-photography" as const,
+      },
+      {
+        index: "02",
+        discipline: "Product Photography",
+        deliverables: "Hero travertine, editorial slate & lifestyle environment stills.",
+        image: "/assets/studio/one-product-multiple-concepts/02-minimal-editorial.webp",
+        alt: "SOLÈNE architectural minimal product photograph",
+        deptTo: "/services/visual-production" as const,
+      },
+      {
+        index: "03",
+        discipline: "Social Media Posts",
+        deliverables: "Launch announcements, ingredient breakdowns & educational cards.",
+        image: "/assets/studio/social-posts/post-01-launch.webp",
+        alt: "SOLÈNE social media launch post",
+        deptTo: "/services/social-content" as const,
+      },
+      {
+        index: "04",
+        discipline: "Complete Carousels",
+        deliverables: "Story-driven 4:5 multi-slide decks ready for Instagram & LinkedIn.",
+        image: "/assets/studio/carousels/carousel-02/slide-06.webp",
+        alt: "SOLÈNE multi-slide campaign matrix carousel slide",
+        deptTo: "/services/carousel-design" as const,
+      },
+      {
+        index: "05",
+        discipline: "Short-Form Video & UGC",
+        deliverables: "Vertical 9:16 creator hooks, ASMR demos & virtual talent framing.",
+        image: "/assets/studio/virtual-models/05-aanya-ugc-frame.webp",
+        alt: "SOLÈNE 9:16 vertical creator video framing",
+        deptTo: "/services/tiktok-ai-ugc" as const,
+      },
+      {
+        index: "06",
+        discipline: "Advertising Creatives",
+        deliverables: "Conceptual scale visuals, resin macro hooks & seasonal campaign variations.",
+        image: "/assets/studio/product-advertising/02-solene-botanical-scale.webp",
+        alt: "SOLÈNE conceptual advertising key visual",
+        deptTo: "/services/ai-product-video-ads" as const,
+      },
+    ],
+    boundaryNote:
+      "Scope clarity: Full Brand Launch delivers creative assets and campaign direction across photography, video, UGC, and social formats. It does not include website or e-commerce store development, media buying, ad-account management, or analytics.",
   },
 };
