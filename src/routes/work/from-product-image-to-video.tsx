@@ -216,6 +216,9 @@ function ProductImageToVideoPage() {
                   </button>
                   <p className="ptv-panel-caption">{study.stage02.caption}</p>
 
+                  <p className="ptv-beats-swipe-hint">
+                    Swipe across shots 01–{String(study.stage02.beats.length).padStart(2, "0")} →
+                  </p>
                   <ol className="ptv-beats-grid">
                     {study.stage02.beats.map((beat) => (
                       <li key={beat.shot} className="ptv-beat-item">

@@ -53,6 +53,7 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   // Ring carousel refs (Hero — preserved geometry & inertia)
+  const ringViewportRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const rotation = useRef(0);
   const velocity = useRef(0);
@@ -62,6 +63,50 @@ function HomePage() {
   const [activeProject, setActiveProject] = useState<StudioProject | null>(null);
   const workGridRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
+
+  // Pause hero ring background videos when scrolled offscreen, hidden, lightbox open, or reduced-motion
+  useEffect(() => {
+    const container = ringViewportRef.current;
+    if (!container) return;
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = true;
+
+    const syncRingVideos = () => {
+      const shouldPlay = inView && !document.hidden && !motionQuery.matches && !activeProject;
+      container.querySelectorAll("video").forEach((vid) => {
+        if (shouldPlay) {
+          if (vid.paused) {
+            vid.play().catch(() => {});
+          }
+        } else if (!vid.paused) {
+          vid.pause();
+        }
+      });
+    };
+
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              inView = entries.some((e) => e.isIntersecting);
+              syncRingVideos();
+            },
+            { threshold: 0.05 },
+          )
+        : null;
+
+    observer?.observe(container);
+    document.addEventListener("visibilitychange", syncRingVideos);
+    motionQuery.addEventListener("change", syncRingVideos);
+    syncRingVideos();
+
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", syncRingVideos);
+      motionQuery.removeEventListener("change", syncRingVideos);
+    };
+  }, [activeProject]);
 
   // Ring carousel animation loop (preserved)
   useEffect(() => {
@@ -295,6 +340,7 @@ function HomePage() {
 
         {/* Preserved 3D RingView Showcase displaying studio visuals */}
         <div
+          ref={ringViewportRef}
           className="ringview"
           aria-label="Interactive showcase of Designmela Studio production visuals"
           onPointerDown={onPointerDown}
@@ -303,37 +349,39 @@ function HomePage() {
           onPointerCancel={onPointerEnd}
           onLostPointerCapture={onPointerEnd}
         >
-          <div className="ringview-ring" ref={ringRef}>
-            {Array.from({ length: panelCount }, (_, index) => {
-              const panel =
-                heroConfig.ringPanels[index % heroConfig.ringPanels.length] ??
-                heroConfig.ringPanels[0];
-              if (!panel) return null;
-              return (
-                <div
-                  className={`ringview-panel ringview-panel-${index % heroConfig.ringPanels.length}`}
-                  style={{
-                    transform: `rotateY(${index * 22.5}deg) translateZ(-${radius}px)`,
-                  }}
-                  key={index}
-                  aria-hidden="true"
-                >
-                  {panel.type === "video" ? (
-                    <video
-                      src={panel.src}
-                      poster={panel.poster}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                    />
-                  ) : (
-                    <img src={panel.src} alt="" draggable={false} />
-                  )}
-                </div>
-              );
-            })}
+          <div className="ringview-stage">
+            <div className="ringview-ring" ref={ringRef}>
+              {Array.from({ length: panelCount }, (_, index) => {
+                const panel =
+                  heroConfig.ringPanels[index % heroConfig.ringPanels.length] ??
+                  heroConfig.ringPanels[0];
+                if (!panel) return null;
+                return (
+                  <div
+                    className={`ringview-panel ringview-panel-${index % heroConfig.ringPanels.length}`}
+                    style={{
+                      transform: `rotateY(${index * 22.5}deg) translateZ(-${radius}px)`,
+                    }}
+                    key={index}
+                    aria-hidden="true"
+                  >
+                    {panel.type === "video" ? (
+                      <video
+                        src={panel.src}
+                        poster={panel.poster}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                      />
+                    ) : (
+                      <img src={panel.src} alt="" draggable={false} />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
 

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { brandConfig, fullBrandLaunchData } from "../../data/studio-config";
 import { StudioLayout } from "../../components/StudioLayout";
 import { OptimizedImage } from "../../components/StudioMedia";
@@ -48,8 +48,26 @@ function FullBrandLaunchPage() {
   } = fullBrandLaunchData;
 
   const [carouselIdx, setCarouselIdx] = useState(0);
+  const swipeStartX = useRef<number | null>(null);
   const slides = stage04.carousel.slides;
   const activeSlide = slides[carouselIdx] ?? slides[0]!;
+
+  const onCarouselPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    swipeStartX.current = e.clientX;
+  };
+
+  const onCarouselPointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (swipeStartX.current === null) return;
+    const dx = e.clientX - swipeStartX.current;
+    swipeStartX.current = null;
+    if (Math.abs(dx) > 40) {
+      if (dx < 0) {
+        setCarouselIdx((i) => Math.min(slides.length - 1, i + 1));
+      } else {
+        setCarouselIdx((i) => Math.max(0, i - 1));
+      }
+    }
+  };
 
   useEffect(() => {
     const scriptId = "fbl-service-jsonld";
@@ -404,7 +422,11 @@ function FullBrandLaunchPage() {
                 <p>{stage04.carousel.summary}</p>
               </div>
 
-              <div className="fbl-s4-carousel-stage">
+              <div
+                className="fbl-s4-carousel-stage"
+                onPointerDown={onCarouselPointerDown}
+                onPointerUp={onCarouselPointerUp}
+              >
                 <OptimizedImage
                   src={activeSlide.image}
                   alt={activeSlide.alt}

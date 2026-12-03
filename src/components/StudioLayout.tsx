@@ -7,6 +7,7 @@ import {
   serviceNavDepartments,
 } from "../data/studio-config";
 import { consentManager } from "../lib/consent-manager";
+import { DirectChannelIcons } from "./DirectChannelIcons";
 import { OptimizedImage } from "./StudioMedia";
 
 interface StudioLayoutProps {
@@ -242,6 +243,18 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
       >
         <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)} />
         <nav className="mobile-drawer-panel" aria-label="Mobile Navigation">
+          <div className="mobile-drawer-topbar">
+            <span className="mobile-drawer-kicker">MENU</span>
+            <button
+              type="button"
+              className="mobile-drawer-close-btn"
+              aria-label="Close navigation menu"
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              ✕
+            </button>
+          </div>
           <div className="mobile-drawer-links">
             {navigationLinks.map((item) => {
               const isActive = isNavItemActive(item.to);
@@ -295,6 +308,7 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
                                   to="/work"
                                   search={{ category: sub.searchCategory }}
                                   className="mobile-drawer-sublink"
+                                  tabIndex={mobileMenuOpen ? 0 : -1}
                                   onClick={() => setMobileMenuOpen(false)}
                                 >
                                   {sub.label}
@@ -304,6 +318,7 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
                                   key={sub.label}
                                   to={sub.to as "/services"}
                                   className="mobile-drawer-sublink"
+                                  tabIndex={mobileMenuOpen ? 0 : -1}
                                   onClick={() => setMobileMenuOpen(false)}
                                 >
                                   {sub.label}
@@ -361,27 +376,7 @@ export function StudioLayout({ children, transparentHeroNav = false }: StudioLay
             <p className="footer-bio">
               India-based creative production studio working with brands worldwide.
             </p>
-            <div className="footer-direct-contacts">
-              <a href={`mailto:${brandConfig.contactEmail}`} className="footer-social-link">
-                <span>{brandConfig.contactEmail}</span>
-              </a>
-              <a
-                href={brandConfig.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-link"
-              >
-                <span>WhatsApp · {brandConfig.phoneDisplay}</span>
-              </a>
-              <a
-                href={brandConfig.social.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-link"
-              >
-                <span>Instagram · {brandConfig.social.instagramHandle}</span>
-              </a>
-            </div>
+            <DirectChannelIcons variant="dark" className="footer-direct-contacts" />
           </div>
 
           <div className="footer-nav-col">
