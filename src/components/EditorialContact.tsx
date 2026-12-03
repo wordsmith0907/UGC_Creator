@@ -378,29 +378,98 @@ export function EditorialContact({
             </button>
           </div>
 
-          {/* Direct Studio Contact Channels */}
-          <div className="editorial-direct-links">
+          {/* Direct Studio Contact Channels (Icon Logos) */}
+          <div className="editorial-direct-links" role="group" aria-label="Direct studio channels">
             <a
               href={brandConfig.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-direct-pill"
+              className="editorial-icon-link"
+              aria-label={`WhatsApp Studio (${brandConfig.phoneDisplay})`}
+              title={`WhatsApp · ${brandConfig.phoneDisplay}`}
             >
-              WhatsApp Studio
+              <svg
+                className="editorial-icon-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3 21l1.7-4.8A8.5 8.5 0 1 1 20.5 11.8Z" />
+                <path
+                  d="M9.6 8.8c-.2-.4-.4-.4-.6-.4h-.4c-.2 0-.5.1-.7.4s-.8.8-.8 2 .9 2.4 1 2.6c.1.2 1.7 2.6 4.1 3.6 2 .8 2.4.7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.6-.4l-1.4-.7c-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.4.1-.5l.4-.5c.1-.1.2-.3.3-.4s0-.3-.1-.5l-.7-1.6Z"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
             </a>
-            <a href={brandConfig.phoneHref} className="editorial-direct-link">
-              {brandConfig.phoneDisplay}
+
+            <a
+              href={brandConfig.phoneHref}
+              className="editorial-icon-link"
+              aria-label={`Call ${brandConfig.phoneDisplay}`}
+              title={`Phone · ${brandConfig.phoneDisplay}`}
+            >
+              <svg
+                className="editorial-icon-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
             </a>
-            <a href={`mailto:${brandConfig.contactEmail}`} className="editorial-direct-link">
-              {brandConfig.contactEmail}
+
+            <a
+              href={`mailto:${brandConfig.contactEmail}`}
+              className="editorial-icon-link"
+              aria-label={`Email ${brandConfig.contactEmail}`}
+              title={`Email · ${brandConfig.contactEmail}`}
+            >
+              <svg
+                className="editorial-icon-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2.5" />
+                <path d="m22 6.5-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 6.5" />
+              </svg>
             </a>
+
             <a
               href={brandConfig.social.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-direct-link"
+              className="editorial-icon-link"
+              aria-label={`Instagram ${brandConfig.social.instagramHandle}`}
+              title={`Instagram · ${brandConfig.social.instagramHandle}`}
             >
-              {brandConfig.social.instagramHandle}
+              <svg
+                className="editorial-icon-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="18" height="18" x="3" y="3" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
             </a>
           </div>
 

@@ -2321,48 +2321,45 @@ picture {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px 16px;
-  margin-top: 24px;
+  gap: 12px;
+  margin-top: 26px;
 }
 
 .editorial-contact-section.is-revealed .editorial-direct-links {
   justify-content: flex-start;
 }
 
-.editorial-direct-pill {
+.editorial-icon-link {
   display: inline-flex;
   align-items: center;
-  padding: 7px 14px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
-  background: var(--studio-green-ink);
-  color: var(--studio-ivory);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-.editorial-direct-pill:hover {
-  opacity: 0.9;
-}
-
-.editorial-direct-link {
-  font-size: 0.8125rem;
-  font-weight: 500;
+  border: 1px solid rgba(32, 37, 34, 0.16);
+  background: rgba(255, 255, 255, 0.72);
   color: var(--studio-charcoal);
   text-decoration: none;
-  border-bottom: 1px solid rgba(32, 37, 34, 0.28);
-  padding-bottom: 1px;
   transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
     color 0.2s ease,
-    border-color 0.2s ease;
+    background-color 0.2s ease;
 }
 
-.editorial-direct-link:hover {
+.editorial-icon-link:hover,
+.editorial-icon-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--studio-green-ink);
   color: var(--studio-green-ink);
-  border-bottom-color: var(--studio-green-ink);
+  background: var(--studio-white);
+  outline: none;
+}
+
+.editorial-icon-svg {
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 /* Enquiry Sheet */
