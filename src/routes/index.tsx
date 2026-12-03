@@ -1,14 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback, type PointerEvent } from "react";
 import { homepageFeaturedProjects, studioServices, type StudioProject } from "../data/projects";
 import { brandConfig, fullBrandLaunchData, heroConfig, processStages } from "../data/studio-config";
 import { StudioLayout } from "../components/StudioLayout";
-import { HeroShowcase } from "../components/HeroShowcase";
 import { PortfolioCard } from "../components/PortfolioCard";
 import { CreativeCapabilities } from "../components/CreativeCapabilities";
 import { ProjectLightbox } from "../components/ProjectLightbox";
 import { EditorialContact } from "../components/EditorialContact";
 import { OptimizedImage } from "../components/StudioMedia";
+
+// =============================================================================
+// RING CAROUSEL CONSTANTS (Hero — Preserved Geometry & Physics)
+// =============================================================================
+const panelWidth = 360;
+const panelGap = 10;
+const panelCount = 16;
+const radius = (panelCount * (panelWidth + panelGap)) / (2 * Math.PI);
+const autoRotateDegreesPerSecond = 12;
+const dragSensitivity = 0.25;
+const inertiaFrictionPerFrame = 0.94;
+const inertiaStopVelocity = 0.05;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,9 +52,76 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  // Ring carousel refs (Hero — preserved geometry & inertia)
+  const ringRef = useRef<HTMLDivElement>(null);
+  const rotation = useRef(0);
+  const velocity = useRef(0);
+  const dragging = useRef(false);
+  const lastPointer = useRef({ x: 0, time: 0 });
+
   const [activeProject, setActiveProject] = useState<StudioProject | null>(null);
   const workGridRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
+
+  // Ring carousel animation loop (preserved)
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let previous = 0;
+
+    const animate = (now: number) => {
+      if (previous === 0) previous = now;
+      const dt = Math.min(now - previous, 64);
+      previous = now;
+
+      if (!motion.matches) {
+        if (!dragging.current) {
+          rotation.current += (autoRotateDegreesPerSecond * dt) / 1000;
+          if (Math.abs(velocity.current) >= inertiaStopVelocity) {
+            const frames = dt / 16;
+            const decay = Math.pow(inertiaFrictionPerFrame, frames);
+            rotation.current += (velocity.current * (1 - decay)) / (1 - inertiaFrictionPerFrame);
+            velocity.current *= decay;
+          } else {
+            velocity.current = 0;
+          }
+        }
+        if (ringRef.current) {
+          ringRef.current.style.transform = `rotateY(${rotation.current}deg)`;
+        }
+      }
+
+      frame = requestAnimationFrame(animate);
+    };
+
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const onPointerDown = (event: PointerEvent<HTMLElement>) => {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragging.current = true;
+    velocity.current = 0;
+    lastPointer.current = { x: event.clientX, time: performance.now() };
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (!dragging.current) return;
+    const now = performance.now();
+    const delta = -(event.clientX - lastPointer.current.x) * dragSensitivity;
+    const dt = Math.max(now - lastPointer.current.time, 1);
+    rotation.current += delta;
+    if (Math.abs(delta) > 0) velocity.current = (delta / dt) * 16;
+    if (ringRef.current) {
+      ringRef.current.style.transform = `rotateY(${rotation.current}deg)`;
+    }
+    lastPointer.current = { x: event.clientX, time: now };
+  };
+
+  const onPointerEnd = () => {
+    if (performance.now() - lastPointer.current.time > 80) velocity.current = 0;
+    dragging.current = false;
+  };
 
   // Emit verified Organization + WebSite JSON-LD schema cleanly
   useEffect(() => {
@@ -194,9 +272,9 @@ function HomePage() {
   return (
     <StudioLayout transparentHeroNav>
       {/* ================================================================== */}
-      {/* 1. HERO + MULTI-CARD VIDEO/IMAGE SHOWCASE (3:1 & 2:1 GROUPS)      */}
+      {/* 1. HERO — PRESERVED 3D RINGVIEW CAROUSEL                           */}
       {/* ================================================================== */}
-      <main id="home" className="hero-editorial-wrap">
+      <main id="home" className="hero-experience">
         <div className="hero-copy-block">
           <p className="hero-eyebrow">
             <span className="studio-eyebrow-dot" aria-hidden="true" />
@@ -215,7 +293,51 @@ function HomePage() {
           </div>
         </div>
 
-        <HeroShowcase />
+        {/* Preserved 3D RingView Showcase displaying studio visuals */}
+        <div
+          className="ringview"
+          aria-label="Interactive showcase of Designmela Studio production visuals"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onLostPointerCapture={onPointerEnd}
+        >
+          <div className="ringview-ring" ref={ringRef}>
+            {Array.from({ length: panelCount }, (_, index) => {
+              const panel =
+                heroConfig.ringPanels[index % heroConfig.ringPanels.length] ??
+                heroConfig.ringPanels[0];
+              if (!panel) return null;
+              return (
+                <div
+                  className={`ringview-panel ringview-panel-${index % heroConfig.ringPanels.length}`}
+                  style={{
+                    transform: `rotateY(${index * 22.5}deg) translateZ(-${radius}px)`,
+                  }}
+                  key={index}
+                  aria-hidden="true"
+                >
+                  {panel.type === "video" ? (
+                    <video
+                      src={panel.src}
+                      poster={panel.poster}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : (
+                    <img src={panel.src} alt="" draggable={false} />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <p className="hero-ring-caption">Selected visual studies · Drag ring to explore</p>
       </main>
 
       {/* ================================================================== */}

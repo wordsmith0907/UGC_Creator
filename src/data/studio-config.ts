@@ -247,32 +247,36 @@ export const heroConfig: {
       src: "/assets/studio/product-photography/01-orvea-fragrance.webp",
     },
     {
-      type: "image",
-      src: "/assets/studio/product-photography/05-noma-cosmetics.webp",
+      type: "video",
+      src: "/assets/studio/hero-loops/hero-elysore-candle.mp4",
+      poster: "/assets/studio/video-posters/client-elysore.webp",
     },
     {
       type: "image",
-      src: "/assets/studio/social-posts/post-01-launch.webp",
+      src: "/assets/studio/product-advertising/01-solstice-liquid-splash.webp",
     },
     {
-      type: "image",
-      src: "/assets/studio/product-photography/06-vespera-beverage.webp",
-    },
-    {
-      type: "image",
-      src: "/assets/studio/carousels/carousel-01/slide-01.webp",
+      type: "video",
+      src: "/assets/studio/hero-loops/hero-sugar-scrub.mp4",
+      poster: "/assets/studio/video-posters/ugc-01.webp",
     },
     {
       type: "image",
       src: "/assets/studio/product-photography/04-sculptural-gold-jewellery.webp",
     },
     {
-      type: "image",
-      src: "/assets/studio/one-product-multiple-concepts/05-conceptual-prism.webp",
+      type: "video",
+      src: "/assets/studio/hero-loops/hero-luminous.mp4",
+      poster: "/ringview/1-poster.webp",
     },
     {
       type: "image",
       src: "/assets/studio/product-photography/03-koto-matcha.webp",
+    },
+    {
+      type: "video",
+      src: "/assets/studio/hero-loops/hero-solar.mp4",
+      poster: "/ringview/3-poster.webp",
     },
   ],
 };
